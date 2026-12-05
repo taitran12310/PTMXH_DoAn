@@ -1,0 +1,24 @@
+# dữ liệu và kết quả trung gian (không đưa lên repo)
+*.npz
+*.npy
+*.pt
+*.pth
+*.zip
+*.gz
+*.tar.gz
+*.jsonl
+llmfe/kaggle/output/
+llmfe/vast/data/
+llmfe/vast/.venv/
+llmfe/vast/hf_cache/
+llmfe/vast/logs/
+llmfe/vast/jobs_*/
+llmfe/vast/smoke_*/
+llmfe/vast/results/
+
+# môi trường, hệ điều hành
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ipynb_checkpoints/
