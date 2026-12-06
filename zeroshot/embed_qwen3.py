@@ -1,0 +1,51 @@
+"""ADDENDUM 33 (G31): Qwen3-Embedding node text embeddings, same nodes / order as the bge files read by llmfe.load.
+Last-token pooling (left padding), L2-normalised, no instruction prefix (documents), max 256 tokens.
+TwiUSD-Biden: mean over description + up to 20 tweets (96 tokens each), rows rebuilt exactly as zeroshot/prep_heldout.py.
+Usage: embed_qwen3.py <ds> [model=Qwen/Qwen3-Embedding-0.6B] [tag=qwen3e06]"""
+import sys, os, csv, ast, collections, time, numpy as np, torch
+from transformers import AutoTokenizer, AutoModel
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'llmfe'))
+from llmfe import D, GLBD, GLB
+ds = sys.argv[1]; name = sys.argv[2] if len(sys.argv) > 2 else 'Qwen/Qwen3-Embedding-0.6B'; tag = sys.argv[3] if len(sys.argv) > 3 else 'qwen3e06'
+tok = AutoTokenizer.from_pretrained(name, padding_side='left')
+m = AutoModel.from_pretrained(name, torch_dtype=torch.float16).eval().to('mps')
+
+def encode(T, maxlen, bs):
+    order = sorted(range(len(T)), key=lambda i: len(T[i])); E = None; t0 = time.time()
+    with torch.no_grad():
+        for b in range(0, len(order), bs):
+            ii = order[b:b + bs]; x = tok([T[i] if T[i].strip() else ' ' for i in ii], padding=True, truncation=True, max_length=maxlen, return_tensors='pt').to('mps')
+            h = m(**x).last_hidden_state[:, -1].float(); h = torch.nn.functional.normalize(h, dim=-1).cpu().numpy()
+            if E is None: E = np.zeros((len(T), h.shape[1]), np.float32)
+            E[ii] = h
+            if (b // bs) % 50 == 0: print(f'  {b}/{len(T)} {time.time() - t0:.0f}s', flush=True)
+    return E
+
+if ds == 'twiusd_biden':
+    rows = []
+    for s in ('train', 'valid', 'test'):
+        rr = []
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'raw', 'twiusd', 'biden', f'{s}.csv'), newline='', encoding='utf-8') as f:
+            csv.field_size_limit(10**9)
+            try:
+                for r in csv.DictReader(f):
+                    if r.get('stance') in ('favor', 'against', 'none'): rr.append(r)
+            except Exception: pass
+        rows += [r for r in rr if r['stance'] in ('favor', 'against')]
+    y = np.array([1 if r['stance'] == 'favor' else 0 for r in rows]); z = np.load(f'{D}/twiusd_biden_s0.npz')
+    assert len(y) == len(z['y']) and (y == z['y']).all(), 'row order differs from the npz'
+    def texts(r):
+        try: tw = ast.literal_eval(r['tweets'])
+        except Exception: tw = []
+        return [r['description'] or ''] + [str(x) for x in tw[:20]]
+    flat = [(i, t) for i, r in enumerate(rows) for t in texts(r)]
+    F = encode([t for _, t in flat], 96, 64); E = np.zeros((len(rows), F.shape[1]), np.float32); cnt = np.zeros(len(rows))
+    for (i, _), f in zip(flat, F): E[i] += f; cnt[i] += 1
+    E /= np.maximum(cnt, 1)[:, None]; E /= np.linalg.norm(E, axis=1, keepdims=True).clip(1e-9); out = f'{D}/twiusd_biden_{tag}.npy'
+else:
+    from torch_geometric.data.data import Data, DataEdgeAttr, DataTensorAttr
+    from torch_geometric.data.storage import GlobalStorage
+    torch.serialization.add_safe_globals([Data, DataEdgeAttr, DataTensorAttr, GlobalStorage, collections.OrderedDict])
+    base = GLBD if ds in GLB else D; d = torch.load(f'{base}/{ds}.pt', weights_only=True)
+    E = encode(list(d.raw_texts), 256, 16); out = f'{base}/{ds}_{tag}.npy'
+np.save(out, E); print('saved', out, E.shape, flush=True)
