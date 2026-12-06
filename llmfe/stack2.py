@@ -244,6 +244,18 @@ ADDENDUM 29b (05/12, written BEFORE any 3B result: the Kaggle 3B run is still go
     D2: mean OURS-ABL-LMFT+FB(3B) - OURS-ABL-LMFT+FB(1.5B) > 0
   Otherwise stop at 3B: G27 is reported as "reduced (3B)" with C4a/C4b on 3B, and the report states this rule and its outcome.
   The rule only decides whether to spend on 7B; it does not change C4a/C4b. Checked by g27_sum.py.
+ADDENDUM 30 (06/12 ~21:00, written BEFORE any run of this arm; after seeing G27 7B = C4a/C4b FAIL, so this is a
+  POST-HOC follow-up and is reported as such). G28 = LLM INSIDE the GNN (TAPE-style, He et al. ICLR'24: LLM predictions as
+  GNN node features) instead of LLM as a separate expert. FTJ=<dir> loads the per-fold E16 models' probs
+  <dir>/<ds>_s<seed>_f<f>.npz (P on all N nodes; fold f's model never saw the labels of train fold f; folds = stack2 folds,
+  checked). Expert E17 GCN[bge,LLM]: for stack fold f, X_f = [bge, log P_f] standardized, the same GCN/training as E1 on the
+  other 4 train folds, predicts fold f; non-train nodes = mean of the 5 fold models (same rule as oof()). No label of a
+  predicted node reaches its own features. Control R17 GCN[bge,RND]: identical with P_f replaced by fixed Dirichlet(1) noise.
+  Arms: LMFTG = LMFT + {E17}; LMFTGR = LMFT + {R17}; LMG = LM + {E17} (reported). Run: FAIR=1 ABL=1 FTP FTJ, 2 seeds,
+  4 datasets x 3 sizes (1.5B, 3B, 7B), via g26_queue.sh (log ~/doan_work/g28_<size>.txt), summary g28_sum.py.
+  PRE-REGISTERED criterion C5 (social networks = Instagram, Reddit; mean over the 3 sizes and both datasets):
+    mean(LMFTG - LMFT) >= +0.3 AND mean(LMFTG - LMFTGR) >= +0.3 AND, per social dataset, mean over sizes (LMFTG - LMFT) > -0.3.
+  Reported whatever the outcome (not required): the same on all 4 datasets, per size, E17 vs E1 GCN[bge] alone.
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
