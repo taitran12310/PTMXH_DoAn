@@ -35,6 +35,6 @@ for h, (c1, c0) in (('H6  LM-NOTEXT', ('LM', 'NOTEXT')), ('H6b LMFT-LM', ('LMFT'
     for ds in ('instagram', 'reddit'):
         if ds not in res: out.append(None); continue
         a, rel = res[ds]; lo, hi = rel[0], rel[-1]
-        gl, gh = a[(lo, c1)] - a[(lo, c0)], a[(hi, c1)] - a[(hi, c0)]; out.append(gl > gh)
+        gl, gh = a[(lo, c1)] - a[(lo, c0)], a[(hi, c1)] - a[(hi, c0)]; out.append(bool(gl > gh))
         print(f'{h} {ds}: bin {lo} {gl:+.2f} vs bin {hi} {gh:+.2f} -> {"low > high" if gl > gh else "not"}')
     print(f'{h}: {"HOLDS" if all(o is True for o in out) else ("INCOMPLETE" if None in out else "DOES NOT HOLD")} on both social datasets')
