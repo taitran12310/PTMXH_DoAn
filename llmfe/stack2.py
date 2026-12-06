@@ -466,6 +466,25 @@ for sd in range(SEEDS):
             print(f'  FTP: E16 val {vacc(P["E16 FT-LLM"])*100:.2f} test {(P["E16 FT-LLM"][te].argmax(1) == y[te]).mean()*100:.2f}', flush=True)
             arms += [(n_ + 'FT', ks_ + ['E16 FT-LLM']) for n_, ks_ in list(arms) if n_ in ('LM', 'LLM')]
             P['R16 random'] = np.random.default_rng(1000 + sd).dirichlet(np.ones(K), N); arms.append(('LMRND', arms[1][1] + ['R16 random']))
+            if os.environ.get('FTJ'):   # ADDENDUM 30 (G28): LLM probs as GCN node features, per stack fold = per E16 fold
+                def oof_fold_feat(Pf):
+                    global TRN
+                    out = np.zeros((N, K)); cnt = np.zeros(N); m = np.ones(N, bool); m[tr] = False
+                    for f_ in range(5):
+                        TRN = tr[fid != f_]; p = gcn(np.c_[G['T'], lg(Pf[f_])], sd)[0]
+                        out[m] += p[m]; cnt[m] += 1; out[tr[fid == f_]] = p[tr[fid == f_]]; cnt[tr[fid == f_]] = 1
+                    TRN = tr; return out / np.maximum(cnt, 1)[:, None]
+                PF = [np.load(f"{os.environ['FTJ']}/{ds}_s{sd}_f{f_}.npz")['P'].astype(np.float64) for f_ in range(5)]
+                assert all(p_.shape == (N, K) for p_ in PF)
+                _ck = np.zeros((N, K)); _m = np.ones(N, bool); _m[tr] = False
+                for f_ in range(5): _ck[_m] += PF[f_][_m] / 5; _ck[tr[fid == f_]] = PF[f_][tr[fid == f_]]
+                assert np.abs(_ck - FTP[f'P_s{sd}']).max() < 1e-4, 'FTJ fold files do not match FTP'
+                _rng = np.random.default_rng(2000 + sd); RF = [_rng.dirichlet(np.ones(K), N) for _ in range(5)]
+                P['E17 GCN[bge,LLM]'] = oof_fold_feat(PF); P['R17 GCN[bge,RND]'] = oof_fold_feat(RF)
+                print(f'  FTJ: E17 val {vacc(P["E17 GCN[bge,LLM]"])*100:.2f} test {(P["E17 GCN[bge,LLM]"][te].argmax(1) == y[te]).mean()*100:.2f}'
+                      f' | R17 test {(P["R17 GCN[bge,RND]"][te].argmax(1) == y[te]).mean()*100:.2f}', flush=True)
+                _ft = [a_ for a_ in arms if a_[0] == 'LMFT'][0][1]
+                arms += [('LMFTG', _ft + ['E17 GCN[bge,LLM]']), ('LMFTGR', _ft + ['R17 GCN[bge,RND]']), ('LMG', arms[1][1] + ['E17 GCN[bge,LLM]'])]
         for an, ks in arms:
             Z = np.concatenate([lg(P[k]) for k in ks], 1); best_c, bs = 1.0, -1
             for c in (.01, .1, 1, 10):
