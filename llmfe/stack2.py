@@ -275,6 +275,18 @@ ADDENDUM 32 (07/12 ~00:30, written BEFORE the run of deg_fuse.py; G29 per-degree
   PRE-REGISTERED criterion C6: mean over Instagram + Reddit of DEG - LMFTG >= +0.3 AND mean of DEG - DEGR >= +0.3 AND on
   Reddit (unseen) DEG - LMFTG > 0 AND DEG - LMFTG > -0.5 on each of the 4 datasets. Instagram is disclosed as seen.
   Reported: Cora, Citeseer, per-bin accuracy. Code fixes after the first run (if any) are listed with the result.
+ADDENDUM 33 (07/12, written and committed to git BEFORE any embedding is computed or any run is made). G31 = LLM-BASED
+  TEXT ENCODER. Question: does an embedding model built on an LLM help where the small encoder bge-small (33M) did, now that
+  the LLM sees the same 256 tokens (the frozen-Llama arm of G25 read only 96)? Encoder Qwen/Qwen3-Embedding-0.6B (Qwen3 LLM
+  backbone, last-token pooling, L2-normalised, no instruction prefix for documents, max 256 tokens; TwiUSD: mean of the
+  description + up to 20 tweets, max 96 tokens each, exactly as its bge file). TEMB=qwen3e06 makes llmfe.load read
+  <ds>_qwen3e06.npy instead of the bge text embedding; nothing else changes (same experts, folds, seeds, stacker, fallback).
+  Runs: FAIR=1 ABL=1, 2 seeds, on cora, citeseer, instagram, reddit, twiusd_biden_s0..s4 (5 datasets, TwiUSD = mean of 5).
+  Arms compared: LM(Qwen3-Emb) vs LM(bge) from G25 (g25_result.txt; reproduced in the same code). NOTEXT is unchanged.
+  PRE-REGISTERED criterion C7: mean over the 5 datasets of LM(Qwen3-Emb) - LM(bge) >= +0.3 AND positive on >= 3 of 5 AND
+  mean over the 3 social datasets (Instagram, Reddit, TwiUSD) > 0. Reported whatever the outcome: E1 GCN[text] alone with
+  each encoder, and the LM(Qwen3-Emb) arm against the GLBench best (Cora 82.11, Citeseer 73.04, Instagram 67.62, Reddit
+  67.19). Only 0.6B fits the time budget; a 4B encoder is run afterwards only if time remains and is reported separately.
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

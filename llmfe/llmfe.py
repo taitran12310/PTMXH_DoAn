@@ -54,6 +54,8 @@ def load(ds):
         tr, va, te = (m0(m) for m in (d.train_mask, d.val_mask, d.test_mask))
     else:
         z = np.load(f'{D}/{ds}.npz'); y = z['y']; ed = z['edge_index']; e = ed; T = z['txt'].astype(np.float32); P = z['prop'].astype(np.float32); tr, va, te = z['tr'], z['va'], z['te']
+    if os.environ.get('TEMB'):  # ADDENDUM 33: swap the text encoder (same nodes, same order)
+        T = np.load(f"{GLBD if ds in GLB else D}/{ds.split('_s')[0] if ds.startswith('twiusd') else ds}_{os.environ['TEMB']}.npy").astype(np.float32); assert len(T) == len(y)
     return y, e, ed, T, P, tr, va, te
 
 def graph(ds):
