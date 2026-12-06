@@ -256,6 +256,16 @@ ADDENDUM 30 (06/12 ~21:00, written BEFORE any run of this arm; after seeing G27 
   PRE-REGISTERED criterion C5 (social networks = Instagram, Reddit; mean over the 3 sizes and both datasets):
     mean(LMFTG - LMFT) >= +0.3 AND mean(LMFTG - LMFTGR) >= +0.3 AND, per social dataset, mean over sizes (LMFTG - LMFT) > -0.3.
   Reported whatever the outcome (not required): the same on all 4 datasets, per size, E17 vs E1 GCN[bge] alone.
+ADDENDUM 31 (06/12 ~22:30, written BEFORE the run; G28 1.5B/3B logs are seen, no per-node prediction was ever saved or
+  looked at). G29 = DESCRIPTIVE analysis by node degree (where in the network does text / the LLM help?). No method change:
+  the G28 1.5B command (FAIR=1 ABL=1 FTP FTJ, 2 seeds) is rerun with SAVEP=~/doan_work/g29_savep, which saves every expert and
+  arm prediction; it must reproduce the G28 1.5B accuracies (determinism check). deg_sum.py splits TEST nodes by degree in the
+  input graph (G['deg']) into fixed bins 0-1 | 2-5 | 6-20 | >20 and reports per bin: node count, accuracy of NOTEXT, LM, LMFT,
+  LMFTG arms, E1 GCN[bge], E16 FT-LLM alone, and the gains LM-NOTEXT, LMFT-LM, LMFTG-LMFT (mean over 2 seeds). Bins with fewer
+  than 100 test nodes are marked unreliable. Datasets Instagram, Reddit (social, primary), Cora, Citeseer (reported).
+  PRE-REGISTERED hypothesis H6 (descriptive, not a claim about the method): on BOTH social datasets the text gain LM-NOTEXT is
+  larger in bin 0-1 than in bin >20 (if a bin is unreliable, the lowest/highest reliable bins are compared). Also stated
+  before the run: H6b same for LMFT-LM (LLM gain on top of the small LM). Reported whatever the outcome.
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
