@@ -266,6 +266,15 @@ ADDENDUM 31 (06/12 ~22:30, written BEFORE the run; G28 1.5B/3B logs are seen, no
   PRE-REGISTERED hypothesis H6 (descriptive, not a claim about the method): on BOTH social datasets the text gain LM-NOTEXT is
   larger in bin 0-1 than in bin >20 (if a bin is unreliable, the lowest/highest reliable bins are compared). Also stated
   before the run: H6b same for LMFT-LM (LLM gain on top of the small LM). Reported whatever the outcome.
+ADDENDUM 32 (07/12 ~00:30, written BEFORE the run of deg_fuse.py; G29 per-degree table seen for Instagram ONLY; Reddit,
+  Cora, Citeseer per-degree results not printed or looked at). G30 = DEGREE-AWARE stacking, POST-HOC idea from the Instagram
+  table (text / LLM / E17 gains differ by degree), reported as such. Offline on the G29 SAVEP files (LLM 1.5B, 2 seeds), no
+  expert retrained. Experts = arm LMFTG. Stackers (same LR / C on val / val fallback rule as the arms):
+  BASE = Z (must reproduce OURS-ABL-LMFTG+FB); DEG = [Z, Z*1[bin=b] for the 4 G29 degree bins, onehot(bin)];
+  control DEGR = DEG with bins randomly permuted over nodes (rng 3000+seed).
+  PRE-REGISTERED criterion C6: mean over Instagram + Reddit of DEG - LMFTG >= +0.3 AND mean of DEG - DEGR >= +0.3 AND on
+  Reddit (unseen) DEG - LMFTG > 0 AND DEG - LMFTG > -0.5 on each of the 4 datasets. Instagram is disclosed as seen.
+  Reported: Cora, Citeseer, per-bin accuracy. Code fixes after the first run (if any) are listed with the result.
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
