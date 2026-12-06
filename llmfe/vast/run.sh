@@ -7,6 +7,7 @@
 # It runs in the background (survives SSH disconnect); the screen only follows the log. Ctrl-C stops watching, not the run.
 # Run it again at any time: finished jobs are kept and skipped.
 # Options (environment):  DATASETS="cora citeseer instagram"  (default: all 4)   STOP_AFTER=check|smoke   FOREGROUND=1
+# Upload + auto shutdown: upload.env (RESULTS_REPO, AUTO_SHUTDOWN) and deploy_key, written by deploy.sh - see cloud.sh.
 set -Eeuo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 HERE=$(pwd)
@@ -33,7 +34,20 @@ DATASETS=${DATASETS:-"cora citeseer instagram reddit"}; SEEDS=2
 export HF_HOME=${HF_HOME:-$HERE/hf_cache} PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1
 JOBS=$HERE/jobs_$TAG; RES=$HERE/results
 step() { echo; echo "==== [$(date '+%H:%M:%S')] $*"; }
-die() { echo; echo "!!!! STOPPED: $*"; echo "!!!! Fix the problem above, then run 'bash run.sh' again (finished work is kept)."; exit 1; }
+STAGE=0
+die() {
+  echo; echo "!!!! STOPPED: $*"
+  if [ "$STAGE" -ge 7 ] && [ -z "${DYING:-}" ]; then   # failed during the long run: save logs, stop paying for the GPU
+    DYING=1; trap - ERR; set +e
+    tar czf "$HERE/g27_${TAG}_FAILED_logs.tar.gz" -C "$HERE" logs; upload "$HERE/g27_${TAG}_FAILED_logs.tar.gz"
+    shutdown_instance stop
+  fi
+  echo "!!!! Fix the problem above, then run 'bash run.sh' again (finished work is kept)."; exit 1
+}
+# shellcheck disable=SC1091
+[ -f upload.env ] && . ./upload.env
+# shellcheck disable=SC1091
+. ./cloud.sh
 trap 'die "unexpected error at line $LINENO (exit $?)"' ERR
 echo "G27 $TAG run started $(date) on $(hostname) | model $MODEL | 4bit=$FT_4BIT | datasets: $DATASETS"
 
@@ -43,6 +57,21 @@ command -v nvidia-smi >/dev/null || die "nvidia-smi not found: this machine has 
 nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,noheader || die "nvidia-smi failed"
 NG=$(nvidia-smi --query-gpu=index --format=csv,noheader | wc -l); echo "  $NG GPU(s)"
 df -h "$HERE" | tail -1
+# network: some hosts sit behind a filter (DNS gives wrong addresses, TLS cut) - fail in a minute, not after 20
+net() { curl -s -o /dev/null -m 20 "$1"; }
+net https://pypi.org/simple/pip/ || die "cannot reach pypi.org - network of this machine is filtered/broken, destroy it and rent another"
+net https://github.com || die "cannot reach github.com - results could not be uploaded, destroy this machine and rent another"
+net https://huggingface.co/api/models/Qwen/Qwen2.5-7B || net https://hf-mirror.com/api/models/Qwen/Qwen2.5-7B \
+  || die "cannot reach huggingface.co nor hf-mirror.com - destroy this machine and rent another"
+if [ "${AUTO_SHUTDOWN:-0}" = 1 ]; then
+  net https://console.vast.ai/api/v0/ || die "cannot reach console.vast.ai - this machine could not stop/destroy itself, destroy it and rent another"
+fi
+echo "  network OK (pypi, github, hugging face, vast api)"
+# vast images keep torch in /venv/main, activated only by ~/.bashrc of interactive shells
+if [ -z "${VIRTUAL_ENV:-}" ] && [ -f "/venv/${ACTIVE_VENV:-main}/bin/activate" ]; then
+  # shellcheck disable=SC1090
+  . "/venv/${ACTIVE_VENV:-main}/bin/activate"
+fi
 PY=$(command -v python3 || command -v python) || die "python3 not found"
 "$PY" -c 'import sys; assert sys.version_info >= (3, 9), sys.version' || die "need Python >= 3.9"
 
@@ -69,13 +98,16 @@ if [ $rc != 0 ]; then
   python -m pip install -q --upgrade torch --index-url https://download.pytorch.org/whl/cu128 || die "torch install failed"
   python check_env.py torch || die "torch still cannot use the GPUs (driver too old for CUDA 12.8? see nvidia-smi driver version, need >= 570 for RTX 50xx)"
 fi
-python -m pip install -q "transformers>=4.51" "peft>=0.15" "accelerate>=1.0" "bitsandbytes>=0.46" "huggingface_hub>=0.30" hf_transfer packaging numpy \
+python -m pip install -q "transformers>=4.51,<5" "peft>=0.15,<0.18" "accelerate>=1.0" "bitsandbytes>=0.46" "huggingface_hub>=0.30,<1" hf_transfer packaging numpy \
   || die "pip install of transformers/peft/bitsandbytes failed"
+# transformers 5.x fetches hub "kernels" while loading (fails offline) - same 4.x line as the 1.5B/3B Kaggle runs
+python -m pip uninstall -y -q kernels 2>/dev/null || true
 
 # ---------- 3. environment check
 step "3/8 Environment check"
 python check_env.py full | tee logs/env_check.txt || die "environment check failed (see [ERR] lines)"
 python -c "import torch, transformers, peft, bitsandbytes as b; print('versions: torch', torch.__version__, '| transformers', transformers.__version__, '| peft', peft.__version__, '| bitsandbytes', b.__version__)" | tee -a logs/env_check.txt
+check_upload_and_shutdown
 if [ "${STOP_AFTER:-}" = check ]; then echo "STOP_AFTER=check -> done."; exit 0; fi
 
 # ---------- 4. data
@@ -88,6 +120,12 @@ EOF
 
 # ---------- 5. model
 step "5/8 Download $MODEL (~15 GB, once)"
+# some hosts cannot reach huggingface.co (DNS answers a wrong address): fall back to the public mirror
+if [ -z "${HF_ENDPOINT:-}" ] && ! curl -s -o /dev/null -m 20 "https://huggingface.co/api/models/$MODEL"; then
+  if curl -s -o /dev/null -m 20 "https://hf-mirror.com/api/models/$MODEL"; then
+    export HF_ENDPOINT=https://hf-mirror.com; echo "  huggingface.co unreachable from this machine -> downloading from $HF_ENDPOINT"
+  fi
+fi
 HF_HUB_ENABLE_HF_TRANSFER=1 python - <<EOF || die "model download failed (network / Hugging Face). Set HF_TOKEN=... if rate-limited."
 from huggingface_hub import snapshot_download
 p = snapshot_download('$MODEL', allow_patterns=['*.json', '*.safetensors', '*.txt', '*.model', 'tokenizer*'])
@@ -105,7 +143,7 @@ fi
 if [ "${STOP_AFTER:-}" = smoke ]; then echo "STOP_AFTER=smoke -> done."; exit 0; fi
 
 # ---------- 7. full run
-step "7/8 Full run: $(echo $DATASETS | wc -w) datasets x $SEEDS seeds x 5 folds on $NG GPU(s) (per-job logs: logs/jobs/)"
+STAGE=7; step "7/8 Full run: $(echo $DATASETS | wc -w) datasets x $SEEDS seeds x 5 folds on $NG GPU(s) (per-job logs: logs/jobs/)"
 python run_jobs.py run --out "$JOBS" --logs "$HERE/logs/jobs" --datasets "$(echo $DATASETS | tr ' ' ',')" --seeds $SEEDS \
   || die "some jobs failed twice"
 
@@ -116,6 +154,11 @@ for d in $DATASETS; do
   python assemble_ft.py "data/$d.json.gz" "$JOBS" "$RES/${d}_ft_$TAG.npz" $SEEDS | tee "logs/assemble_$d.txt" || die "assemble $d failed"
 done
 tar czf "g27_${TAG}_results.tar.gz" results logs
-echo; echo "ALL DONE $(date). Download: $HERE/g27_${TAG}_results.tar.gz"
-echo "Then on the Mac: see README.md section 4 (copy results to ~/doan_work/kaggle_ft/out and run g26_queue.sh with TAG=$TAG)."
-echo "Remember to DESTROY the vast instance after downloading (it keeps billing while it exists)."
+echo; echo "ALL DONE $(date). Results: $HERE/g27_${TAG}_results.tar.gz"
+STAGE=9; trap - ERR; set +e
+if [ -n "${RESULTS_REPO:-}" ]; then
+  if upload "$HERE/g27_${TAG}_results.tar.gz"; then echo "RESULTS UPLOADED to $RESULTS_REPO branch ${RESULTS_BRANCH:-vast-results} (runs/$RUN_ID/)"; shutdown_instance destroy
+  else echo "!!!! upload failed - instance will be STOPPED (not destroyed) so the results stay on its disk"; shutdown_instance stop; fi
+else
+  echo "Download it with scp, then DESTROY the instance on vast.ai (it keeps billing while it exists)."
+fi

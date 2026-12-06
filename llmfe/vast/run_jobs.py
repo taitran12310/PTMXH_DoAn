@@ -86,11 +86,11 @@ SIZES = {}
 
 
 def eta(todo, running, dur, ng):
-    """Rough remaining time: mean finished-job time per dataset (unknown datasets: scaled by text count vs a known one)."""
+    """Rough remaining time: mean finished-job time per dataset (unknown datasets: scaled by number of texts (inference over all nodes dominates; training steps are fixed))."""
     if not dur: return 0
     known = {d: np.mean(v) for d, v in dur.items()}
     ref_d, ref_t = next(iter(known.items()))
-    size = lambda d: SIZES.setdefault(d, len(json.load(gzip.open(os.path.join(DATA, f'{d}.json.gz'), 'rt'))['tr']))
+    size = lambda d: SIZES.setdefault(d, len(json.load(gzip.open(os.path.join(DATA, f'{d}.json.gz'), 'rt'))['texts']))
     cache = {}
 
     def t(d):

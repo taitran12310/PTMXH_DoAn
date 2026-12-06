@@ -22,3 +22,6 @@ __pycache__/
 .venv/
 .DS_Store
 .ipynb_checkpoints/
+llmfe/vast/upload.env
+llmfe/vast/deploy_key
+llmfe/vast/*_FAILED_logs.tar.gz
