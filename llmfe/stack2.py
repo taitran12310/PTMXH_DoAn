@@ -300,6 +300,25 @@ ADDENDUM 34 (07/12, written and committed to git BEFORE the instruction embeddin
       OURS-ABL-LM+RND+FB >= +0.3 AND no dataset below -0.5 vs LM.
   H8(t) (TwiUSD, motivated by G31, so weaker evidence): OURS-ABL-LM+t+FB - OURS-ABL-LM+FB > 0 on >= 4 of 5 splits AND mean >= +0.3.
   Reported whatever the outcome: E18 alone per tag, instruction vs no instruction (E18 and arm), the LM+RND control.
+ADDENDUM 35 (08/12/2026 02:12, written BEFORE any of these runs; answers the external review of the report, no method change).
+  G33a (descriptive) edge homophily h_edge = share of undirected edges whose endpoints have the same label, all labels,
+  on every dataset of the report (Cresci-15 off, Fox8, BotSim, TwiUSD-Biden, Instagram, Reddit, Cora, Citeseer).
+  G33b (descriptive) Reddit degree-only: LR on [log(1+deg)] and LR on the 5 role features, trained on TRAIN, C on val;
+  reported next to majority class and OURS (71.25). Question: how much of the Reddit label is explained by degree alone.
+  G33c C&S baseline (cs_baseline.py): Correct & Smooth (Huang et al. 2021) on a base MLP[bge, S] (Cresci: [features, S]),
+  MLP tuned on val like baselines.py (dropout .3/.5 x lr 1e-2/3e-3), then correct (train residuals) + smooth (train labels
+  clamped) with alpha1, alpha2 in {.5, .8, .9} chosen on val, 50 iterations, row-normalised adjacency. Same splits, 2 seeds
+  (Instagram 3). It uses the same neighbour-label signal as our E6/Lab features, so it is the fair label-aware baseline.
+  PRE-REGISTERED reading: OURS is reported as "better than a label-aware baseline" only where OURS - C&S >= +0.3 AND
+  (multi-split sets) paired t-test p < 0.05; "ngang" where |diff| < 0.3 or not significant; "kém hơn" where C&S - OURS >= 0.3.
+  No criterion is changed after seeing the result; whatever comes out goes into Bảng 4.2 / section 4.4.
+  G33d Fox8 phrase filter: rebuild the Fox8 bge embedding after DROPPING every tweet that matches the self-revealing regex
+  (as an ai|language model|i'm sorry|i am sorry|i cannot|i can't (fulfill|provide|comply)|openai|chatgpt), case-insensitive;
+  graph, labels and splits unchanged (fox8f_s0-4). Run the main config (FAIR=1, 2 seeds) and baselines.py on fox8f.
+  PRE-REGISTERED reading: if OURS drops by > 1.0 point vs 99.82, the report says Fox8 accuracy depends on leaked phrases;
+  otherwise it says the result holds without them. Number of removed tweets / affected accounts per class is reported.
+  G33e cost: wall time and peak memory (/usr/bin/time -l) of the main config, 1 seed, NTH=6, on Reddit (largest, 33k nodes)
+  and TwiUSD s0, on the Apple M1 / 16 GB laptop; text embedding time is measured separately for Fox8 (bge-small, MPS).
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
