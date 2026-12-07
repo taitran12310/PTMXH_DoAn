@@ -287,10 +287,23 @@ ADDENDUM 33 (07/12, written and committed to git BEFORE any embedding is compute
   mean over the 3 social datasets (Instagram, Reddit, TwiUSD) > 0. Reported whatever the outcome: E1 GCN[text] alone with
   each encoder, and the LM(Qwen3-Emb) arm against the GLBench best (Cora 82.11, Citeseer 73.04, Instagram 67.62, Reddit
   67.19). Only 0.6B fits the time budget; a 4B encoder is run afterwards only if time remains and is reported separately.
+ADDENDUM 34 (07/12, written and committed to git BEFORE the instruction embeddings are computed and BEFORE any TEMB2 run).
+  G32 = KEEP bge AND ADD an LLM-based encoder as one more expert (G31 replaced bge and lost on Instagram/Reddit, won on TwiUSD
+  5/5 splits; this design follows from seeing G31, so it is a follow-up on the same test sets, not an independent test).
+  TEMB2=qwen3e06,qwen3e06i adds, per tag, E18 GCN[tag] (same GCN/training as E1, input = that embedding) and arm
+  LM+tag = LM + {E18 GCN[tag]}; arm LM+RND = LM + {R18 Dirichlet random} is the noise control. qwen3e06 = G31 file (no
+  instruction); qwen3e06i = Qwen3-Embedding-0.6B with the task instruction (embed_qwen3.py INST=1, label names taken from the
+  dataset label_name / stance column, +40 tokens so node text keeps its budget). Runs: FAIR=1 ABL=1, 2 seeds, cora, citeseer,
+  instagram, reddit, twiusd_biden_s0..s4 (5 datasets, TwiUSD = mean of 5). Everything else unchanged.
+  PRE-REGISTERED, evaluated separately for each tag t:
+  C8(t) (method): mean over the 5 datasets of OURS-ABL-LM+t+FB - OURS-ABL-LM+FB >= +0.3 AND mean of OURS-ABL-LM+t+FB -
+      OURS-ABL-LM+RND+FB >= +0.3 AND no dataset below -0.5 vs LM.
+  H8(t) (TwiUSD, motivated by G31, so weaker evidence): OURS-ABL-LM+t+FB - OURS-ABL-LM+FB > 0 on >= 4 of 5 splits AND mean >= +0.3.
+  Reported whatever the outcome: E18 alone per tag, instruction vs no instruction (E18 and arm), the LM+RND control.
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from llmfe import graph, roles, library, D, GLBD
+from llmfe import graph, roles, library, D, GLBD, GLB
 from llmfe3 import masks_for, lab_std
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
@@ -489,6 +502,12 @@ for sd in range(SEEDS):
         arms = [('NOTEXT', ['E5 MLP[S]', 'E6 label propagation', 'A1 GCN[S]', 'A2 MLP[S,Lab]'])]
         arms.append(('LM', arms[0][1] + ['E1 GCN[bge]', 'E7 MLP[text,S,Lab]', 'A3 GCN[PROTO-bge]', 'A4 MLP[PROTO-bge,S,Lab]']))
         if len(srcs) > 1: arms.append(('LLM', arms[1][1] + ['E3 GCN[PROTO]', 'E4 MLP[PROTO,S,Lab]']))
+        if os.environ.get('TEMB2'):   # ADDENDUM 34 (G32): extra GCN expert on a second text encoder, kept next to bge
+            for tg in os.environ['TEMB2'].split(','):
+                T2 = np.load(f"{GLBD if ds in GLB else D}/{ds.split('_s')[0] if ds.startswith('twiusd') else ds}_{tg}.npy").astype(np.float32); assert len(T2) == N
+                P[f'E18 GCN[{tg}]'] = oof(gcn, T2, sd); arms.append((f'LM+{tg}', arms[1][1] + [f'E18 GCN[{tg}]']))
+                print(f'  TEMB2 {tg}: E18 val {vacc(P[f"E18 GCN[{tg}]"])*100:.2f} test {(P[f"E18 GCN[{tg}]"][te].argmax(1) == y[te]).mean()*100:.2f}', flush=True)
+            P['R18 random'] = np.random.default_rng(3000 + sd).dirichlet(np.ones(K), N); arms.append(('LM+RND', arms[1][1] + ['R18 random']))
         if FTP is not None:
             fid = np.full(len(tr), -1)
             for f_, (a_, b_) in enumerate(StratifiedKFold(5, shuffle=True, random_state=sd).split(tr, y[tr])): fid[b_] = f_

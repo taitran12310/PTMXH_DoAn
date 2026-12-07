@@ -1,7 +1,9 @@
 """ADDENDUM 33 (G31): Qwen3-Embedding node text embeddings, same nodes / order as the bge files read by llmfe.load.
 Last-token pooling (left padding), L2-normalised, no instruction prefix (documents), max 256 tokens.
 TwiUSD-Biden: mean over description + up to 20 tweets (96 tokens each), rows rebuilt exactly as zeroshot/prep_heldout.py.
-Usage: embed_qwen3.py <ds> [model=Qwen/Qwen3-Embedding-0.6B] [tag=qwen3e06]"""
+Usage: embed_qwen3.py <ds> [model=Qwen/Qwen3-Embedding-0.6B] [tag=qwen3e06]
+ADDENDUM 34 (G32): INST=1 prepends the Qwen3-Embedding task instruction 'Instruct: <task>\nQuery:' (INSTR below) and raises
+max_length by 40 tokens so the node text itself keeps the same token budget (256; TwiUSD 96 per text)."""
 import sys, os, csv, ast, collections, time, numpy as np, torch
 from transformers import AutoTokenizer, AutoModel
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'llmfe'))
@@ -9,12 +11,18 @@ from llmfe import D, GLBD, GLB
 ds = sys.argv[1]; name = sys.argv[2] if len(sys.argv) > 2 else 'Qwen/Qwen3-Embedding-0.6B'; tag = sys.argv[3] if len(sys.argv) > 3 else 'qwen3e06'
 tok = AutoTokenizer.from_pretrained(name, padding_side='left')
 m = AutoModel.from_pretrained(name, torch_dtype=torch.float16).eval().to('mps')
+INSTR = {'cora': 'Given the title and abstract of a research paper, classify its research topic',
+         'citeseer': 'Given the title and abstract of a research paper, classify its research topic',
+         'instagram': 'Given the profile text of an Instagram user, classify whether the user is a normal user or a commercial user',
+         'reddit': 'Given recent posts of a Reddit user, classify whether the user is a normal user or a popular user',
+         'twiusd_biden': "Given a Twitter user's profile or tweet, identify the user's stance toward Joe Biden: favor or against"}
+INST = os.environ.get('INST') == '1'; PFX = f'Instruct: {INSTR[ds]}\nQuery:' if INST else ''; XTRA = 40 if INST else 0
 
 def encode(T, maxlen, bs):
     order = sorted(range(len(T)), key=lambda i: len(T[i])); E = None; t0 = time.time()
     with torch.no_grad():
         for b in range(0, len(order), bs):
-            ii = order[b:b + bs]; x = tok([T[i] if T[i].strip() else ' ' for i in ii], padding=True, truncation=True, max_length=maxlen, return_tensors='pt').to('mps')
+            ii = order[b:b + bs]; x = tok([PFX + (T[i] if T[i].strip() else ' ') for i in ii], padding=True, truncation=True, max_length=maxlen + XTRA, return_tensors='pt').to('mps')
             h = m(**x).last_hidden_state[:, -1].float(); h = torch.nn.functional.normalize(h, dim=-1).cpu().numpy()
             if E is None: E = np.zeros((len(T), h.shape[1]), np.float32)
             E[ii] = h
