@@ -3,13 +3,15 @@ Last-token pooling (left padding), L2-normalised, no instruction prefix (documen
 TwiUSD-Biden: mean over description + up to 20 tweets (96 tokens each), rows rebuilt exactly as zeroshot/prep_heldout.py.
 Usage: embed_qwen3.py <ds> [model=Qwen/Qwen3-Embedding-0.6B] [tag=qwen3e06]
 ADDENDUM 34 (G32): INST=1 prepends the Qwen3-Embedding task instruction 'Instruct: <task>\nQuery:' (INSTR below) and raises
-max_length by 40 tokens so the node text itself keeps the same token budget (256; TwiUSD 96 per text)."""
+max_length by 40 tokens so the node text itself keeps the same token budget (256; TwiUSD 96 per text).
+ADDENDUM 36 (G34e): a BAAI/bge-* model name switches to right padding + CLS pooling (bge's own recipe), nothing else changes."""
 import sys, os, csv, ast, collections, time, numpy as np, torch
 from transformers import AutoTokenizer, AutoModel
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'llmfe'))
 from llmfe import D, GLBD, GLB
 ds = sys.argv[1]; name = sys.argv[2] if len(sys.argv) > 2 else 'Qwen/Qwen3-Embedding-0.6B'; tag = sys.argv[3] if len(sys.argv) > 3 else 'qwen3e06'
-tok = AutoTokenizer.from_pretrained(name, padding_side='left')
+BGE = 'bge' in name.lower()
+tok = AutoTokenizer.from_pretrained(name, padding_side='right' if BGE else 'left')
 m = AutoModel.from_pretrained(name, torch_dtype=torch.float16).eval().to('mps')
 INSTR = {'cora': 'Given the title and abstract of a research paper, classify its research topic',
          'citeseer': 'Given the title and abstract of a research paper, classify its research topic',
@@ -23,7 +25,7 @@ def encode(T, maxlen, bs):
     with torch.no_grad():
         for b in range(0, len(order), bs):
             ii = order[b:b + bs]; x = tok([PFX + (T[i] if T[i].strip() else ' ') for i in ii], padding=True, truncation=True, max_length=maxlen + XTRA, return_tensors='pt').to('mps')
-            h = m(**x).last_hidden_state[:, -1].float(); h = torch.nn.functional.normalize(h, dim=-1).cpu().numpy()
+            h = m(**x).last_hidden_state[:, 0 if BGE else -1].float(); h = torch.nn.functional.normalize(h, dim=-1).cpu().numpy()
             if E is None: E = np.zeros((len(T), h.shape[1]), np.float32)
             E[ii] = h
             if (b // bs) % 50 == 0: print(f'  {b}/{len(T)} {time.time() - t0:.0f}s', flush=True)
