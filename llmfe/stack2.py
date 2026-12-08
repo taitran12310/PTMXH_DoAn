@@ -319,6 +319,26 @@ ADDENDUM 35 (08/12/2026 02:12, written BEFORE any of these runs; answers the ext
   otherwise it says the result holds without them. Number of removed tweets / affected accounts per class is reported.
   G33e cost: wall time and peak memory (/usr/bin/time -l) of the main config, 1 seed, NTH=6, on Reddit (largest, 33k nodes)
   and TwiUSD s0, on the Apple M1 / 16 GB laptop; text embedding time is measured separately for Fox8 (bge-small, MPS).
+ADDENDUM 36 (08/12/2026 09:59, written BEFORE any of these runs; answers the 4th external review, no method change).
+  G34a macro-F1 on the 5-split sets: rerun the main config (FAIR=1, 2 seeds) with SAVEP on fox8_s0-4, botsim_s0-4,
+  twiusd_biden_s0-4 (accuracy must reproduce fair_fb.txt, else reported as a mismatch); report macro-F1 of OURS-FAIR+FB.
+  G34b expert ablation (offline, saved OOF predictions, nothing retrained): refit the same train-only LR stacking (C on val)
+  + fallback with each FAIR expert removed in turn, on every dataset with saved FAIR predictions. Descriptive reading: an
+  expert "matters" where removing it lowers test acc by >= 0.3 (5-split sets: mean over splits AND paired t p < 0.05).
+  Concatenate-vs-split question: OURS vs E7 MLP[text,S,Lab] (all sources in one MLP) from the same runs, and vs the
+  27/11 GCN[text+PROTO+S+Lab] on Reddit (protofeat.py). "Tách nguồn tốt hơn ghép" only where OURS - E7 >= 0.3
+  (5-split sets also Nadeau-Bengio corrected p < 0.05).
+  G34c McNemar (exact binomial on discordant test nodes), per seed: Cresci-15 OURS-FAIR+FB vs BotRGCN (preds_brg E12);
+  Reddit OURS-FAIR+FB vs the tuned GCN[bge] of protofeat.py (gcn_tuned, rerun with seeds 0,1 and saved predictions).
+  Reading: "khác biệt có ý nghĩa" only if p < 0.05 for both seeds.
+  G34d Nadeau-Bengio corrected paired t (n_test/n_train) for every 5-split comparison of chapter 4 (OURS vs best
+  baseline, OURS vs C&S). No new run.
+  G34e larger non-LLM encoder control on TwiUSD-Biden: BAAI/bge-large-en-v1.5 (335M), same text protocol as bge-small /
+  Qwen3 (description + up to 20 tweets, 96 tokens each, mean, L2), CLS pooling; TEMB2=bgel ABL=1 FAIR=1, 2 seeds, 5 splits.
+  d_bgel = LM+bgel - LM per split, compared with d_qwen = LM+qwen3e06 - LM (+0.52, G32).
+  PRE-REGISTERED reading: if mean d_bgel >= +0.32 (= d_qwen - 0.2) the report says the TwiUSD gain is NOT specific to an
+  LLM-based encoder; if mean d_bgel < +0.2 AND d_qwen - d_bgel > 0 on >= 4 of 5 splits, it says Qwen3-Embedding adds
+  beyond a larger non-LLM encoder; otherwise "chưa phân biệt được". Reported whatever the outcome.
 Usage: stack2.py <dataset> <comma list of LLM layer caches> [seeds]"""
 import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F, scipy.sparse as sp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
