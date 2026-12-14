@@ -1,0 +1,15 @@
+== (a) MGTAB full labels, 5 official splits (seed-mean per split)
+  stance: OURS vs reproduced RGT                 n= 5  mean diff +3.96 (sd 0.90, wins 5/5)  paired t p=0.0006  Wilcoxon p=0.0625
+  stance: OURS vs published RGT mean             n= 5  mean 88.98 vs 87.78 (+1.20)  one-sample t p=0.0992
+  bot: OURS vs reproduced RGT                    n= 5  mean diff +2.93 (sd 0.27, wins 5/5)  paired t p=0.0000  Wilcoxon p=0.0625
+  bot: OURS vs published RGT mean                n= 5  mean 92.58 vs 92.12 (+0.46)  one-sample t p=0.2038
+== (b) single-split datasets: 95% bootstrap CI of OURS test acc (2000 resamples of test nodes)
+  Cresci-15 (BRG+FB)                                   n_test= 1058 acc 98.53  CI [97.83, 99.20]  published best 98.60 -> TIE (published inside CI)
+  Reddit (FAIR+FB)                                     n_test=26811 acc 71.25  CI [70.73, 71.76]  published best 67.19 -> ABOVE
+  Instagram (FAIR+FB, saved run WITHOUT LLM caches)    n_test= 9089 acc 66.78  CI [65.84, 67.69]  published best 67.62 -> TIE (published inside CI)
+== (c) low labels: OURS vs RGT on the SAME selected label sets (G18 FL + G21 FeatProp), MGTAB stance splits 1-4
+  pre-registered: 16 cells (FL + FP)             n=16  mean diff +3.01 (sd 1.72, wins 16/16)  paired t p=0.0000  Wilcoxon p=0.0004
+    FL only (8 cells)                            n= 8  mean diff +2.89 (sd 1.27, wins 8/8)  paired t p=0.0003  Wilcoxon p=0.0078
+    FP only (8 cells)                            n= 8  mean diff +3.13 (sd 2.17, wins 8/8)  paired t p=0.0048  Wilcoxon p=0.0078
+  reported extra (not pre-registered in (c)): random label sets, splits 1-2 (G4/G16)
+    random sets (4 cells)                        n= 4  mean diff +1.00 (sd 0.95, wins 3/4)  paired t p=0.1250  Wilcoxon p=0.2500

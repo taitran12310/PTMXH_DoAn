@@ -1,0 +1,65 @@
+[reddit] N=33434 K=2 model=Qwen/Qwen2.5-1.5B dev=cuda maxlen=256 jobs=[(0, 1), (0, 3), (1, 0), (1, 2), (1, 4)]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<05:09,  1.09it/s]Loading weights:  43%|████▎     | 147/338 [00:01<00:01, 188.10it/s]Loading weights:  62%|██████▏   | 210/338 [00:01<00:00, 157.41it/s]Loading weights:  74%|███████▍  | 250/338 [00:01<00:00, 158.47it/s]Loading weights:  83%|████████▎ | 281/338 [00:02<00:00, 144.57it/s]Loading weights:  90%|█████████ | 305/338 [00:02<00:00, 145.04it/s]Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 147.53it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 140.37it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/kaggle/working/ft_worker.py:71: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0); scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step()
+  reddit s0 f1 epoch 1/3: val acc 56.08  (466s)
+  reddit s0 f1 epoch 2/3: val acc 58.92  (928s)
+  reddit s0 f1 epoch 3/3: val acc 59.26  (1387s)
+  DONE reddit s0 f1: best val 59.26 at epoch 3, 2358s -> /kaggle/working/ft_jobs/reddit_s0_f1.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:18,  1.70it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 239.02it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 243.85it/s]Loading weights:  73%|███████▎  | 246/338 [00:01<00:00, 235.13it/s]Loading weights:  85%|████████▍ | 286/338 [00:01<00:00, 250.52it/s]Loading weights:  96%|█████████▌| 323/338 [00:01<00:00, 257.29it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 223.71it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  reddit s0 f3 epoch 1/3: val acc 54.25  (460s)
+  reddit s0 f3 epoch 2/3: val acc 58.65  (916s)
+  reddit s0 f3 epoch 3/3: val acc 60.81  (1373s)
+  DONE reddit s0 f3: best val 60.81 at epoch 3, 2346s -> /kaggle/working/ft_jobs/reddit_s0_f3.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:09,  1.35it/s]Loading weights:  62%|██████▏   | 208/338 [00:00<00:00, 329.65it/s]Loading weights:  94%|█████████▍| 317/338 [00:01<00:00, 316.19it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 270.95it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  reddit s1 f0 epoch 1/3: val acc 55.69  (464s)
+  reddit s1 f0 epoch 2/3: val acc 59.16  (925s)
+  reddit s1 f0 epoch 3/3: val acc 59.53  (1384s)
+  DONE reddit s1 f0: best val 59.53 at epoch 3, 2361s -> /kaggle/working/ft_jobs/reddit_s1_f0.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:21,  1.67it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 324.78it/s]Loading weights:  78%|███████▊  | 265/338 [00:01<00:00, 288.60it/s]Loading weights:  97%|█████████▋| 328/338 [00:01<00:00, 270.24it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 251.08it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  reddit s1 f2 epoch 1/3: val acc 58.58  (460s)
+  reddit s1 f2 epoch 2/3: val acc 57.55  (921s)
+  reddit s1 f2 epoch 3/3: val acc 59.80  (1383s)
+  DONE reddit s1 f2: best val 59.80 at epoch 3, 2355s -> /kaggle/working/ft_jobs/reddit_s1_f2.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:32,  1.24it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 314.84it/s]Loading weights:  94%|█████████▍| 319/338 [00:01<00:00, 309.76it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 260.73it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  reddit s1 f4 epoch 1/3: val acc 55.93  (459s)
+  reddit s1 f4 epoch 2/3: val acc 58.43  (919s)
+  reddit s1 f4 epoch 3/3: val acc 58.83  (1376s)
+  DONE reddit s1 f4: best val 58.83 at epoch 3, 2347s -> /kaggle/working/ft_jobs/reddit_s1_f4.npz

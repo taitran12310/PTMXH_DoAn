@@ -1,0 +1,6 @@
+== stance: new splits [5, 6, 7, 8, 9] -> 88.28 90.05 88.09 89.41 88.58
+   new splits only: mean 88.88 (+1.10 vs published 87.78)
+   all 10 splits: mean 88.93 sd 1.00 (+1.15)  one-sample t p=0.0055  [PRE-REGISTERED 10 splits]  -> SIGNIFICANT
+== bot: new splits [5] -> 92.94
+   new splits only: mean 92.94 (+0.82 vs published 92.12)
+   all 6 splits: mean 92.64 sd 0.62 (+0.52)  one-sample t p=0.0965  [REDUCED (6 splits, not the registered 10; no significance claim)]

@@ -1,0 +1,154 @@
+### cresci15_off 01:31
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  BRG: x (5301, 1542), 2 relations, 14220 edges
+  fallback: stack val 97.38 vs E7 MLP[text,S,Lab] val 94.95 -> stack
+  BRG fallback: stack val 97.01 vs E12 BotRGCN[official feats, all relations] val 95.70
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07 -> stack
+  BRG fallback: stack val 97.01 vs E4 MLP[PROTO,S,Lab] val 96.07
+  seed 1 done (fair, C=0.1)
+== cresci15_off N=5301 K=2 |tr|=3708 |va|=535 |te|=1058 sources=1
+  E1 GCN[bge]                acc= 98.30±0.00
+  E3 GCN[PROTO]              acc= 91.12±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 94.52±0.19
+  E5 MLP[S]                  acc= 91.68±0.19
+  E6 label propagation       acc= 84.31±0.00
+  E7 MLP[text,S,Lab]         acc= 98.44±0.14
+  OURS-FAIR stacking (train-only) acc= 98.11±0.00
+  OURS-FAIR+FB               acc= 98.11±0.00
+  E12 BotRGCN[official feats, all relations] acc= 98.77±0.19
+  OURS-BRG stacking          acc= 98.53±0.05
+  OURS-BRG+FB                acc= 98.53±0.05
+  E1 GCN[bge] (full train)   acc= 98.30±0.09
+  E3 GCN[PROTO] (full train) acc= 91.12±0.09
+  CRITERION cresci15_off: OURS 98.11 vs GLBench best 98.6 -> -0.49 | vs best expert -0.66
+### mgtab_stance_off0 01:50
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  REL: 7 relations, union edges 1805712 (base graph 662502)
+  BRG: x (10199, 788), 7 relations, 1700108 edges
+  fallback: stack val 86.86 vs E7 MLP[text,S,Lab] val 85.69 -> stack
+  REL fallback: stack val 89.66 vs E8 MLP[PROTO,PRR,S,Lab] val 88.38
+  BRG fallback: stack val 89.41 vs E8 MLP[PROTO,PRR,S,Lab] val 88.38
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 86.91 vs E7 MLP[text,S,Lab] val 85.44 -> stack
+  REL fallback: stack val 89.36 vs E8 MLP[PROTO,PRR,S,Lab] val 88.09
+  BRG fallback: stack val 89.26 vs E8 MLP[PROTO,PRR,S,Lab] val 88.09
+  seed 1 done (fair, C=0.1)
+== mgtab_stance_off0 N=10199 K=3 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 81.37±0.29
+  E3 GCN[PROTO]              acc= 77.40±0.25
+  E4 MLP[PROTO,S,Lab]        acc= 83.28±0.05
+  E5 MLP[S]                  acc= 74.85±0.44
+  E6 label propagation       acc= 48.43±0.00
+  E7 MLP[text,S,Lab]         acc= 85.83±0.25
+  OURS-FAIR stacking (train-only) acc= 85.83±0.15
+  OURS-FAIR+FB               acc= 85.83±0.15
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 86.32±0.15
+  E9 GCN[bge] all relations  acc= 85.93±0.64
+  OURS-REL stacking          acc= 87.55±0.39
+  OURS-REL+FB                acc= 87.55±0.39
+  E12 BotRGCN[official feats, all relations] acc= 85.74±0.15
+  OURS-BRG stacking          acc= 87.99±0.05
+  OURS-BRG+FB                acc= 87.99±0.05
+  E1 GCN[bge] (full train)   acc= 81.62±0.05
+  E3 GCN[PROTO] (full train) acc= 77.30±0.15
+  CRITERION mgtab_stance_off0: OURS 85.83 vs GLBench best 87.78 -> -1.95 | vs best expert -0.49
+### mgtab_bot_off0 02:45
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  REL: 7 relations, union edges 1805712 (base graph 662502)
+  BRG: x (10199, 788), 7 relations, 1700108 edges
+  fallback: stack val 91.96 vs E7 MLP[text,S,Lab] val 90.93 -> stack
+  REL fallback: stack val 92.94 vs E8 MLP[PROTO,PRR,S,Lab] val 91.57
+  BRG fallback: stack val 93.14 vs E8 MLP[PROTO,PRR,S,Lab] val 91.57
+  seed 0 done (fair, C=1)
+  fallback: stack val 91.91 vs E4 MLP[PROTO,S,Lab] val 91.32 -> stack
+  REL fallback: stack val 92.84 vs E8 MLP[PROTO,PRR,S,Lab] val 91.72
+  BRG fallback: stack val 93.04 vs E8 MLP[PROTO,PRR,S,Lab] val 91.72
+  seed 1 done (fair, C=1)
+== mgtab_bot_off0 N=10199 K=2 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 85.29±0.00
+  E3 GCN[PROTO]              acc= 80.25±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 90.98±0.10
+  E5 MLP[S]                  acc= 85.20±0.00
+  E6 label propagation       acc= 72.65±0.00
+  E7 MLP[text,S,Lab]         acc= 90.05±0.05
+  OURS-FAIR stacking (train-only) acc= 91.42±0.15
+  OURS-FAIR+FB               acc= 91.42±0.15
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 91.42±0.05
+  E9 GCN[bge] all relations  acc= 84.85±0.25
+  OURS-REL stacking          acc= 91.47±0.10
+  OURS-REL+FB                acc= 91.47±0.10
+  E12 BotRGCN[official feats, all relations] acc= 88.28±0.64
+  OURS-BRG stacking          acc= 91.52±0.25
+  OURS-BRG+FB                acc= 91.52±0.25
+  E1 GCN[bge] (full train)   acc= 85.59±0.29
+  E3 GCN[PROTO] (full train) acc= 80.39±0.10
+  CRITERION mgtab_bot_off0: OURS 91.42 vs GLBench best 92.12 -> -0.70 | vs best expert -0.00
+### mgtab_stance_off1 03:31
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  REL: 7 relations, union edges 1805712 (base graph 662502)
+  BRG: x (10199, 788), 7 relations, 1700108 edges
+  fallback: stack val 85.64 vs E7 MLP[text,S,Lab] val 85.59 -> stack
+  REL fallback: stack val 88.97 vs E8 MLP[PROTO,PRR,S,Lab] val 87.06
+  BRG fallback: stack val 89.26 vs E8 MLP[PROTO,PRR,S,Lab] val 87.06
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 85.98 vs E7 MLP[text,S,Lab] val 85.39 -> stack
+  REL fallback: stack val 89.46 vs E8 MLP[PROTO,PRR,S,Lab] val 87.06
+  BRG fallback: stack val 89.56 vs E8 MLP[PROTO,PRR,S,Lab] val 87.06
+  seed 1 done (fair, C=0.1)
+== mgtab_stance_off1 N=10199 K=3 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 83.77±0.05
+  E3 GCN[PROTO]              acc= 80.39±0.20
+  E4 MLP[PROTO,S,Lab]        acc= 85.54±0.05
+  E5 MLP[S]                  acc= 77.60±0.05
+  E6 label propagation       acc= 48.33±0.00
+  E7 MLP[text,S,Lab]         acc= 87.30±0.25
+  OURS-FAIR stacking (train-only) acc= 88.77±0.05
+  OURS-FAIR+FB               acc= 88.77±0.05
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 88.68±0.05
+  E9 GCN[bge] all relations  acc= 87.89±0.25
+  OURS-REL stacking          acc= 90.64±0.05
+  OURS-REL+FB                acc= 90.64±0.05
+  E12 BotRGCN[official feats, all relations] acc= 86.52±0.34
+  OURS-BRG stacking          acc= 90.39±0.29
+  OURS-BRG+FB                acc= 90.39±0.29
+  E1 GCN[bge] (full train)   acc= 84.02±0.00
+  E3 GCN[PROTO] (full train) acc= 80.29±0.20
+  CRITERION mgtab_stance_off1: OURS 88.77 vs GLBench best 87.78 -> +0.99 | vs best expert +0.10
+### mgtab_bot_off1 04:16
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  REL: 7 relations, union edges 1805712 (base graph 662502)
+  BRG: x (10199, 788), 7 relations, 1700108 edges
+  fallback: stack val 91.67 vs E4 MLP[PROTO,S,Lab] val 90.49 -> stack
+  REL fallback: stack val 91.52 vs E4 MLP[PROTO,S,Lab] val 90.49
+  BRG fallback: stack val 92.06 vs E4 MLP[PROTO,S,Lab] val 90.49
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 91.76 vs E4 MLP[PROTO,S,Lab] val 90.39 -> stack
+  REL fallback: stack val 91.91 vs E8 MLP[PROTO,PRR,S,Lab] val 90.78
+  BRG fallback: stack val 92.11 vs E8 MLP[PROTO,PRR,S,Lab] val 90.78
+  seed 1 done (fair, C=0.01)
+== mgtab_bot_off1 N=10199 K=2 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 86.86±0.20
+  E3 GCN[PROTO]              acc= 82.70±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 92.16±0.29
+  E5 MLP[S]                  acc= 87.35±0.00
+  E6 label propagation       acc= 73.82±0.00
+  E7 MLP[text,S,Lab]         acc= 91.72±0.05
+  OURS-FAIR stacking (train-only) acc= 92.70±0.05
+  OURS-FAIR+FB               acc= 92.70±0.05
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 91.72±0.15
+  E9 GCN[bge] all relations  acc= 84.90±0.10
+  OURS-REL stacking          acc= 92.45±0.00
+  OURS-REL+FB                acc= 92.45±0.00
+  E12 BotRGCN[official feats, all relations] acc= 89.51±0.49
+  OURS-BRG stacking          acc= 92.50±0.15
+  OURS-BRG+FB                acc= 92.50±0.15
+  E1 GCN[bge] (full train)   acc= 86.18±0.10
+  E3 GCN[PROTO] (full train) acc= 82.60±0.15
+  CRITERION mgtab_bot_off1: OURS 92.70 vs GLBench best 92.12 -> +0.58 | vs best expert +0.54
+G9DONE

@@ -1,0 +1,121 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[cora] N=2708 K=7 model=Qwen/Qwen2.5-1.5B dev=cuda maxlen=256 jobs=[(0, 1), (0, 3), (1, 0), (1, 2), (1, 4)]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<08:44,  1.56s/it]Loading weights:  51%|█████     | 171/338 [00:01<00:01, 140.59it/s]Loading weights:  75%|███████▍  | 252/338 [00:02<00:00, 143.35it/s]Loading weights:  90%|████████▉ | 303/338 [00:02<00:00, 139.52it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 121.03it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/kaggle/working/ft_worker.py:71: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0); scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step()
+  cora s0 f1 epoch 1/14: val acc 20.60  (53s)
+  cora s0 f1 epoch 2/14: val acc 16.20  (81s)
+  cora s0 f1 epoch 3/14: val acc 20.60  (111s)
+  cora s0 f1 epoch 4/14: val acc 30.80  (144s)
+  cora s0 f1 epoch 5/14: val acc 33.20  (175s)
+  cora s0 f1 epoch 6/14: val acc 37.00  (207s)
+  cora s0 f1 epoch 7/14: val acc 41.20  (238s)
+  cora s0 f1 epoch 8/14: val acc 41.20  (270s)
+  cora s0 f1 epoch 9/14: val acc 42.60  (301s)
+  cora s0 f1 epoch 10/14: val acc 41.20  (332s)
+  cora s0 f1 epoch 11/14: val acc 41.80  (364s)
+  cora s0 f1 epoch 12/14: val acc 42.20  (395s)
+  cora s0 f1 epoch 13/14: val acc 42.40  (426s)
+  cora s0 f1 epoch 14/14: val acc 42.80  (457s)
+  DONE cora s0 f1: best val 42.80 at epoch 14, 542s -> /kaggle/working/ft_jobs/cora_s0_f1.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:09,  1.78it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 238.53it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 247.24it/s]Loading weights:  67%|██████▋   | 228/338 [00:01<00:00, 252.00it/s]Loading weights:  79%|███████▊  | 266/338 [00:01<00:00, 250.29it/s]Loading weights:  88%|████████▊ | 299/338 [00:01<00:00, 232.92it/s]Loading weights:  97%|█████████▋| 328/338 [00:01<00:00, 238.34it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 220.00it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  cora s0 f3 epoch 1/14: val acc 12.60  (35s)
+  cora s0 f3 epoch 2/14: val acc 14.20  (66s)
+  cora s0 f3 epoch 3/14: val acc 17.60  (98s)
+  cora s0 f3 epoch 4/14: val acc 24.80  (130s)
+  cora s0 f3 epoch 5/14: val acc 26.20  (162s)
+  cora s0 f3 epoch 6/14: val acc 35.20  (193s)
+  cora s0 f3 epoch 7/14: val acc 39.60  (225s)
+  cora s0 f3 epoch 8/14: val acc 37.40  (256s)
+  cora s0 f3 epoch 9/14: val acc 36.40  (288s)
+  cora s0 f3 epoch 10/14: val acc 39.60  (318s)
+  cora s0 f3 epoch 11/14: val acc 41.40  (350s)
+  cora s0 f3 epoch 12/14: val acc 41.60  (381s)
+  cora s0 f3 epoch 13/14: val acc 41.20  (412s)
+  cora s0 f3 epoch 14/14: val acc 41.40  (444s)
+  DONE cora s0 f3: best val 41.60 at epoch 12, 528s -> /kaggle/working/ft_jobs/cora_s0_f3.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:46,  1.49it/s]Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 278.28it/s]Loading weights:  74%|███████▍  | 251/338 [00:01<00:00, 266.37it/s]Loading weights:  92%|█████████▏| 312/338 [00:01<00:00, 250.12it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 227.21it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  cora s1 f0 epoch 1/14: val acc 37.80  (35s)
+  cora s1 f0 epoch 2/14: val acc 14.40  (66s)
+  cora s1 f0 epoch 3/14: val acc 19.00  (98s)
+  cora s1 f0 epoch 4/14: val acc 27.40  (129s)
+  cora s1 f0 epoch 5/14: val acc 34.60  (160s)
+  cora s1 f0 epoch 6/14: val acc 30.80  (192s)
+  cora s1 f0 epoch 7/14: val acc 35.20  (224s)
+  cora s1 f0 epoch 8/14: val acc 38.60  (255s)
+  cora s1 f0 epoch 9/14: val acc 37.00  (286s)
+  cora s1 f0 epoch 10/14: val acc 37.00  (317s)
+  cora s1 f0 epoch 11/14: val acc 39.00  (348s)
+  cora s1 f0 epoch 12/14: val acc 40.00  (379s)
+  cora s1 f0 epoch 13/14: val acc 40.20  (410s)
+  cora s1 f0 epoch 14/14: val acc 40.40  (441s)
+  DONE cora s1 f0: best val 40.40 at epoch 14, 526s -> /kaggle/working/ft_jobs/cora_s1_f0.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:11,  1.34it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 379.36it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 289.32it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  cora s1 f2 epoch 1/14: val acc 11.80  (34s)
+  cora s1 f2 epoch 2/14: val acc 13.80  (65s)
+  cora s1 f2 epoch 3/14: val acc 20.60  (96s)
+  cora s1 f2 epoch 4/14: val acc 24.20  (128s)
+  cora s1 f2 epoch 5/14: val acc 31.60  (160s)
+  cora s1 f2 epoch 6/14: val acc 31.80  (191s)
+  cora s1 f2 epoch 7/14: val acc 43.40  (223s)
+  cora s1 f2 epoch 8/14: val acc 46.20  (255s)
+  cora s1 f2 epoch 9/14: val acc 43.40  (286s)
+  cora s1 f2 epoch 10/14: val acc 41.20  (317s)
+  cora s1 f2 epoch 11/14: val acc 40.40  (349s)
+  cora s1 f2 epoch 12/14: val acc 40.80  (380s)
+  cora s1 f2 epoch 13/14: val acc 40.80  (411s)
+  cora s1 f2 epoch 14/14: val acc 40.80  (442s)
+  DONE cora s1 f2: best val 46.20 at epoch 8, 527s -> /kaggle/working/ft_jobs/cora_s1_f2.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:53,  1.44it/s]Loading weights:  76%|███████▌  | 256/338 [00:00<00:00, 435.43it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 308.68it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  cora s1 f4 epoch 1/14: val acc 9.40  (34s)
+  cora s1 f4 epoch 2/14: val acc 14.00  (66s)
+  cora s1 f4 epoch 3/14: val acc 14.40  (98s)
+  cora s1 f4 epoch 4/14: val acc 15.20  (129s)
+  cora s1 f4 epoch 5/14: val acc 25.40  (161s)
+  cora s1 f4 epoch 6/14: val acc 32.40  (193s)
+  cora s1 f4 epoch 7/14: val acc 32.80  (225s)
+  cora s1 f4 epoch 8/14: val acc 39.00  (256s)
+  cora s1 f4 epoch 9/14: val acc 37.20  (288s)
+  cora s1 f4 epoch 10/14: val acc 37.60  (319s)
+  cora s1 f4 epoch 11/14: val acc 38.00  (350s)
+  cora s1 f4 epoch 12/14: val acc 38.00  (382s)
+  cora s1 f4 epoch 13/14: val acc 38.20  (413s)
+  cora s1 f4 epoch 14/14: val acc 38.40  (445s)
+  DONE cora s1 f4: best val 39.00 at epoch 8, 530s -> /kaggle/working/ft_jobs/cora_s1_f4.npz

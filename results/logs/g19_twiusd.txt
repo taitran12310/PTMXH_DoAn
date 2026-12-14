@@ -1,0 +1,361 @@
+### twiusd_biden_s0 RANDOM 0.01 10:07
+  LOWLAB 0.01: |tr|=33
+  fallback: stack val 80.29 vs E3 GCN[PROTO] val 81.92 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 81.37 vs E6 label propagation val 81.65 -> E6 label propagation
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s0 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 78.50±0.27
+  E3 GCN[PROTO]              acc= 82.34±0.59
+  E4 MLP[PROTO,S,Lab]        acc= 74.62±0.00
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 81.57±0.00
+  E7 MLP[text,S,Lab]         acc= 69.24±1.22
+  OURS-FAIR stacking (train-only) acc= 81.44±1.04
+  OURS-FAIR+FB               acc= 82.25±0.68
+  E1 GCN[bge] (full train)   acc= 77.15±0.09
+  E3 GCN[PROTO] (full train) acc= 82.52±0.14
+  CRITERION twiusd_biden_s0: OURS 81.44 vs GLBench best nan -> +nan | vs best expert -1.08
+### twiusd_biden_s0 FL 0.01 10:09
+  SELIDX ~/doan_work/selidx/twiusd_biden_s0_0.01.npy: |tr|=33 counts [ 7 26]
+  fallback: stack val 82.10 vs E3 GCN[PROTO] val 83.27 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=10)
+  fallback: stack val 82.01 vs E3 GCN[PROTO] val 84.36 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s0 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 82.66±0.18
+  E3 GCN[PROTO]              acc= 83.97±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 81.35±0.14
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.58±0.00
+  E7 MLP[text,S,Lab]         acc= 72.94±0.05
+  OURS-FAIR stacking (train-only) acc= 81.84±0.18
+  OURS-FAIR+FB               acc= 83.97±0.14
+  E1 GCN[bge] (full train)   acc= 82.34±0.05
+  E3 GCN[PROTO] (full train) acc= 83.74±0.00
+  CRITERION twiusd_biden_s0: OURS 81.84 vs GLBench best nan -> +nan | vs best expert -2.12
+### twiusd_biden_s0 RANDOM 0.02 10:11
+  LOWLAB 0.02: |tr|=66
+  fallback: stack val 87.16 vs E3 GCN[PROTO] val 85.35 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 85.44 vs E3 GCN[PROTO] val 85.17 -> stack
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s0 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 81.57±0.09
+  E3 GCN[PROTO]              acc= 86.31±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 84.24±0.05
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 82.66±0.00
+  E7 MLP[text,S,Lab]         acc= 72.54±1.08
+  OURS-FAIR stacking (train-only) acc= 86.09±0.90
+  OURS-FAIR+FB               acc= 86.09±0.90
+  E1 GCN[bge] (full train)   acc= 81.26±0.23
+  E3 GCN[PROTO] (full train) acc= 85.86±0.14
+  CRITERION twiusd_biden_s0: OURS 86.09 vs GLBench best nan -> +nan | vs best expert -0.23
+### twiusd_biden_s0 FL 0.02 10:13
+  SELIDX ~/doan_work/selidx/twiusd_biden_s0_0.02.npy: |tr|=66 counts [14 52]
+  fallback: stack val 85.90 vs E3 GCN[PROTO] val 86.80 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 86.35 vs E1 GCN[bge] val 86.17 -> stack
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s0 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 84.73±0.72
+  E3 GCN[PROTO]              acc= 87.08±0.18
+  E4 MLP[PROTO,S,Lab]        acc= 85.37±0.45
+  E5 MLP[S]                  acc= 74.75±0.05
+  E6 label propagation       acc= 83.20±0.00
+  E7 MLP[text,S,Lab]         acc= 76.24±0.18
+  OURS-FAIR stacking (train-only) acc= 86.31±0.23
+  OURS-FAIR+FB               acc= 86.90±0.36
+  E1 GCN[bge] (full train)   acc= 84.60±0.23
+  E3 GCN[PROTO] (full train) acc= 86.86±0.50
+  CRITERION twiusd_biden_s0: OURS 86.31 vs GLBench best nan -> +nan | vs best expert -0.77
+### twiusd_biden_s1 RANDOM 0.01 10:15
+  LOWLAB 0.01: |tr|=33
+  fallback: stack val 82.91 vs E3 GCN[PROTO] val 84.36 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=1)
+  fallback: stack val 84.99 vs E1 GCN[bge] val 85.90 -> E1 GCN[bge]
+  seed 1 done (fair, C=1)
+== twiusd_biden_s1 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 83.20±0.72
+  E3 GCN[PROTO]              acc= 83.74±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 82.07±0.05
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.94±0.00
+  E7 MLP[text,S,Lab]         acc= 72.58±0.59
+  OURS-FAIR stacking (train-only) acc= 82.61±1.49
+  OURS-FAIR+FB               acc= 83.83±0.09
+  E1 GCN[bge] (full train)   acc= 84.10±0.54
+  E3 GCN[PROTO] (full train) acc= 83.74±0.09
+  CRITERION twiusd_biden_s1: OURS 82.61 vs GLBench best nan -> +nan | vs best expert -1.49
+### twiusd_biden_s1 FL 0.01 10:17
+  SELIDX ~/doan_work/selidx/twiusd_biden_s1_0.01.npy: |tr|=33 counts [ 8 25]
+  fallback: stack val 85.90 vs E3 GCN[PROTO] val 86.98 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 85.99 vs E3 GCN[PROTO] val 86.44 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s1 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 84.19±0.18
+  E3 GCN[PROTO]              acc= 83.97±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 79.04±2.53
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 81.48±0.00
+  E7 MLP[text,S,Lab]         acc= 77.24±0.54
+  OURS-FAIR stacking (train-only) acc= 85.05±0.32
+  OURS-FAIR+FB               acc= 83.97±0.05
+  E1 GCN[bge] (full train)   acc= 83.83±0.27
+  E3 GCN[PROTO] (full train) acc= 83.79±0.23
+  CRITERION twiusd_biden_s1: OURS 85.05 vs GLBench best nan -> +nan | vs best expert +0.86
+### twiusd_biden_s1 RANDOM 0.02 10:19
+  LOWLAB 0.02: |tr|=66
+  fallback: stack val 85.90 vs E1 GCN[bge] val 86.71 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 88.07 vs E1 GCN[bge] val 86.80 -> stack
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s1 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 84.73±0.27
+  E3 GCN[PROTO]              acc= 80.76±0.18
+  E4 MLP[PROTO,S,Lab]        acc= 79.31±1.99
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 82.66±0.00
+  E7 MLP[text,S,Lab]         acc= 75.11±0.50
+  OURS-FAIR stacking (train-only) acc= 85.95±1.13
+  OURS-FAIR+FB               acc= 86.04±1.04
+  E1 GCN[bge] (full train)   acc= 84.96±0.05
+  E3 GCN[PROTO] (full train) acc= 81.48±0.09
+  CRITERION twiusd_biden_s1: OURS 85.95 vs GLBench best nan -> +nan | vs best expert +0.99
+### twiusd_biden_s1 FL 0.02 10:20
+  SELIDX ~/doan_work/selidx/twiusd_biden_s1_0.02.npy: |tr|=66 counts [19 47]
+  fallback: stack val 88.43 vs E3 GCN[PROTO] val 88.43 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 88.52 vs E3 GCN[PROTO] val 88.16 -> stack
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s1 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 86.99±0.00
+  E3 GCN[PROTO]              acc= 86.22±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 84.73±0.00
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 84.28±0.00
+  E7 MLP[text,S,Lab]         acc= 76.87±0.27
+  OURS-FAIR stacking (train-only) acc= 88.03±0.14
+  OURS-FAIR+FB               acc= 88.03±0.14
+  E1 GCN[bge] (full train)   acc= 86.27±0.09
+  E3 GCN[PROTO] (full train) acc= 86.31±0.32
+  CRITERION twiusd_biden_s1: OURS 88.03 vs GLBench best nan -> +nan | vs best expert +1.04
+### twiusd_biden_s2 RANDOM 0.01 10:22
+  LOWLAB 0.01: |tr|=33
+  fallback: stack val 84.45 vs E1 GCN[bge] val 83.73 -> stack
+  seed 0 done (fair, C=1)
+  fallback: stack val 83.63 vs E1 GCN[bge] val 83.63 -> stack
+  seed 1 done (fair, C=10)
+== twiusd_biden_s2 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 82.75±0.45
+  E3 GCN[PROTO]              acc= 74.25±0.90
+  E4 MLP[PROTO,S,Lab]        acc= 70.96±4.02
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.76±0.00
+  E7 MLP[text,S,Lab]         acc= 73.13±0.14
+  OURS-FAIR stacking (train-only) acc= 82.29±1.63
+  OURS-FAIR+FB               acc= 82.29±1.63
+  E1 GCN[bge] (full train)   acc= 83.20±0.99
+  E3 GCN[PROTO] (full train) acc= 73.71±0.99
+  CRITERION twiusd_biden_s2: OURS 82.29 vs GLBench best nan -> +nan | vs best expert -0.90
+### twiusd_biden_s2 FL 0.01 10:24
+  SELIDX ~/doan_work/selidx/twiusd_biden_s2_0.01.npy: |tr|=33 counts [ 6 27]
+  fallback: stack val 82.64 vs E3 GCN[PROTO] val 83.36 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 83.27 vs E3 GCN[PROTO] val 83.91 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s2 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 81.03±0.72
+  E3 GCN[PROTO]              acc= 83.56±0.63
+  E4 MLP[PROTO,S,Lab]        acc= 79.04±0.81
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.22±0.00
+  E7 MLP[text,S,Lab]         acc= 75.25±0.09
+  OURS-FAIR stacking (train-only) acc= 82.11±0.27
+  OURS-FAIR+FB               acc= 83.56±0.63
+  E1 GCN[bge] (full train)   acc= 81.17±0.77
+  E3 GCN[PROTO] (full train) acc= 83.47±0.72
+  CRITERION twiusd_biden_s2: OURS 82.11 vs GLBench best nan -> +nan | vs best expert -1.45
+### twiusd_biden_s2 RANDOM 0.02 10:26
+  LOWLAB 0.02: |tr|=66
+  fallback: stack val 87.52 vs E1 GCN[bge] val 86.17 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 87.52 vs E1 GCN[bge] val 85.99 -> stack
+  seed 1 done (fair, C=1)
+== twiusd_biden_s2 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 85.86±0.41
+  E3 GCN[PROTO]              acc= 84.19±0.18
+  E4 MLP[PROTO,S,Lab]        acc= 83.11±0.18
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 83.20±0.00
+  E7 MLP[text,S,Lab]         acc= 77.10±0.05
+  OURS-FAIR stacking (train-only) acc= 86.99±0.63
+  OURS-FAIR+FB               acc= 86.99±0.63
+  E1 GCN[bge] (full train)   acc= 85.82±0.54
+  E3 GCN[PROTO] (full train) acc= 84.37±0.45
+  CRITERION twiusd_biden_s2: OURS 86.99 vs GLBench best nan -> +nan | vs best expert +1.13
+### twiusd_biden_s2 FL 0.02 10:28
+  SELIDX ~/doan_work/selidx/twiusd_biden_s2_0.02.npy: |tr|=66 counts [15 51]
+  fallback: stack val 87.34 vs E1 GCN[bge] val 85.53 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 87.25 vs E1 GCN[bge] val 84.90 -> stack
+  seed 1 done (fair, C=1)
+== twiusd_biden_s2 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 84.19±0.36
+  E3 GCN[PROTO]              acc= 84.60±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 83.11±0.27
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 82.75±0.00
+  E7 MLP[text,S,Lab]         acc= 76.78±0.27
+  OURS-FAIR stacking (train-only) acc= 86.59±0.23
+  OURS-FAIR+FB               acc= 86.59±0.23
+  E1 GCN[bge] (full train)   acc= 84.46±0.27
+  E3 GCN[PROTO] (full train) acc= 84.37±0.27
+  CRITERION twiusd_biden_s2: OURS 86.59 vs GLBench best nan -> +nan | vs best expert +1.99
+### twiusd_biden_s3 RANDOM 0.01 10:30
+  LOWLAB 0.01: |tr|=33
+  fallback: stack val 83.00 vs E3 GCN[PROTO] val 82.73 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 81.92 vs E3 GCN[PROTO] val 83.91 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s3 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 83.11±0.54
+  E3 GCN[PROTO]              acc= 82.52±0.59
+  E4 MLP[PROTO,S,Lab]        acc= 80.49±0.27
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.04±0.00
+  E7 MLP[text,S,Lab]         acc= 73.98±0.99
+  OURS-FAIR stacking (train-only) acc= 82.70±0.59
+  OURS-FAIR+FB               acc= 83.20±0.09
+  E1 GCN[bge] (full train)   acc= 82.57±0.72
+  E3 GCN[PROTO] (full train) acc= 81.48±1.17
+  CRITERION twiusd_biden_s3: OURS 82.70 vs GLBench best nan -> +nan | vs best expert -0.41
+### twiusd_biden_s3 FL 0.01 10:32
+  SELIDX ~/doan_work/selidx/twiusd_biden_s3_0.01.npy: |tr|=33 counts [ 6 27]
+  fallback: stack val 83.91 vs E1 GCN[bge] val 84.54 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 83.91 vs E1 GCN[bge] val 84.81 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s3 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 82.79±0.41
+  E3 GCN[PROTO]              acc= 84.37±0.63
+  E4 MLP[PROTO,S,Lab]        acc= 81.48±0.81
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.85±0.00
+  E7 MLP[text,S,Lab]         acc= 74.53±0.00
+  OURS-FAIR stacking (train-only) acc= 81.89±0.59
+  OURS-FAIR+FB               acc= 82.79±0.41
+  E1 GCN[bge] (full train)   acc= 83.29±0.36
+  E3 GCN[PROTO] (full train) acc= 84.51±0.86
+  CRITERION twiusd_biden_s3: OURS 81.89 vs GLBench best nan -> +nan | vs best expert -2.62
+### twiusd_biden_s3 RANDOM 0.02 10:34
+  LOWLAB 0.02: |tr|=66
+  fallback: stack val 84.54 vs E3 GCN[PROTO] val 84.54 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 84.36 vs E3 GCN[PROTO] val 84.63 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s3 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 82.29±0.45
+  E3 GCN[PROTO]              acc= 85.32±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 82.97±0.05
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.49±0.00
+  E7 MLP[text,S,Lab]         acc= 73.94±0.59
+  OURS-FAIR stacking (train-only) acc= 84.69±0.41
+  OURS-FAIR+FB               acc= 85.23±0.14
+  E1 GCN[bge] (full train)   acc= 81.84±0.18
+  E3 GCN[PROTO] (full train) acc= 85.41±0.14
+  CRITERION twiusd_biden_s3: OURS 84.69 vs GLBench best nan -> +nan | vs best expert -0.72
+### twiusd_biden_s3 FL 0.02 10:36
+  SELIDX ~/doan_work/selidx/twiusd_biden_s3_0.02.npy: |tr|=66 counts [15 51]
+  fallback: stack val 85.17 vs E1 GCN[bge] val 85.44 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 86.89 vs E1 GCN[bge] val 85.62 -> stack
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s3 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 84.87±0.14
+  E3 GCN[PROTO]              acc= 85.77±0.23
+  E4 MLP[PROTO,S,Lab]        acc= 81.48±0.27
+  E5 MLP[S]                  acc= 74.66±0.14
+  E6 label propagation       acc= 81.84±0.00
+  E7 MLP[text,S,Lab]         acc= 75.93±0.05
+  OURS-FAIR stacking (train-only) acc= 85.91±0.36
+  OURS-FAIR+FB               acc= 85.50±0.77
+  E1 GCN[bge] (full train)   acc= 84.51±0.41
+  E3 GCN[PROTO] (full train) acc= 84.69±0.95
+  CRITERION twiusd_biden_s3: OURS 85.91 vs GLBench best nan -> +nan | vs best expert +0.14
+### twiusd_biden_s4 RANDOM 0.01 10:38
+  LOWLAB 0.01: |tr|=33
+  fallback: stack val 83.00 vs E1 GCN[bge] val 82.55 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 79.48 vs E1 GCN[bge] val 81.83 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s4 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 82.16±0.32
+  E3 GCN[PROTO]              acc= 75.88±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 74.75±0.14
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.76±0.00
+  E7 MLP[text,S,Lab]         acc= 68.11±0.72
+  OURS-FAIR stacking (train-only) acc= 82.16±1.58
+  OURS-FAIR+FB               acc= 83.11±0.63
+  E1 GCN[bge] (full train)   acc= 81.98±0.05
+  E3 GCN[PROTO] (full train) acc= 76.38±0.23
+  CRITERION twiusd_biden_s4: OURS 82.16 vs GLBench best nan -> +nan | vs best expert +0.00
+### twiusd_biden_s4 FL 0.01 10:40
+  SELIDX ~/doan_work/selidx/twiusd_biden_s4_0.01.npy: |tr|=33 counts [ 9 24]
+  fallback: stack val 83.00 vs E1 GCN[bge] val 82.64 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 84.36 vs E1 GCN[bge] val 84.45 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s4 N=5531 K=2 |tr|=33 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 81.57±1.54
+  E3 GCN[PROTO]              acc= 80.89±1.13
+  E4 MLP[PROTO,S,Lab]        acc= 75.75±0.68
+  E5 MLP[S]                  acc= 70.64±4.16
+  E6 label propagation       acc= 81.66±0.00
+  E7 MLP[text,S,Lab]         acc= 75.38±0.32
+  OURS-FAIR stacking (train-only) acc= 83.69±0.95
+  OURS-FAIR+FB               acc= 82.93±0.18
+  E1 GCN[bge] (full train)   acc= 81.75±0.81
+  E3 GCN[PROTO] (full train) acc= 80.35±0.50
+  CRITERION twiusd_biden_s4: OURS 83.69 vs GLBench best nan -> +nan | vs best expert +1.94
+### twiusd_biden_s4 RANDOM 0.02 10:42
+  LOWLAB 0.02: |tr|=66
+  fallback: stack val 84.09 vs E1 GCN[bge] val 84.09 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 83.91 vs E1 GCN[bge] val 83.73 -> stack
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s4 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 83.97±0.50
+  E3 GCN[PROTO]              acc= 76.83±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 81.03±0.36
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 80.85±0.00
+  E7 MLP[text,S,Lab]         acc= 71.91±1.36
+  OURS-FAIR stacking (train-only) acc= 85.41±0.05
+  OURS-FAIR+FB               acc= 85.41±0.05
+  E1 GCN[bge] (full train)   acc= 83.97±0.23
+  E3 GCN[PROTO] (full train) acc= 76.60±0.09
+  CRITERION twiusd_biden_s4: OURS 85.41 vs GLBench best nan -> +nan | vs best expert +1.45
+### twiusd_biden_s4 FL 0.02 10:44
+  SELIDX ~/doan_work/selidx/twiusd_biden_s4_0.02.npy: |tr|=66 counts [16 50]
+  fallback: stack val 86.98 vs E3 GCN[PROTO] val 85.53 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 87.07 vs E1 GCN[bge] val 85.71 -> stack
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s4 N=5531 K=2 |tr|=66 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 85.41±0.23
+  E3 GCN[PROTO]              acc= 86.72±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 84.96±0.14
+  E5 MLP[S]                  acc= 74.84±0.05
+  E6 label propagation       acc= 84.73±0.00
+  E7 MLP[text,S,Lab]         acc= 78.00±0.23
+  OURS-FAIR stacking (train-only) acc= 87.22±0.50
+  OURS-FAIR+FB               acc= 87.22±0.50
+  E1 GCN[bge] (full train)   acc= 85.23±0.05
+  E3 GCN[PROTO] (full train) acc= 86.68±0.32
+  CRITERION twiusd_biden_s4: OURS 87.22 vs GLBench best nan -> +nan | vs best expert +0.50
+G19DONE

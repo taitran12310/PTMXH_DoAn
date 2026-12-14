@@ -1,0 +1,1 @@
+Instagram raw_texts: n=11339, mean len 110.05 chars, median 119 (08/12 review7)

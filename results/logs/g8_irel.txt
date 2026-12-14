@@ -1,0 +1,79 @@
+### instagram caches 19:45
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  IREL: 3 induced relations, cos tertiles [0.646 0.704], edges [48004, 48002, 48004]
+  fallback: stack val 67.34 vs E3 GCN[PROTO] val 68.81 -> E3 GCN[PROTO]
+  REL fallback: stack val 67.80 vs E3 GCN[PROTO] val 68.81
+  seed 0 done (fair, C=1)
+  fallback: stack val 67.16 vs E3 GCN[PROTO] val 68.72 -> E3 GCN[PROTO]
+  REL fallback: stack val 67.52 vs E3 GCN[PROTO] val 68.72
+  seed 1 done (fair, C=10)
+  fallback: stack val 67.43 vs E3 GCN[PROTO] val 68.17 -> E3 GCN[PROTO]
+  REL fallback: stack val 67.71 vs E3 GCN[PROTO] val 68.17
+  seed 2 done (fair, C=0.01)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=9
+  E1 GCN[bge]                acc= 66.78±0.10
+  E3 GCN[PROTO]              acc= 67.14±0.42
+  E4 MLP[PROTO,S,Lab]        acc= 67.41±0.04
+  E5 MLP[S]                  acc= 63.58±0.03
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.74±0.29
+  OURS-FAIR stacking (train-only) acc= 66.78±0.46
+  OURS-FAIR+FB               acc= 67.14±0.42
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 66.69±0.13
+  OURS-REL stacking          acc= 66.84±0.30
+  OURS-REL+FB                acc= 67.14±0.42
+  E1 GCN[bge] (full train)   acc= 65.78±1.04
+  E3 GCN[PROTO] (full train) acc= 67.06±0.50
+  CRITERION instagram: OURS 66.78 vs GLBench best 67.62 -> -0.84 | vs best expert -0.63
+### reddit 19:54
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  IREL: 3 induced relations, cos tertiles [0.614 0.687], edges [89490, 89490, 89492]
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.08 -> stack
+  REL fallback: stack val 71.27 vs E8 MLP[PROTO,PRR,S,Lab] val 70.45
+  seed 0 done (fair, C=10)
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.30 -> stack
+  REL fallback: stack val 71.27 vs E8 MLP[PROTO,PRR,S,Lab] val 70.51
+  seed 1 done (fair, C=0.01)
+== reddit N=33434 K=2 |tr|=3344 |va|=3279 |te|=26811 sources=1
+  E1 GCN[bge]                acc= 67.09±0.00
+  E3 GCN[PROTO]              acc= 67.31±0.03
+  E4 MLP[PROTO,S,Lab]        acc= 70.83±0.08
+  E5 MLP[S]                  acc= 68.63±0.04
+  E6 label propagation       acc= 52.65±0.00
+  E7 MLP[text,S,Lab]         acc= 67.04±0.00
+  OURS-FAIR stacking (train-only) acc= 71.25±0.17
+  OURS-FAIR+FB               acc= 71.25±0.17
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 70.50±0.05
+  OURS-REL stacking          acc= 71.26±0.00
+  OURS-REL+FB                acc= 71.26±0.00
+  E1 GCN[bge] (full train)   acc= 66.39±0.04
+  E3 GCN[PROTO] (full train) acc= 67.33±0.02
+  CRITERION reddit: OURS 71.25 vs GLBench best 67.19 -> +4.06 | vs best expert +0.41
+### cresci15_off 20:09
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  IREL: 3 induced relations, cos tertiles [0.843 0.911], edges [2850, 2850, 2850]
+  fallback: stack val 97.38 vs E7 MLP[text,S,Lab] val 94.95 -> stack
+  REL fallback: stack val 97.38 vs E7 MLP[text,S,Lab] val 94.95
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07 -> stack
+  REL fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07
+  seed 1 done (fair, C=0.01)
+== cresci15_off N=5301 K=2 |tr|=3708 |va|=535 |te|=1058 sources=1
+  E1 GCN[bge]                acc= 98.30±0.00
+  E3 GCN[PROTO]              acc= 91.12±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 94.52±0.19
+  E5 MLP[S]                  acc= 91.68±0.19
+  E6 label propagation       acc= 84.31±0.00
+  E7 MLP[text,S,Lab]         acc= 98.44±0.14
+  OURS-FAIR stacking (train-only) acc= 98.11±0.00
+  OURS-FAIR+FB               acc= 98.11±0.00
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 94.42±0.09
+  OURS-REL stacking          acc= 98.16±0.05
+  OURS-REL+FB                acc= 98.16±0.05
+  E1 GCN[bge] (full train)   acc= 98.30±0.09
+  E3 GCN[PROTO] (full train) acc= 91.12±0.09
+  CRITERION cresci15_off: OURS 98.11 vs GLBench best 98.6 -> -0.49 | vs best expert -0.33
+G8DONE

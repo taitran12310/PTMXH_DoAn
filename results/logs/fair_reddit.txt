@@ -1,0 +1,9 @@
+  E1 GCN[bge]                acc= 67.09±0.00
+  E3 GCN[PROTO]              acc= 68.11±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 70.36±0.04
+  E5 MLP[S]                  acc= 68.63±0.04
+  E6 label propagation       acc= 52.65±0.00
+  OURS-FAIR stacking (train-only) acc= 71.35±0.04
+  E1 GCN[bge] (full train)   acc= 66.39±0.04
+  E3 GCN[PROTO] (full train) acc= 67.92±0.05
+  CRITERION reddit: OURS 71.35 vs GLBench best 67.19 -> +4.16 | vs best expert +1.00

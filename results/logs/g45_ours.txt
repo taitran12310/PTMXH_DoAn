@@ -1,0 +1,115 @@
+### fox8_s0 LOWLAB=1 09:19
+  fallback: stack val 99.78 vs E4 MLP[PROTO,S,Lab] val 100.00 -> E4 MLP[PROTO,S,Lab]
+  CS fallback: stack 99.78 C&S 99.56 E4 MLP[PROTO,S,Lab] 100.00 -> E4 MLP[PROTO,S,Lab]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 100.00 vs E4 MLP[PROTO,S,Lab] val 100.00 -> stack
+  CS fallback: stack 100.00 C&S 99.56 E4 MLP[PROTO,S,Lab] 100.00 -> stack
+  seed 1 done (fair, C=0.01)
+== fox8_s0 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  E1 GCN[bge]                acc= 99.78±0.00
+  E3 GCN[PROTO]              acc= 99.56±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 99.34±0.00
+  E5 MLP[S]                  acc= 99.12±0.00
+  E6 label propagation       acc= 98.90±0.00
+  E7 MLP[text,S,Lab]         acc= 99.78±0.00
+  OURS-FAIR stacking (train-only) acc= 99.78±0.00
+  OURS-FAIR+FB               acc= 99.56±0.22
+  OURS-FAIR stacking + C&S   acc= 99.78±0.00
+  OURS-CS+FB                 acc= 99.56±0.22
+  E1 GCN[bge] (full train)   acc= 99.78±0.00
+  E3 GCN[PROTO] (full train) acc= 99.56±0.00
+  CRITERION fox8_s0: OURS 99.78 vs GLBench best nan -> +nan | vs best expert +0.00
+### botsim_s0 LOWLAB=1 09:21
+  fallback: stack val 99.66 vs E7 MLP[text,S,Lab] val 99.66 -> stack
+  CS fallback: stack 99.66 C&S 99.31 E7 MLP[text,S,Lab] 99.66 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 99.66 vs E4 MLP[PROTO,S,Lab] val 99.48 -> stack
+  CS fallback: stack 99.66 C&S 99.48 E4 MLP[PROTO,S,Lab] 99.48 -> stack
+  seed 1 done (fair, C=1)
+== botsim_s0 N=2907 K=2 |tr|=1744 |va|=581 |te|=582 sources=1
+  E1 GCN[bge]                acc= 97.16±0.09
+  E3 GCN[PROTO]              acc= 95.96±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 99.83±0.00
+  E5 MLP[S]                  acc= 90.12±0.09
+  E6 label propagation       acc= 65.64±0.00
+  E7 MLP[text,S,Lab]         acc= 99.05±0.09
+  OURS-FAIR stacking (train-only) acc= 99.83±0.00
+  OURS-FAIR+FB               acc= 99.83±0.00
+  OURS-FAIR stacking + C&S   acc= 99.31±0.00
+  OURS-CS+FB                 acc= 99.83±0.00
+  E1 GCN[bge] (full train)   acc= 96.91±0.17
+  E3 GCN[PROTO] (full train) acc= 95.88±0.00
+  CRITERION botsim_s0: OURS 99.83 vs GLBench best nan -> +nan | vs best expert +0.00
+### twiusd_biden_s0 LOWLAB=1 09:25
+  fallback: stack val 91.50 vs E4 MLP[PROTO,S,Lab] val 91.14 -> stack
+  CS fallback: stack 91.50 C&S 91.32 E4 MLP[PROTO,S,Lab] 91.14 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 91.77 vs E4 MLP[PROTO,S,Lab] val 91.14 -> stack
+  CS fallback: stack 91.77 C&S 91.41 E4 MLP[PROTO,S,Lab] 91.14 -> stack
+  seed 1 done (fair, C=1)
+== twiusd_biden_s0 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 90.38±0.14
+  E3 GCN[PROTO]              acc= 87.85±0.23
+  E4 MLP[PROTO,S,Lab]        acc= 89.39±0.23
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 87.26±0.00
+  E7 MLP[text,S,Lab]         acc= 90.92±0.05
+  OURS-FAIR stacking (train-only) acc= 91.73±0.14
+  OURS-FAIR+FB               acc= 91.73±0.14
+  OURS-FAIR stacking + C&S   acc= 91.64±0.05
+  OURS-CS+FB                 acc= 91.73±0.14
+  E1 GCN[bge] (full train)   acc= 90.65±0.50
+  E3 GCN[PROTO] (full train) acc= 88.26±0.09
+  CRITERION twiusd_biden_s0: OURS 91.73 vs GLBench best nan -> +nan | vs best expert +0.81
+### cresci15_off LOWLAB=1 09:29
+  fallback: stack val 97.38 vs E7 MLP[text,S,Lab] val 94.95 -> stack
+  CS fallback: stack 97.38 C&S 97.38 E7 MLP[text,S,Lab] 94.95 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07 -> stack
+  CS fallback: stack 97.38 C&S 97.38 E4 MLP[PROTO,S,Lab] 96.07 -> stack
+  seed 1 done (fair, C=0.1)
+== cresci15_off N=5301 K=2 |tr|=3708 |va|=535 |te|=1058 sources=1
+  E1 GCN[bge]                acc= 98.30±0.00
+  E3 GCN[PROTO]              acc= 91.12±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 94.52±0.19
+  E5 MLP[S]                  acc= 91.68±0.19
+  E6 label propagation       acc= 84.31±0.00
+  E7 MLP[text,S,Lab]         acc= 98.39±0.09
+  OURS-FAIR stacking (train-only) acc= 98.20±0.00
+  OURS-FAIR+FB               acc= 98.20±0.00
+  OURS-FAIR stacking + C&S   acc= 98.35±0.05
+  OURS-CS+FB                 acc= 98.20±0.00
+  E1 GCN[bge] (full train)   acc= 98.30±0.09
+  E3 GCN[PROTO] (full train) acc= 91.12±0.09
+  CRITERION cresci15_off: OURS 98.20 vs GLBench best 98.6 -> -0.40 | vs best expert -0.19
+### instagram LOWLAB=1 09:36
+  fallback: stack val 67.43 vs E1 GCN[bge] val 67.52 -> E1 GCN[bge]
+  CS fallback: stack 67.43 C&S 66.33 E1 GCN[bge] 67.52 -> E1 GCN[bge]
+  seed 0 done (fair, C=1)
+  fallback: stack val 67.34 vs E1 GCN[bge] val 67.52 -> E1 GCN[bge]
+  CS fallback: stack 67.34 C&S 66.70 E1 GCN[bge] 67.52 -> E1 GCN[bge]
+  seed 1 done (fair, C=1)
+  fallback: stack val 67.43 vs E1 GCN[bge] val 67.52 -> E1 GCN[bge]
+  CS fallback: stack 67.43 C&S 66.97 E1 GCN[bge] 67.52 -> E1 GCN[bge]
+  seed 2 done (fair, C=1)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=1
+  E1 GCN[bge]                acc= 66.78±0.10
+  E3 GCN[PROTO]              acc= 65.92±0.29
+  E4 MLP[PROTO,S,Lab]        acc= 66.23±0.04
+  E5 MLP[S]                  acc= 63.58±0.03
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.74±0.29
+  OURS-FAIR stacking (train-only) acc= 66.43±0.05
+  OURS-FAIR+FB               acc= 66.78±0.10
+  OURS-FAIR stacking + C&S   acc= 65.94±0.12
+  OURS-CS+FB                 acc= 66.78±0.10
+  E1 GCN[bge] (full train)   acc= 65.78±1.04
+  E3 GCN[PROTO] (full train) acc= 65.94±0.33
+  CRITERION instagram: OURS 66.43 vs GLBench best 67.62 -> -1.19 | vs best expert -0.36
+### reddit LOWLAB=1 09:52
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.08 -> stack
+  CS fallback: stack 71.15 C&S 65.23 E4 MLP[PROTO,S,Lab] 70.08 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.30 -> stack
+  CS fallback: stack 71.15 C&S 65.87 E4 MLP[PROTO,S,Lab] 70.30 -> stack
+  seed 1 done (fair, C=0.01)

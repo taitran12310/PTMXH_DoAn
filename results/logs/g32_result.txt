@@ -1,0 +1,398 @@
+### embed-inst cora 09:48
+saved ~/doan_work/glbench_dl/cora_qwen3e06i.npy (2708, 1024)
+### embed-inst citeseer 10:01
+saved ~/doan_work/glbench_dl/citeseer_qwen3e06i.npy (3186, 1024)
+### embed-inst instagram 10:18
+saved ~/doan_work/data/instagram_qwen3e06i.npy (11339, 1024)
+### embed-inst twiusd_biden 10:42
+saved ~/doan_work/data/twiusd_biden_qwen3e06i.npy (5531, 1024)
+### embed-inst reddit 11:23
+saved ~/doan_work/data/reddit_qwen3e06i.npy (33434, 1024)
+### cora 13:04
+  fallback: stack val 82.00 vs E3 GCN[PROTO] val 80.60 -> stack
+  TEMB2 qwen3e06: E18 val 81.00 test 83.27
+  TEMB2 qwen3e06i: E18 val 82.00 test 82.16
+  ABL NOTEXT: stack val 68.00 vs E6 label propagation val 69.80
+  ABL LM: stack val 82.00 vs A3 GCN[PROTO-bge] val 80.60
+  ABL LM+qwen3e06: stack val 81.60 vs E18 GCN[qwen3e06] val 81.00
+  ABL LM+qwen3e06i: stack val 82.80 vs E18 GCN[qwen3e06i] val 82.00
+  ABL LM+RND: stack val 81.60 vs A3 GCN[PROTO-bge] val 80.60
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 82.40 vs E1 GCN[bge] val 81.20 -> stack
+  TEMB2 qwen3e06: E18 val 80.60 test 82.16
+  TEMB2 qwen3e06i: E18 val 80.60 test 81.14
+  ABL NOTEXT: stack val 69.20 vs E6 label propagation val 69.80
+  ABL LM: stack val 82.80 vs E1 GCN[bge] val 81.20
+  ABL LM+qwen3e06: stack val 83.00 vs E1 GCN[bge] val 81.20
+  ABL LM+qwen3e06i: stack val 83.20 vs E1 GCN[bge] val 81.20
+  ABL LM+RND: stack val 82.20 vs E1 GCN[bge] val 81.20
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=2068 sources=1
+  E1 GCN[bge]                acc= 82.57±0.80
+  E3 GCN[PROTO]              acc= 82.04±0.22
+  E4 MLP[PROTO,S,Lab]        acc= 76.28±0.02
+  E5 MLP[S]                  acc= 29.52±0.12
+  E6 label propagation       acc= 69.00±0.00
+  E7 MLP[text,S,Lab]         acc= 74.11±0.17
+  OURS-FAIR stacking (train-only) acc= 83.08±0.19
+  OURS-FAIR+FB               acc= 83.08±0.19
+  A1 GCN[S]                  acc= 40.47±0.19
+  A2 MLP[S,Lab]              acc= 47.39±0.73
+  A3 GCN[PROTO-bge]          acc= 82.04±0.22
+  A4 MLP[PROTO-bge,S,Lab]    acc= 76.28±0.02
+  E18 GCN[qwen3e06]          acc= 82.71±0.56
+  E18 GCN[qwen3e06i]         acc= 81.65±0.51
+  R18 random                 acc= 14.34±0.17
+  OURS-ABL-NOTEXT+FB         acc= 69.00±0.00
+  OURS-ABL-LM+FB             acc= 83.05±0.02
+  OURS-ABL-LM+qwen3e06+FB    acc= 83.80±0.29
+  OURS-ABL-LM+qwen3e06i+FB   acc= 83.87±0.02
+  OURS-ABL-LM+RND+FB         acc= 82.74±0.39
+  E1 GCN[bge] (full train)   acc= 81.43±0.10
+  E3 GCN[PROTO] (full train) acc= 81.41±0.27
+  CRITERION cora: OURS 83.08 vs GLBench best 82.11 -> +0.97 | vs best expert +0.36
+### citeseer 13:08
+  fallback: stack val 72.60 vs E3 GCN[PROTO] val 74.80 -> E3 GCN[PROTO]
+  TEMB2 qwen3e06: E18 val 73.60 test 70.73
+  TEMB2 qwen3e06i: E18 val 75.00 test 70.54
+  ABL NOTEXT: stack val 53.40 vs E6 label propagation val 54.20
+  ABL LM: stack val 72.80 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LM+qwen3e06: stack val 74.00 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LM+qwen3e06i: stack val 71.80 vs E18 GCN[qwen3e06i] val 75.00
+  ABL LM+RND: stack val 72.80 vs A3 GCN[PROTO-bge] val 74.80
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 76.00 vs E3 GCN[PROTO] val 75.40 -> stack
+  TEMB2 qwen3e06: E18 val 74.40 test 70.69
+  TEMB2 qwen3e06i: E18 val 74.20 test 71.67
+  ABL NOTEXT: stack val 55.20 vs E6 label propagation val 54.20
+  ABL LM: stack val 76.20 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LM+qwen3e06: stack val 76.60 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LM+qwen3e06i: stack val 75.40 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LM+RND: stack val 76.40 vs A3 GCN[PROTO-bge] val 75.40
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=2566 sources=1
+  E1 GCN[bge]                acc= 71.90±0.16
+  E3 GCN[PROTO]              acc= 72.99±0.12
+  E4 MLP[PROTO,S,Lab]        acc= 66.89±0.18
+  E5 MLP[S]                  acc= 26.29±1.23
+  E6 label propagation       acc= 49.10±0.00
+  E7 MLP[text,S,Lab]         acc= 70.28±0.60
+  OURS-FAIR stacking (train-only) acc= 70.58±0.55
+  OURS-FAIR+FB               acc= 72.12±0.99
+  A1 GCN[S]                  acc= 34.08±0.29
+  A2 MLP[S,Lab]              acc= 32.37±0.49
+  A3 GCN[PROTO-bge]          acc= 72.99±0.12
+  A4 MLP[PROTO-bge,S,Lab]    acc= 66.89±0.18
+  E18 GCN[qwen3e06]          acc= 70.71±0.02
+  E18 GCN[qwen3e06i]         acc= 71.10±0.57
+  R18 random                 acc= 16.68±0.27
+  OURS-ABL-NOTEXT+FB         acc= 50.08±0.97
+  OURS-ABL-LM+FB             acc= 72.19±0.92
+  OURS-ABL-LM+qwen3e06+FB    acc= 72.33±0.78
+  OURS-ABL-LM+qwen3e06i+FB   acc= 71.12±0.58
+  OURS-ABL-LM+RND+FB         acc= 71.92±1.19
+  E1 GCN[bge] (full train)   acc= 70.58±1.05
+  E3 GCN[PROTO] (full train) acc= 72.45±0.12
+  CRITERION citeseer: OURS 70.58 vs GLBench best 73.04 -> -2.46 | vs best expert -2.42
+### instagram 13:12
+  fallback: stack val 67.43 vs E1 GCN[bge] val 67.52 -> E1 GCN[bge]
+  TEMB2 qwen3e06: E18 val 67.61 test 66.05
+  TEMB2 qwen3e06i: E18 val 67.52 test 65.86
+  ABL NOTEXT: stack val 65.14 vs A2 MLP[S,Lab] val 65.23
+  ABL LM: stack val 67.25 vs E1 GCN[bge] val 67.52
+  ABL LM+qwen3e06: stack val 67.43 vs E18 GCN[qwen3e06] val 67.61
+  ABL LM+qwen3e06i: stack val 67.43 vs E1 GCN[bge] val 67.52
+  ABL LM+RND: stack val 67.89 vs E1 GCN[bge] val 67.52
+  seed 0 done (fair, C=1)
+  fallback: stack val 67.34 vs E1 GCN[bge] val 67.52 -> E1 GCN[bge]
+  TEMB2 qwen3e06: E18 val 67.52 test 65.75
+  TEMB2 qwen3e06i: E18 val 68.90 test 65.55
+  ABL NOTEXT: stack val 65.14 vs A1 GCN[S] val 65.32
+  ABL LM: stack val 67.52 vs E1 GCN[bge] val 67.52
+  ABL LM+qwen3e06: stack val 67.43 vs E1 GCN[bge] val 67.52
+  ABL LM+qwen3e06i: stack val 67.43 vs E18 GCN[qwen3e06i] val 68.90
+  ABL LM+RND: stack val 67.43 vs E1 GCN[bge] val 67.52
+  seed 1 done (fair, C=1)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=1
+  E1 GCN[bge]                acc= 66.85±0.04
+  E3 GCN[PROTO]              acc= 65.99±0.34
+  E4 MLP[PROTO,S,Lab]        acc= 66.20±0.00
+  E5 MLP[S]                  acc= 63.56±0.02
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.83±0.32
+  OURS-FAIR stacking (train-only) acc= 66.46±0.02
+  OURS-FAIR+FB               acc= 66.85±0.04
+  A1 GCN[S]                  acc= 63.88±0.10
+  A2 MLP[S,Lab]              acc= 63.21±0.08
+  A3 GCN[PROTO-bge]          acc= 65.99±0.34
+  A4 MLP[PROTO-bge,S,Lab]    acc= 66.20±0.00
+  E18 GCN[qwen3e06]          acc= 65.90±0.15
+  E18 GCN[qwen3e06i]         acc= 65.71±0.15
+  R18 random                 acc= 50.11±0.41
+  OURS-ABL-NOTEXT+FB         acc= 63.55±0.42
+  OURS-ABL-LM+FB             acc= 66.83±0.03
+  OURS-ABL-LM+qwen3e06+FB    acc= 66.47±0.42
+  OURS-ABL-LM+qwen3e06i+FB   acc= 66.18±0.63
+  OURS-ABL-LM+RND+FB         acc= 66.67±0.22
+  E1 GCN[bge] (full train)   acc= 66.44±0.53
+  E3 GCN[PROTO] (full train) acc= 66.00±0.39
+  CRITERION instagram: OURS 66.46 vs GLBench best 67.62 -> -1.16 | vs best expert -0.39
+### reddit 13:27
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.08 -> stack
+  TEMB2 qwen3e06: E18 val 65.08 test 64.49
+  TEMB2 qwen3e06i: E18 val 65.93 test 65.31
+  ABL NOTEXT: stack val 70.11 vs E5 MLP[S] val 68.62
+  ABL LM: stack val 71.18 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LM+qwen3e06: stack val 71.27 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LM+qwen3e06i: stack val 71.64 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LM+RND: stack val 71.21 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.30 -> stack
+  TEMB2 qwen3e06: E18 val 65.20 test 64.73
+  TEMB2 qwen3e06i: E18 val 65.57 test 65.04
+  ABL NOTEXT: stack val 69.78 vs A2 MLP[S,Lab] val 68.71
+  ABL LM: stack val 71.18 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LM+qwen3e06: stack val 71.33 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LM+qwen3e06i: stack val 71.24 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LM+RND: stack val 71.12 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  seed 1 done (fair, C=0.01)
+== reddit N=33434 K=2 |tr|=3344 |va|=3279 |te|=26811 sources=1
+  E1 GCN[bge]                acc= 67.09±0.00
+  E3 GCN[PROTO]              acc= 67.31±0.03
+  E4 MLP[PROTO,S,Lab]        acc= 70.83±0.08
+  E5 MLP[S]                  acc= 68.63±0.04
+  E6 label propagation       acc= 52.65±0.00
+  E7 MLP[text,S,Lab]         acc= 67.04±0.00
+  OURS-FAIR stacking (train-only) acc= 71.25±0.17
+  OURS-FAIR+FB               acc= 71.25±0.17
+  A1 GCN[S]                  acc= 68.18±0.08
+  A2 MLP[S,Lab]              acc= 69.28±0.07
+  A3 GCN[PROTO-bge]          acc= 67.31±0.03
+  A4 MLP[PROTO-bge,S,Lab]    acc= 70.83±0.08
+  E18 GCN[qwen3e06]          acc= 64.61±0.12
+  E18 GCN[qwen3e06i]         acc= 65.17±0.13
+  R18 random                 acc= 49.65±0.09
+  OURS-ABL-NOTEXT+FB         acc= 69.66±0.08
+  OURS-ABL-LM+FB             acc= 71.25±0.11
+  OURS-ABL-LM+qwen3e06+FB    acc= 71.29±0.13
+  OURS-ABL-LM+qwen3e06i+FB   acc= 71.31±0.17
+  OURS-ABL-LM+RND+FB         acc= 71.19±0.03
+  E1 GCN[bge] (full train)   acc= 66.39±0.04
+  E3 GCN[PROTO] (full train) acc= 67.33±0.02
+  CRITERION reddit: OURS 71.25 vs GLBench best 67.19 -> +4.06 | vs best expert +0.41
+### twiusd_biden_s0 14:10
+  fallback: stack val 91.50 vs E4 MLP[PROTO,S,Lab] val 91.14 -> stack
+  TEMB2 qwen3e06: E18 val 90.69 test 91.42
+  TEMB2 qwen3e06i: E18 val 91.41 test 91.60
+  ABL NOTEXT: stack val 88.52 vs A2 MLP[S,Lab] val 88.52
+  ABL LM: stack val 91.59 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  ABL LM+qwen3e06: stack val 92.31 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  ABL LM+qwen3e06i: stack val 92.22 vs E18 GCN[qwen3e06i] val 91.41
+  ABL LM+RND: stack val 91.59 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 91.77 vs E4 MLP[PROTO,S,Lab] val 91.14 -> stack
+  TEMB2 qwen3e06: E18 val 91.14 test 92.23
+  TEMB2 qwen3e06i: E18 val 90.78 test 91.96
+  ABL NOTEXT: stack val 88.61 vs A2 MLP[S,Lab] val 88.61
+  ABL LM: stack val 92.04 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  ABL LM+qwen3e06: stack val 92.31 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  ABL LM+qwen3e06i: stack val 92.22 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  ABL LM+RND: stack val 91.86 vs A4 MLP[PROTO-bge,S,Lab] val 91.14
+  seed 1 done (fair, C=0.1)
+== twiusd_biden_s0 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 90.38±0.14
+  E3 GCN[PROTO]              acc= 87.85±0.23
+  E4 MLP[PROTO,S,Lab]        acc= 89.39±0.23
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 87.26±0.00
+  E7 MLP[text,S,Lab]         acc= 90.92±0.05
+  OURS-FAIR stacking (train-only) acc= 91.73±0.14
+  OURS-FAIR+FB               acc= 91.73±0.14
+  A1 GCN[S]                  acc= 75.02±0.14
+  A2 MLP[S,Lab]              acc= 87.67±0.05
+  A3 GCN[PROTO-bge]          acc= 87.85±0.23
+  A4 MLP[PROTO-bge,S,Lab]    acc= 89.39±0.23
+  E18 GCN[qwen3e06]          acc= 91.82±0.41
+  E18 GCN[qwen3e06i]         acc= 91.78±0.18
+  R18 random                 acc= 47.83±0.50
+  OURS-ABL-NOTEXT+FB         acc= 87.62±0.09
+  OURS-ABL-LM+FB             acc= 91.82±0.05
+  OURS-ABL-LM+qwen3e06+FB    acc= 92.64±0.14
+  OURS-ABL-LM+qwen3e06i+FB   acc= 93.04±0.18
+  OURS-ABL-LM+RND+FB         acc= 91.87±0.00
+  E1 GCN[bge] (full train)   acc= 90.65±0.50
+  E3 GCN[PROTO] (full train) acc= 88.26±0.09
+  CRITERION twiusd_biden_s0: OURS 91.73 vs GLBench best nan -> +nan | vs best expert -0.09
+### twiusd_biden_s1 14:16
+  fallback: stack val 93.04 vs E1 GCN[bge] val 92.22 -> stack
+  TEMB2 qwen3e06: E18 val 93.31 test 91.15
+  TEMB2 qwen3e06i: E18 val 93.49 test 91.51
+  ABL NOTEXT: stack val 89.33 vs A2 MLP[S,Lab] val 89.60
+  ABL LM: stack val 93.04 vs E1 GCN[bge] val 92.22
+  ABL LM+qwen3e06: stack val 93.85 vs E18 GCN[qwen3e06] val 93.31
+  ABL LM+qwen3e06i: stack val 93.40 vs E18 GCN[qwen3e06i] val 93.49
+  ABL LM+RND: stack val 93.13 vs E1 GCN[bge] val 92.22
+  seed 0 done (fair, C=1)
+  fallback: stack val 92.95 vs E1 GCN[bge] val 92.41 -> stack
+  TEMB2 qwen3e06: E18 val 93.67 test 91.06
+  TEMB2 qwen3e06i: E18 val 93.58 test 91.42
+  ABL NOTEXT: stack val 89.33 vs A2 MLP[S,Lab] val 89.33
+  ABL LM: stack val 92.86 vs E1 GCN[bge] val 92.41
+  ABL LM+qwen3e06: stack val 93.76 vs E18 GCN[qwen3e06] val 93.67
+  ABL LM+qwen3e06i: stack val 93.40 vs E18 GCN[qwen3e06i] val 93.58
+  ABL LM+RND: stack val 92.95 vs E1 GCN[bge] val 92.41
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s1 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 91.42±0.00
+  E3 GCN[PROTO]              acc= 87.22±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 90.15±0.09
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 87.80±0.00
+  E7 MLP[text,S,Lab]         acc= 89.97±0.18
+  OURS-FAIR stacking (train-only) acc= 91.28±0.05
+  OURS-FAIR+FB               acc= 91.28±0.05
+  A1 GCN[S]                  acc= 75.07±0.00
+  A2 MLP[S,Lab]              acc= 87.94±0.14
+  A3 GCN[PROTO-bge]          acc= 87.22±0.05
+  A4 MLP[PROTO-bge,S,Lab]    acc= 90.15±0.09
+  E18 GCN[qwen3e06]          acc= 91.10±0.05
+  E18 GCN[qwen3e06i]         acc= 91.46±0.05
+  R18 random                 acc= 50.09±0.86
+  OURS-ABL-NOTEXT+FB         acc= 87.99±0.18
+  OURS-ABL-LM+FB             acc= 91.10±0.23
+  OURS-ABL-LM+qwen3e06+FB    acc= 91.33±0.18
+  OURS-ABL-LM+qwen3e06i+FB   acc= 91.46±0.05
+  OURS-ABL-LM+RND+FB         acc= 91.10±0.05
+  E1 GCN[bge] (full train)   acc= 91.01±0.23
+  E3 GCN[PROTO] (full train) acc= 87.22±0.05
+  CRITERION twiusd_biden_s1: OURS 91.28 vs GLBench best nan -> +nan | vs best expert -0.18
+### twiusd_biden_s2 14:23
+  fallback: stack val 91.68 vs E1 GCN[bge] val 91.41 -> stack
+  TEMB2 qwen3e06: E18 val 92.22 test 92.14
+  TEMB2 qwen3e06i: E18 val 92.22 test 93.50
+  ABL NOTEXT: stack val 87.79 vs A2 MLP[S,Lab] val 87.88
+  ABL LM: stack val 91.77 vs E1 GCN[bge] val 91.41
+  ABL LM+qwen3e06: stack val 92.77 vs E18 GCN[qwen3e06] val 92.22
+  ABL LM+qwen3e06i: stack val 92.59 vs E18 GCN[qwen3e06i] val 92.22
+  ABL LM+RND: stack val 91.50 vs E1 GCN[bge] val 91.41
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 91.23 vs E7 MLP[text,S,Lab] val 91.14 -> stack
+  TEMB2 qwen3e06: E18 val 92.59 test 92.32
+  TEMB2 qwen3e06i: E18 val 92.86 test 93.13
+  ABL NOTEXT: stack val 87.88 vs A2 MLP[S,Lab] val 87.88
+  ABL LM: stack val 91.32 vs E7 MLP[text,S,Lab] val 91.14
+  ABL LM+qwen3e06: stack val 92.22 vs E18 GCN[qwen3e06] val 92.59
+  ABL LM+qwen3e06i: stack val 92.95 vs E18 GCN[qwen3e06i] val 92.86
+  ABL LM+RND: stack val 91.41 vs E7 MLP[text,S,Lab] val 91.14
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s2 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 91.28±0.14
+  E3 GCN[PROTO]              acc= 87.94±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 90.15±0.18
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 86.27±0.00
+  E7 MLP[text,S,Lab]         acc= 90.74±0.23
+  OURS-FAIR stacking (train-only) acc= 92.10±0.05
+  OURS-FAIR+FB               acc= 92.10±0.05
+  A1 GCN[S]                  acc= 75.56±0.05
+  A2 MLP[S,Lab]              acc= 87.31±0.05
+  A3 GCN[PROTO-bge]          acc= 87.94±0.14
+  A4 MLP[PROTO-bge,S,Lab]    acc= 90.15±0.18
+  E18 GCN[qwen3e06]          acc= 92.23±0.09
+  E18 GCN[qwen3e06i]         acc= 93.32±0.18
+  R18 random                 acc= 50.90±1.22
+  OURS-ABL-NOTEXT+FB         acc= 87.26±0.09
+  OURS-ABL-LM+FB             acc= 92.01±0.14
+  OURS-ABL-LM+qwen3e06+FB    acc= 92.46±0.14
+  OURS-ABL-LM+qwen3e06i+FB   acc= 93.22±0.09
+  OURS-ABL-LM+RND+FB         acc= 91.96±0.09
+  E1 GCN[bge] (full train)   acc= 91.15±0.00
+  E3 GCN[PROTO] (full train) acc= 87.80±0.36
+  CRITERION twiusd_biden_s2: OURS 92.10 vs GLBench best nan -> +nan | vs best expert -1.22
+### twiusd_biden_s3 14:29
+  fallback: stack val 92.22 vs E1 GCN[bge] val 91.95 -> stack
+  TEMB2 qwen3e06: E18 val 92.31 test 91.69
+  TEMB2 qwen3e06i: E18 val 92.22 test 91.60
+  ABL NOTEXT: stack val 88.25 vs A2 MLP[S,Lab] val 88.25
+  ABL LM: stack val 92.50 vs E1 GCN[bge] val 91.95
+  ABL LM+qwen3e06: stack val 93.13 vs E18 GCN[qwen3e06] val 92.31
+  ABL LM+qwen3e06i: stack val 93.49 vs E18 GCN[qwen3e06i] val 92.22
+  ABL LM+RND: stack val 92.41 vs E1 GCN[bge] val 91.95
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 91.86 vs E1 GCN[bge] val 92.04 -> E1 GCN[bge]
+  TEMB2 qwen3e06: E18 val 92.50 test 92.41
+  TEMB2 qwen3e06i: E18 val 92.31 test 91.51
+  ABL NOTEXT: stack val 88.16 vs A2 MLP[S,Lab] val 88.16
+  ABL LM: stack val 91.86 vs E1 GCN[bge] val 92.04
+  ABL LM+qwen3e06: stack val 92.86 vs E18 GCN[qwen3e06] val 92.50
+  ABL LM+qwen3e06i: stack val 93.13 vs E18 GCN[qwen3e06i] val 92.31
+  ABL LM+RND: stack val 92.13 vs E1 GCN[bge] val 92.04
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s3 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 90.70±0.00
+  E3 GCN[PROTO]              acc= 87.40±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 90.02±0.05
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 87.71±0.00
+  E7 MLP[text,S,Lab]         acc= 90.92±0.14
+  OURS-FAIR stacking (train-only) acc= 90.97±0.09
+  OURS-FAIR+FB               acc= 90.88±0.18
+  A1 GCN[S]                  acc= 75.20±0.14
+  A2 MLP[S,Lab]              acc= 87.99±0.00
+  A3 GCN[PROTO-bge]          acc= 87.40±0.05
+  A4 MLP[PROTO-bge,S,Lab]    acc= 90.02±0.05
+  E18 GCN[qwen3e06]          acc= 92.05±0.36
+  E18 GCN[qwen3e06i]         acc= 91.55±0.05
+  R18 random                 acc= 49.37±0.77
+  OURS-ABL-NOTEXT+FB         acc= 87.94±0.05
+  OURS-ABL-LM+FB             acc= 90.79±0.09
+  OURS-ABL-LM+qwen3e06+FB    acc= 91.55±0.14
+  OURS-ABL-LM+qwen3e06i+FB   acc= 91.96±0.09
+  OURS-ABL-LM+RND+FB         acc= 90.97±0.00
+  E1 GCN[bge] (full train)   acc= 90.97±0.18
+  E3 GCN[PROTO] (full train) acc= 87.35±0.09
+  CRITERION twiusd_biden_s3: OURS 90.97 vs GLBench best nan -> +nan | vs best expert -1.08
+### twiusd_biden_s4 14:35
+  fallback: stack val 91.50 vs E1 GCN[bge] val 91.50 -> stack
+  TEMB2 qwen3e06: E18 val 92.68 test 92.05
+  TEMB2 qwen3e06i: E18 val 92.68 test 91.96
+  ABL NOTEXT: stack val 87.70 vs E6 label propagation val 87.61
+  ABL LM: stack val 91.50 vs E1 GCN[bge] val 91.50
+  ABL LM+qwen3e06: stack val 92.68 vs E18 GCN[qwen3e06] val 92.68
+  ABL LM+qwen3e06i: stack val 92.59 vs E18 GCN[qwen3e06i] val 92.68
+  ABL LM+RND: stack val 91.59 vs E1 GCN[bge] val 91.50
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 91.77 vs E1 GCN[bge] val 91.86 -> E1 GCN[bge]
+  TEMB2 qwen3e06: E18 val 92.59 test 92.32
+  TEMB2 qwen3e06i: E18 val 92.13 test 91.96
+  ABL NOTEXT: stack val 87.52 vs E6 label propagation val 87.61
+  ABL LM: stack val 91.77 vs E1 GCN[bge] val 91.86
+  ABL LM+qwen3e06: stack val 92.95 vs E18 GCN[qwen3e06] val 92.59
+  ABL LM+qwen3e06i: stack val 93.22 vs E18 GCN[qwen3e06i] val 92.13
+  ABL LM+RND: stack val 91.68 vs E1 GCN[bge] val 91.86
+  seed 1 done (fair, C=0.01)
+== twiusd_biden_s4 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  E1 GCN[bge]                acc= 91.64±0.23
+  E3 GCN[PROTO]              acc= 88.84±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 91.69±0.09
+  E5 MLP[S]                  acc= 74.80±0.00
+  E6 label propagation       acc= 88.53±0.00
+  E7 MLP[text,S,Lab]         acc= 91.55±0.14
+  OURS-FAIR stacking (train-only) acc= 92.32±0.09
+  OURS-FAIR+FB               acc= 92.14±0.27
+  A1 GCN[S]                  acc= 75.47±0.05
+  A2 MLP[S,Lab]              acc= 88.84±0.23
+  A3 GCN[PROTO-bge]          acc= 88.84±0.14
+  A4 MLP[PROTO-bge,S,Lab]    acc= 91.69±0.09
+  E18 GCN[qwen3e06]          acc= 92.19±0.14
+  E18 GCN[qwen3e06i]         acc= 91.96±0.00
+  R18 random                 acc= 50.81±1.58
+  OURS-ABL-NOTEXT+FB         acc= 88.66±0.14
+  OURS-ABL-LM+FB             acc= 92.01±0.14
+  OURS-ABL-LM+qwen3e06+FB    acc= 92.37±0.05
+  OURS-ABL-LM+qwen3e06i+FB   acc= 92.41±0.45
+  OURS-ABL-LM+RND+FB         acc= 92.05±0.18
+  E1 GCN[bge] (full train)   acc= 90.92±0.32
+  E3 GCN[PROTO] (full train) acc= 89.34±0.00
+  CRITERION twiusd_biden_s4: OURS 92.32 vs GLBench best nan -> +nan | vs best expert +0.14
+G32DONE 14:42

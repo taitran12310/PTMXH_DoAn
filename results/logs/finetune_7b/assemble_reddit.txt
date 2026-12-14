@@ -1,0 +1,13 @@
+  reddit s0 f0: val 59.07 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f1: val 61.88 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f2: val 59.04 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f3: val 60.11 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f4: val 59.90 epoch 3 model Qwen/Qwen2.5-7B
+reddit seed 0: OOF train acc 58.34  val 61.91  test 61.10
+  reddit s1 f0: val 60.63 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s1 f1: val 60.45 epoch 2 model Qwen/Qwen2.5-7B
+  reddit s1 f2: val 59.87 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s1 f3: val 60.48 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s1 f4: val 58.22 epoch 2 model Qwen/Qwen2.5-7B
+reddit seed 1: OOF train acc 56.88  val 62.40  test 61.16
+saved /workspace/vast/results/reddit_ft_7b.npz

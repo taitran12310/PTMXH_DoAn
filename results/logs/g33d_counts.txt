@@ -1,0 +1,2 @@
+Fox8 phrase counts (first 20 tweets/account): {('human', 'tweets'): 22604, ('human', 'hit_tweets'): 32, ('human', 'hit_accounts'): 29, ('human', 'accounts'): 1140, ('bot', 'tweets'): 22656, ('bot', 'hit_tweets'): 312, ('bot', 'hit_accounts'): 277, ('bot', 'accounts'): 1140}
+Fox8 isolated nodes: 684 bot share among isolated 0.013 | bot share among non-isolated 0.709

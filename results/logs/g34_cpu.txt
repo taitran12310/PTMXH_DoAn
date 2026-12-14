@@ -1,0 +1,64 @@
+### g34c reddit gcn 10:00
+reddit seed 0: tuned GCN test acc 70.04
+reddit seed 1: tuned GCN test acc 70.27
+### twiusd_biden_s0 10:05
+== twiusd_biden_s0 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  OURS-FAIR+FB               acc= 91.73±0.14
+  CRITERION twiusd_biden_s0: OURS 91.73 vs GLBench best nan -> +nan | vs best expert +0.81
+### twiusd_biden_s1 10:07
+== twiusd_biden_s1 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  OURS-FAIR+FB               acc= 91.28±0.05
+  CRITERION twiusd_biden_s1: OURS 91.28 vs GLBench best nan -> +nan | vs best expert -0.14
+### twiusd_biden_s2 10:09
+== twiusd_biden_s2 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  OURS-FAIR+FB               acc= 92.10±0.05
+  CRITERION twiusd_biden_s2: OURS 92.10 vs GLBench best nan -> +nan | vs best expert +0.81
+### twiusd_biden_s3 10:12
+== twiusd_biden_s3 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  OURS-FAIR+FB               acc= 90.88±0.18
+  CRITERION twiusd_biden_s3: OURS 90.97 vs GLBench best nan -> +nan | vs best expert -0.00
+### twiusd_biden_s4 10:14
+== twiusd_biden_s4 N=5531 K=2 |tr|=3318 |va|=1106 |te|=1107 sources=1
+  OURS-FAIR+FB               acc= 92.14±0.27
+  CRITERION twiusd_biden_s4: OURS 92.32 vs GLBench best nan -> +nan | vs best expert +0.63
+### fox8_s0 10:16
+== fox8_s0 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  OURS-FAIR+FB               acc= 99.56±0.22
+  CRITERION fox8_s0: OURS 99.78 vs GLBench best nan -> +nan | vs best expert +0.00
+### fox8_s1 10:18
+== fox8_s1 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  OURS-FAIR+FB               acc= 99.89±0.11
+  CRITERION fox8_s1: OURS 100.00 vs GLBench best nan -> +nan | vs best expert +0.11
+### fox8_s2 10:19
+== fox8_s2 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  OURS-FAIR+FB               acc=100.00±0.00
+  CRITERION fox8_s2: OURS 100.00 vs GLBench best nan -> +nan | vs best expert +0.00
+### fox8_s3 10:20
+== fox8_s3 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  OURS-FAIR+FB               acc=100.00±0.00
+  CRITERION fox8_s3: OURS 100.00 vs GLBench best nan -> +nan | vs best expert +0.00
+### fox8_s4 10:22
+== fox8_s4 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  OURS-FAIR+FB               acc= 99.67±0.11
+  CRITERION fox8_s4: OURS 99.67 vs GLBench best nan -> +nan | vs best expert +0.11
+### botsim_s0 10:23
+== botsim_s0 N=2907 K=2 |tr|=1744 |va|=581 |te|=582 sources=1
+  OURS-FAIR+FB               acc= 99.83±0.00
+  CRITERION botsim_s0: OURS 99.83 vs GLBench best nan -> +nan | vs best expert +0.00
+### botsim_s1 10:26
+== botsim_s1 N=2907 K=2 |tr|=1744 |va|=581 |te|=582 sources=1
+  OURS-FAIR+FB               acc= 99.91±0.09
+  CRITERION botsim_s1: OURS 99.91 vs GLBench best nan -> +nan | vs best expert +0.17
+### botsim_s2 10:28
+== botsim_s2 N=2907 K=2 |tr|=1744 |va|=581 |te|=582 sources=1
+  OURS-FAIR+FB               acc= 99.31±0.00
+  CRITERION botsim_s2: OURS 99.31 vs GLBench best nan -> +nan | vs best expert +0.26
+### botsim_s3 10:30
+== botsim_s3 N=2907 K=2 |tr|=1744 |va|=581 |te|=582 sources=1
+  OURS-FAIR+FB               acc= 99.48±0.00
+  CRITERION botsim_s3: OURS 99.48 vs GLBench best nan -> +nan | vs best expert +0.00
+### botsim_s4 10:33
+== botsim_s4 N=2907 K=2 |tr|=1744 |va|=581 |te|=582 sources=1
+  OURS-FAIR+FB               acc= 99.66±0.00
+  CRITERION botsim_s4: OURS 99.66 vs GLBench best nan -> +nan | vs best expert +0.34
+G34CPU DONE 10:35

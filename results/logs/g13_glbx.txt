@@ -1,0 +1,29 @@
+### instagram G13 15:36
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  PRIOR: (11339, 3)
+  fallback: stack val 67.25 vs E4 MLP[PROTO,S,Lab] val 68.72 -> E4 MLP[PROTO,S,Lab]
+  PRI fallback: stack val 67.43 vs E13 MLP[PROTO,PRIOR,S,Lab] val 69.17
+  seed 0 done (fair, C=1)
+  fallback: stack val 67.34 vs E3 GCN[PROTO] val 68.62 -> E3 GCN[PROTO]
+  PRI fallback: stack val 67.34 vs E13 MLP[PROTO,PRIOR,S,Lab] val 68.81
+  seed 1 done (fair, C=10)
+  fallback: stack val 67.25 vs E4 MLP[PROTO,S,Lab] val 68.17 -> E4 MLP[PROTO,S,Lab]
+  PRI fallback: stack val 67.61 vs E13 MLP[PROTO,PRIOR,S,Lab] val 68.53
+  seed 2 done (fair, C=10)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=10
+  E1 GCN[bge]                acc= 66.78±0.10
+  E3 GCN[PROTO]              acc= 67.41±0.34
+  E4 MLP[PROTO,S,Lab]        acc= 67.09±0.14
+  E5 MLP[S]                  acc= 63.58±0.03
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.74±0.29
+  OURS-FAIR stacking (train-only) acc= 66.82±0.25
+  OURS-FAIR+FB               acc= 67.08±0.15
+  E13 MLP[PROTO,PRIOR,S,Lab] acc= 67.07±0.06
+  OURS-PRI stacking          acc= 67.23±0.04
+  OURS-PRI+FB                acc= 67.07±0.06
+  E1 GCN[bge] (full train)   acc= 65.78±1.04
+  E3 GCN[PROTO] (full train) acc= 67.38±0.24
+  CRITERION instagram: OURS 66.82 vs GLBench best 67.62 -> -0.80 | vs best expert -0.59
+G13DONE

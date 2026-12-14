@@ -1,0 +1,12 @@
+Cresci-15      h_edge 0.982  edges 4275  chance-level sum p_c^2 0.535  isolated 0.638
+Fox8-23        h_edge 0.993  edges 8672  chance-level sum p_c^2 0.500  isolated 0.300
+BotSim-24      h_edge 0.569  edges 42900  chance-level sum p_c^2 0.549  isolated 0.029
+TwiUSD-Biden   h_edge 0.914  edges 5523  chance-level sum p_c^2 0.624  isolated 0.219
+Instagram      h_edge 0.586  edges 72005  chance-level sum p_c^2 0.538  isolated 0.162
+Reddit         h_edge 0.588  edges 134236  chance-level sum p_c^2 0.500  isolated 0.017
+Cora           h_edge 0.810  edges 5278  chance-level sum p_c^2 0.180  isolated 0.000
+Citeseer       h_edge 0.744  edges 4225  chance-level sum p_c^2 0.179  isolated 0.027
+Reddit majority (test): 50.05408227966134
+Reddit LR[log(1+deg)]: val 65.48 test 65.75
+Reddit LR[5 role features]: val 66.88 test 66.68
+Reddit LR[log(1+deg) one-hot bins]: val 66.00 test 65.74

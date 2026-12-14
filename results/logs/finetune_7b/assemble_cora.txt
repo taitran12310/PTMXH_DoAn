@@ -1,0 +1,13 @@
+  cora s0 f0: val 45.80 epoch 11 model Qwen/Qwen2.5-7B
+  cora s0 f1: val 42.80 epoch 14 model Qwen/Qwen2.5-7B
+  cora s0 f2: val 42.40 epoch 12 model Qwen/Qwen2.5-7B
+  cora s0 f3: val 42.00 epoch 13 model Qwen/Qwen2.5-7B
+  cora s0 f4: val 43.80 epoch 8 model Qwen/Qwen2.5-7B
+cora seed 0: OOF train acc 46.43  val 55.00  test 52.90
+  cora s1 f0: val 42.00 epoch 12 model Qwen/Qwen2.5-7B
+  cora s1 f1: val 48.60 epoch 12 model Qwen/Qwen2.5-7B
+  cora s1 f2: val 58.00 epoch 13 model Qwen/Qwen2.5-7B
+  cora s1 f3: val 46.60 epoch 9 model Qwen/Qwen2.5-7B
+  cora s1 f4: val 52.80 epoch 12 model Qwen/Qwen2.5-7B
+cora seed 1: OOF train acc 49.29  val 59.80  test 60.74
+saved /workspace/vast/results/cora_ft_7b.npz

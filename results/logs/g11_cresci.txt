@@ -1,0 +1,24 @@
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  BRG: x (5301, 1542), 2 relations, 14220 edges
+  fallback: stack val 97.38 vs E7 MLP[text,S,Lab] val 94.95 -> stack
+  BRG fallback: stack val 97.01 vs E12 BotRGCN[official feats, all relations] val 95.70
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07 -> stack
+  BRG fallback: stack val 97.01 vs E4 MLP[PROTO,S,Lab] val 96.07
+  seed 1 done (fair, C=0.1)
+== cresci15_off N=5301 K=2 |tr|=3708 |va|=535 |te|=1058 sources=1
+  E1 GCN[bge]                acc= 98.30±0.00
+  E3 GCN[PROTO]              acc= 91.12±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 94.52±0.19
+  E5 MLP[S]                  acc= 91.68±0.19
+  E6 label propagation       acc= 84.31±0.00
+  E7 MLP[text,S,Lab]         acc= 98.44±0.14
+  OURS-FAIR stacking (train-only) acc= 98.11±0.00
+  OURS-FAIR+FB               acc= 98.11±0.00
+  E12 BotRGCN[official feats, all relations] acc= 98.77±0.19
+  OURS-BRG stacking          acc= 98.53±0.05
+  OURS-BRG+FB                acc= 98.53±0.05
+  E1 GCN[bge] (full train)   acc= 98.30±0.09
+  E3 GCN[PROTO] (full train) acc= 91.12±0.09
+  CRITERION cresci15_off: OURS 98.11 vs GLBench best 98.6 -> -0.49 | vs best expert -0.66

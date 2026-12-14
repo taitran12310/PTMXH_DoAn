@@ -1,0 +1,45 @@
+### cresci15_off 01:25
+  fallback: stack val 97.38 vs E7 MLP[text,S,Lab] val 94.95 -> stack
+  DIR fallback: stack val 97.38 vs E8 MLP[PROTO,PROTOdir,S,Lab] val 95.51
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07 -> stack
+  DIR fallback: stack val 97.38 vs E4 MLP[PROTO,S,Lab] val 96.07
+  seed 1 done (fair, C=0.01)
+== cresci15_off N=5301 K=2 |tr|=3708 |va|=535 |te|=1058 sources=1
+  E1 GCN[bge]                acc= 98.30±0.00
+  E3 GCN[PROTO]              acc= 91.12±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 94.52±0.19
+  E5 MLP[S]                  acc= 91.68±0.19
+  E6 label propagation       acc= 84.31±0.00
+  E7 MLP[text,S,Lab]         acc= 98.35±0.05
+  OURS-FAIR stacking (train-only) acc= 98.16±0.14
+  OURS-FAIR+FB               acc= 98.16±0.14
+  E8 MLP[PROTO,PROTOdir,S,Lab] acc= 94.57±0.05
+  OURS-DIR stacking          acc= 98.11±0.00
+  OURS-DIR+FB                acc= 98.11±0.00
+  E1 GCN[bge] (full train)   acc= 98.30±0.09
+  E3 GCN[PROTO] (full train) acc= 91.12±0.09
+  CRITERION cresci15_off: OURS 98.16 vs GLBench best 98.6 -> -0.44 | vs best expert -0.19
+### mgtab_stance_off0 02:02
+  fallback: stack val 87.06 vs E7 MLP[text,S,Lab] val 85.39 -> stack
+  DIR fallback: stack val 87.11 vs E7 MLP[text,S,Lab] val 85.39
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 86.86 vs E7 MLP[text,S,Lab] val 85.44 -> stack
+  DIR fallback: stack val 86.81 vs E7 MLP[text,S,Lab] val 85.44
+  seed 1 done (fair, C=0.01)
+== mgtab_stance_off0 N=10199 K=3 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 81.37±0.29
+  E3 GCN[PROTO]              acc= 77.40±0.25
+  E4 MLP[PROTO,S,Lab]        acc= 83.28±0.05
+  E5 MLP[S]                  acc= 74.85±0.44
+  E6 label propagation       acc= 48.43±0.00
+  E7 MLP[text,S,Lab]         acc= 86.03±0.05
+  OURS-FAIR stacking (train-only) acc= 85.93±0.15
+  OURS-FAIR+FB               acc= 85.93±0.15
+  E8 MLP[PROTO,PROTOdir,S,Lab] acc= 83.68±0.34
+  OURS-DIR stacking          acc= 85.78±0.10
+  OURS-DIR+FB                acc= 85.78±0.10
+  E1 GCN[bge] (full train)   acc= 81.62±0.05
+  E3 GCN[PROTO] (full train) acc= 77.30±0.15
+  CRITERION mgtab_stance_off0: OURS 85.93 vs GLBench best 87.78 -> -1.85 | vs best expert -0.10
+### mgtab_bot_off0 03:43

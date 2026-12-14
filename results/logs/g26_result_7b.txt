@@ -1,0 +1,6 @@
+dataset       NOTEXT      LM   LMRND    LMFT     LLM   LLMFT     E16   FT-LM  FT-RND LLMFT-LLM
+cora           69.00   83.05   82.86   82.45   83.75   83.03   56.82   -0.60   -0.41     -0.72
+citeseer       50.08   72.19   72.06   72.99   72.06   71.94   45.99   +0.80   +0.93     -0.12
+instagram      63.55   66.83   66.81   66.84   66.85   66.85   64.70   +0.01   +0.03     +0.00
+reddit         69.66   71.25   71.25   71.37   71.32   71.39   61.13   +0.12   +0.12     +0.07
+C3 (n=4): mean LMFT-LM +0.08, mean LMFT-LMRND +0.17, min LMFT-LM -0.60 -> FAIL

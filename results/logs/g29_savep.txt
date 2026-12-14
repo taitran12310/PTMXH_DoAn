@@ -1,0 +1,225 @@
+### instagram 22:37
+  fallback: stack val 67.25 vs E4 MLP[PROTO,S,Lab] val 67.89 -> E4 MLP[PROTO,S,Lab]
+  FTP: E16 val 68.72 test 66.40
+  FTJ: E17 val 69.08 test 67.30 | R17 test 66.81
+  ABL NOTEXT: stack val 65.14 vs A2 MLP[S,Lab] val 65.23
+  ABL LM: stack val 67.25 vs E1 GCN[bge] val 67.52
+  ABL LLM: stack val 67.61 vs E4 MLP[PROTO,S,Lab] val 67.89
+  ABL LMFT: stack val 67.71 vs E16 FT-LLM val 68.72
+  ABL LLMFT: stack val 67.43 vs E16 FT-LLM val 68.72
+  ABL LMRND: stack val 67.43 vs E1 GCN[bge] val 67.52
+  ABL LMFTG: stack val 67.61 vs E17 GCN[bge,LLM] val 69.08
+  ABL LMFTGR: stack val 67.80 vs E16 FT-LLM val 68.72
+  ABL LMG: stack val 67.71 vs E17 GCN[bge,LLM] val 69.08
+  seed 0 done (fair, C=10)
+  fallback: stack val 67.16 vs E4 MLP[PROTO,S,Lab] val 68.17 -> E4 MLP[PROTO,S,Lab]
+  FTP: E16 val 67.06 test 65.97
+  FTJ: E17 val 68.17 test 66.95 | R17 test 66.93
+  ABL NOTEXT: stack val 65.14 vs A1 GCN[S] val 65.32
+  ABL LM: stack val 67.52 vs E1 GCN[bge] val 67.52
+  ABL LLM: stack val 67.43 vs E4 MLP[PROTO,S,Lab] val 68.17
+  ABL LMFT: stack val 67.52 vs E1 GCN[bge] val 67.52
+  ABL LLMFT: stack val 67.71 vs E4 MLP[PROTO,S,Lab] val 68.17
+  ABL LMRND: stack val 67.52 vs E1 GCN[bge] val 67.52
+  ABL LMFTG: stack val 67.06 vs E17 GCN[bge,LLM] val 68.17
+  ABL LMFTGR: stack val 67.61 vs E1 GCN[bge] val 67.52
+  ABL LMG: stack val 67.43 vs E17 GCN[bge,LLM] val 68.17
+  seed 1 done (fair, C=10)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=5
+  E1 GCN[bge]                acc= 66.85±0.04
+  E3 GCN[PROTO]              acc= 66.98±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 66.85±0.01
+  E5 MLP[S]                  acc= 63.56±0.02
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.83±0.32
+  OURS-FAIR stacking (train-only) acc= 66.40±0.30
+  OURS-FAIR+FB               acc= 66.85±0.01
+  A1 GCN[S]                  acc= 63.88±0.10
+  A2 MLP[S,Lab]              acc= 63.21±0.08
+  A3 GCN[PROTO-bge]          acc= 65.99±0.34
+  A4 MLP[PROTO-bge,S,Lab]    acc= 66.20±0.00
+  E16 FT-LLM                 acc= 66.18±0.21
+  R16 random                 acc= 50.27±0.21
+  E17 GCN[bge,LLM]           acc= 67.13±0.18
+  R17 GCN[bge,RND]           acc= 66.87±0.06
+  OURS-ABL-NOTEXT+FB         acc= 63.55±0.42
+  OURS-ABL-LM+FB             acc= 66.83±0.03
+  OURS-ABL-LLM+FB            acc= 66.85±0.01
+  OURS-ABL-LMFT+FB           acc= 66.62±0.23
+  OURS-ABL-LLMFT+FB          acc= 66.63±0.23
+  OURS-ABL-LMRND+FB          acc= 66.81±0.00
+  OURS-ABL-LMFTG+FB          acc= 67.13±0.18
+  OURS-ABL-LMFTGR+FB         acc= 66.69±0.29
+  OURS-ABL-LMG+FB            acc= 67.13±0.18
+  E1 GCN[bge] (full train)   acc= 66.44±0.53
+  E3 GCN[PROTO] (full train) acc= 66.54±0.03
+  CRITERION instagram: OURS 66.40 vs GLBench best 67.62 -> -1.22 | vs best expert -0.72
+### reddit 22:55
+  fallback: stack val 71.27 vs E4 MLP[PROTO,S,Lab] val 70.11 -> stack
+  FTP: E16 val 61.94 test 61.30
+  FTJ: E17 val 67.09 test 67.68 | R17 test 66.89
+  ABL NOTEXT: stack val 70.11 vs E5 MLP[S] val 68.62
+  ABL LM: stack val 71.18 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LLM: stack val 71.42 vs E4 MLP[PROTO,S,Lab] val 70.11
+  ABL LMFT: stack val 71.33 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LLMFT: stack val 71.55 vs E4 MLP[PROTO,S,Lab] val 70.11
+  ABL LMRND: stack val 71.15 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LMFTG: stack val 71.09 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LMFTGR: stack val 71.24 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  ABL LMG: stack val 71.30 vs A4 MLP[PROTO-bge,S,Lab] val 70.08
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 71.18 vs E4 MLP[PROTO,S,Lab] val 70.39 -> stack
+  FTP: E16 val 61.63 test 60.91
+  FTJ: E17 val 67.70 test 67.51 | R17 test 66.91
+  ABL NOTEXT: stack val 69.78 vs A2 MLP[S,Lab] val 68.71
+  ABL LM: stack val 71.18 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LLM: stack val 71.12 vs E4 MLP[PROTO,S,Lab] val 70.39
+  ABL LMFT: stack val 71.12 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LLMFT: stack val 71.27 vs E4 MLP[PROTO,S,Lab] val 70.39
+  ABL LMRND: stack val 71.33 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LMFTG: stack val 71.24 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LMFTGR: stack val 71.36 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  ABL LMG: stack val 71.52 vs A4 MLP[PROTO-bge,S,Lab] val 70.30
+  seed 1 done (fair, C=0.01)
+== reddit N=33434 K=2 |tr|=3344 |va|=3279 |te|=26811 sources=5
+  E1 GCN[bge]                acc= 67.09±0.00
+  E3 GCN[PROTO]              acc= 67.87±0.16
+  E4 MLP[PROTO,S,Lab]        acc= 70.68±0.01
+  E5 MLP[S]                  acc= 68.63±0.04
+  E6 label propagation       acc= 52.65±0.00
+  E7 MLP[text,S,Lab]         acc= 67.04±0.00
+  OURS-FAIR stacking (train-only) acc= 71.24±0.09
+  OURS-FAIR+FB               acc= 71.24±0.09
+  A1 GCN[S]                  acc= 68.18±0.08
+  A2 MLP[S,Lab]              acc= 69.28±0.07
+  A3 GCN[PROTO-bge]          acc= 67.31±0.03
+  A4 MLP[PROTO-bge,S,Lab]    acc= 70.83±0.08
+  E16 FT-LLM                 acc= 61.11±0.20
+  R16 random                 acc= 50.06±0.16
+  E17 GCN[bge,LLM]           acc= 67.60±0.08
+  R17 GCN[bge,RND]           acc= 66.90±0.01
+  OURS-ABL-NOTEXT+FB         acc= 69.66±0.08
+  OURS-ABL-LM+FB             acc= 71.25±0.11
+  OURS-ABL-LLM+FB            acc= 71.32±0.03
+  OURS-ABL-LMFT+FB           acc= 71.37±0.10
+  OURS-ABL-LLMFT+FB          acc= 71.46±0.07
+  OURS-ABL-LMRND+FB          acc= 71.25±0.09
+  OURS-ABL-LMFTG+FB          acc= 71.46±0.12
+  OURS-ABL-LMFTGR+FB         acc= 71.41±0.09
+  OURS-ABL-LMG+FB            acc= 71.40±0.06
+  E1 GCN[bge] (full train)   acc= 66.39±0.04
+  E3 GCN[PROTO] (full train) acc= 67.79±0.08
+  CRITERION reddit: OURS 71.24 vs GLBench best 67.19 -> +4.05 | vs best expert +0.56
+### cora 00:03
+  fallback: stack val 81.40 vs E3 GCN[PROTO] val 81.60 -> E3 GCN[PROTO]
+  FTP: E16 val 55.20 test 58.90
+  FTJ: E17 val 80.00 test 81.82 | R17 test 82.54
+  ABL NOTEXT: stack val 68.00 vs E6 label propagation val 69.80
+  ABL LM: stack val 82.00 vs A3 GCN[PROTO-bge] val 80.60
+  ABL LLM: stack val 82.80 vs E3 GCN[PROTO] val 81.60
+  ABL LMFT: stack val 81.80 vs A3 GCN[PROTO-bge] val 80.60
+  ABL LLMFT: stack val 83.20 vs E3 GCN[PROTO] val 81.60
+  ABL LMRND: stack val 82.80 vs A3 GCN[PROTO-bge] val 80.60
+  ABL LMFTG: stack val 82.80 vs A3 GCN[PROTO-bge] val 80.60
+  ABL LMFTGR: stack val 82.00 vs R17 GCN[bge,RND] val 81.20
+  ABL LMG: stack val 83.00 vs A3 GCN[PROTO-bge] val 80.60
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 82.60 vs E3 GCN[PROTO] val 81.60 -> stack
+  FTP: E16 val 54.20 test 57.54
+  FTJ: E17 val 80.80 test 81.72 | R17 test 81.67
+  ABL NOTEXT: stack val 69.20 vs E6 label propagation val 69.80
+  ABL LM: stack val 82.80 vs E1 GCN[bge] val 81.20
+  ABL LLM: stack val 83.20 vs E3 GCN[PROTO] val 81.60
+  ABL LMFT: stack val 82.80 vs E1 GCN[bge] val 81.20
+  ABL LLMFT: stack val 83.40 vs E3 GCN[PROTO] val 81.60
+  ABL LMRND: stack val 82.60 vs E1 GCN[bge] val 81.20
+  ABL LMFTG: stack val 82.60 vs E1 GCN[bge] val 81.20
+  ABL LMFTGR: stack val 83.20 vs E1 GCN[bge] val 81.20
+  ABL LMG: stack val 82.80 vs E1 GCN[bge] val 81.20
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=2068 sources=5
+  E1 GCN[bge]                acc= 82.57±0.80
+  E3 GCN[PROTO]              acc= 81.41±0.51
+  E4 MLP[PROTO,S,Lab]        acc= 80.66±0.05
+  E5 MLP[S]                  acc= 29.52±0.12
+  E6 label propagation       acc= 69.00±0.00
+  E7 MLP[text,S,Lab]         acc= 74.11±0.17
+  OURS-FAIR stacking (train-only) acc= 84.02±0.17
+  OURS-FAIR+FB               acc= 83.05±1.14
+  A1 GCN[S]                  acc= 40.47±0.19
+  A2 MLP[S,Lab]              acc= 47.39±0.73
+  A3 GCN[PROTO-bge]          acc= 82.04±0.22
+  A4 MLP[PROTO-bge,S,Lab]    acc= 76.28±0.02
+  E16 FT-LLM                 acc= 58.22±0.68
+  R16 random                 acc= 14.72±0.75
+  E17 GCN[bge,LLM]           acc= 81.77±0.05
+  R17 GCN[bge,RND]           acc= 82.11±0.44
+  OURS-ABL-NOTEXT+FB         acc= 69.00±0.00
+  OURS-ABL-LM+FB             acc= 83.05±0.02
+  OURS-ABL-LLM+FB            acc= 83.75±0.00
+  OURS-ABL-LMFT+FB           acc= 83.27±0.29
+  OURS-ABL-LLMFT+FB          acc= 84.04±0.10
+  OURS-ABL-LMRND+FB          acc= 82.86±0.07
+  OURS-ABL-LMFTG+FB          acc= 83.29±0.02
+  OURS-ABL-LMFTGR+FB         acc= 83.24±0.36
+  OURS-ABL-LMG+FB            acc= 83.15±0.27
+  E1 GCN[bge] (full train)   acc= 81.43±0.10
+  E3 GCN[PROTO] (full train) acc= 80.49±0.65
+  CRITERION cora: OURS 84.02 vs GLBench best 82.11 -> +1.91 | vs best expert +1.45
+### citeseer 00:06
+  fallback: stack val 74.40 vs E3 GCN[PROTO] val 74.60 -> E3 GCN[PROTO]
+  FTP: E16 val 46.20 test 43.30
+  FTJ: E17 val 73.80 test 71.98 | R17 test 72.53
+  ABL NOTEXT: stack val 53.40 vs E6 label propagation val 54.20
+  ABL LM: stack val 72.80 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LLM: stack val 74.40 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LMFT: stack val 72.00 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LLMFT: stack val 73.60 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LMRND: stack val 72.80 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LMFTG: stack val 73.80 vs A3 GCN[PROTO-bge] val 74.80
+  ABL LMFTGR: stack val 73.80 vs R17 GCN[bge,RND] val 75.60
+  ABL LMG: stack val 73.60 vs A3 GCN[PROTO-bge] val 74.80
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 74.80 vs E1 GCN[bge] val 75.20 -> E1 GCN[bge]
+  FTP: E16 val 49.00 test 45.44
+  FTJ: E17 val 75.20 test 72.10 | R17 test 71.71
+  ABL NOTEXT: stack val 55.20 vs E6 label propagation val 54.20
+  ABL LM: stack val 76.20 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LLM: stack val 75.80 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LMFT: stack val 75.20 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LLMFT: stack val 73.60 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LMRND: stack val 76.20 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LMFTG: stack val 74.60 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LMFTGR: stack val 75.00 vs A3 GCN[PROTO-bge] val 75.40
+  ABL LMG: stack val 76.60 vs A3 GCN[PROTO-bge] val 75.40
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=2566 sources=5
+  E1 GCN[bge]                acc= 71.90±0.16
+  E3 GCN[PROTO]              acc= 71.40±0.51
+  E4 MLP[PROTO,S,Lab]        acc= 68.61±0.18
+  E5 MLP[S]                  acc= 26.29±1.23
+  E6 label propagation       acc= 49.10±0.00
+  E7 MLP[text,S,Lab]         acc= 70.28±0.60
+  OURS-FAIR stacking (train-only) acc= 70.75±0.33
+  OURS-FAIR+FB               acc= 71.32±0.43
+  A1 GCN[S]                  acc= 34.08±0.29
+  A2 MLP[S,Lab]              acc= 32.37±0.49
+  A3 GCN[PROTO-bge]          acc= 72.99±0.12
+  A4 MLP[PROTO-bge,S,Lab]    acc= 66.89±0.18
+  E16 FT-LLM                 acc= 44.37±1.07
+  R16 random                 acc= 16.66±0.33
+  E17 GCN[bge,LLM]           acc= 72.04±0.06
+  R17 GCN[bge,RND]           acc= 72.12±0.41
+  OURS-ABL-NOTEXT+FB         acc= 50.08±0.97
+  OURS-ABL-LM+FB             acc= 72.19±0.92
+  OURS-ABL-LLM+FB            acc= 72.06±1.05
+  OURS-ABL-LMFT+FB           acc= 72.99±0.12
+  OURS-ABL-LLMFT+FB          acc= 72.99±0.12
+  OURS-ABL-LMRND+FB          acc= 72.06±1.05
+  OURS-ABL-LMFTG+FB          acc= 72.99±0.12
+  OURS-ABL-LMFTGR+FB         acc= 72.70±0.18
+  OURS-ABL-LMG+FB            acc= 72.06±1.05
+  E1 GCN[bge] (full train)   acc= 70.58±1.05
+  E3 GCN[PROTO] (full train) acc= 70.27±0.19
+  CRITERION citeseer: OURS 70.75 vs GLBench best 73.04 -> -2.29 | vs best expert -1.29
+G29DONE

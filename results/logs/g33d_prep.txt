@@ -1,0 +1,5 @@
+W1208 02:14:10.266000 84908 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7844.17it/s]
+embedded 45260 tweets in 206s
+reproduces old embedding: max cos gap 2.980232238769531e-07 | accounts left with 0 tweets 0
+saved fox8f_s0-4

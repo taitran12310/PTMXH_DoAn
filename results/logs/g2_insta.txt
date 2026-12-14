@@ -1,0 +1,20 @@
+### instagram caches 01:33
+  fallback: stack val 67.34 vs E3 GCN[PROTO] val 68.81 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=1)
+  fallback: stack val 67.16 vs E3 GCN[PROTO] val 68.72 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=10)
+  fallback: stack val 67.43 vs E3 GCN[PROTO] val 68.17 -> E3 GCN[PROTO]
+  seed 2 done (fair, C=0.01)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=9
+  E1 GCN[bge]                acc= 66.78±0.10
+  E3 GCN[PROTO]              acc= 67.14±0.42
+  E4 MLP[PROTO,S,Lab]        acc= 67.41±0.04
+  E5 MLP[S]                  acc= 63.58±0.03
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.74±0.29
+  OURS-FAIR stacking (train-only) acc= 66.78±0.46
+  OURS-FAIR+FB               acc= 67.14±0.42
+  E1 GCN[bge] (full train)   acc= 65.78±1.04
+  E3 GCN[PROTO] (full train) acc= 67.06±0.50
+  CRITERION instagram: OURS 66.78 vs GLBench best 67.62 -> -0.84 | vs best expert -0.63
+ALLDONE

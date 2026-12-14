@@ -1,0 +1,10 @@
+### twiusd_biden_s0
+  OURS-FAIR+FB               acc= 91.87±0.00
+       69.52 real        78.84 user        10.82 sys
+           547733504  maximum resident set size
+           464227328  peak memory footprint
+### reddit
+  OURS-FAIR+FB               acc= 71.41±0.00
+      435.66 real       951.47 user        29.41 sys
+          1900429312  maximum resident set size
+          1871107904  peak memory footprint

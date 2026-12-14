@@ -1,0 +1,9 @@
+== G34e TwiUSD-Biden: LM vs LM+bgel vs LM+qwen3e06 vs LM+RND (OURS-ABL-*+FB test acc, mean of 2 seeds)
+ s0: LM 91.82 | +bgel +0.91 | +qwen +0.82 | +RND +0.05 | E18 alone bgel 91.33 qwen 91.82
+ s1: LM 91.10 | +bgel +0.32 | +qwen +0.23 | +RND +0.00 | E18 alone bgel 91.15 qwen 91.10
+ s2: LM 92.01 | +bgel +0.45 | +qwen +0.45 | +RND -0.05 | E18 alone bgel 91.33 qwen 92.23
+ s3: LM 90.79 | +bgel +0.72 | +qwen +0.76 | +RND +0.18 | E18 alone bgel 91.10 qwen 92.05
+ s4: LM 92.01 | +bgel +0.58 | +qwen +0.36 | +RND +0.04 | E18 alone bgel 91.96 qwen 92.19
+ mean d_bgel +0.60 (pos 5/5), d_qwen +0.52 (pos 5/5), d_rnd +0.04
+ d_qwen - d_bgel per split [-0.09 -0.09  0.    0.04 -0.22], mean -0.07, positive 1/5, paired t p=0.184
+ PRE-REGISTERED reading -> NOT specific to an LLM-based encoder

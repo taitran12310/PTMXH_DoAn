@@ -1,0 +1,163 @@
+### cresci15_off LOWLAB=0.02 10:27
+  LOWLAB 0.02: |tr|=74
+  fallback: stack val 91.40 vs E4 MLP[PROTO,S,Lab] val 90.47 -> stack
+  seed 0 done (fair, C=1)
+  fallback: stack val 91.40 vs E4 MLP[PROTO,S,Lab] val 88.97 -> stack
+  seed 1 done (fair, C=0.01)
+== cresci15_off N=5301 K=2 |tr|=74 |va|=535 |te|=1058 sources=1
+  E1 GCN[bge]                acc= 94.00±0.14
+  E3 GCN[PROTO]              acc= 87.95±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 91.21±0.38
+  E5 MLP[S]                  acc= 90.31±0.05
+  E6 label propagation       acc= 83.46±0.00
+  E7 MLP[text,S,Lab]         acc= 93.15±1.09
+  OURS-FAIR stacking (train-only) acc= 95.27±0.38
+  OURS-FAIR+FB               acc= 95.27±0.38
+  E1 GCN[bge] (full train)   acc= 94.09±0.14
+  E3 GCN[PROTO] (full train) acc= 87.95±0.14
+  CRITERION cresci15_off: OURS 95.27 vs GLBench best 98.6 -> -3.33 | vs best expert +1.18
+### mgtab_stance_off1 LOWLAB=0.01 10:33
+  LOWLAB 0.01: |tr|=71
+  fallback: stack val 77.40 vs E1 GCN[bge] val 77.45 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 76.62 vs E3 GCN[PROTO] val 77.06 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== mgtab_stance_off1 N=10199 K=3 |tr|=71 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 79.22±0.29
+  E3 GCN[PROTO]              acc= 79.31±0.20
+  E4 MLP[PROTO,S,Lab]        acc= 73.33±0.20
+  E5 MLP[S]                  acc= 65.39±0.39
+  E6 label propagation       acc= 44.71±0.00
+  E7 MLP[text,S,Lab]         acc= 73.24±0.29
+  OURS-FAIR stacking (train-only) acc= 78.92±0.39
+  OURS-FAIR+FB               acc= 79.22±0.29
+  E1 GCN[bge] (full train)   acc= 78.19±0.25
+  E3 GCN[PROTO] (full train) acc= 79.22±0.29
+  CRITERION mgtab_stance_off1: OURS 78.92 vs GLBench best 87.78 -> -8.86 | vs best expert -0.39
+### mgtab_bot_off1 LOWLAB=0.01 10:55
+  LOWLAB 0.01: |tr|=71
+  fallback: stack val 86.86 vs E1 GCN[bge] val 82.99 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 86.08 vs E7 MLP[text,S,Lab] val 83.58 -> stack
+  seed 1 done (fair, C=0.01)
+== mgtab_bot_off1 N=10199 K=2 |tr|=71 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 82.99±0.54
+  E3 GCN[PROTO]              acc= 82.21±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 83.97±0.15
+  E5 MLP[S]                  acc= 77.89±0.34
+  E6 label propagation       acc= 73.73±0.00
+  E7 MLP[text,S,Lab]         acc= 84.66±0.25
+  OURS-FAIR stacking (train-only) acc= 86.91±0.54
+  OURS-FAIR+FB               acc= 86.91±0.54
+  E1 GCN[bge] (full train)   acc= 82.45±0.10
+  E3 GCN[PROTO] (full train) acc= 82.25±0.69
+  CRITERION mgtab_bot_off1: OURS 86.91 vs GLBench best 92.12 -> -5.21 | vs best expert +2.25
+### mgtab_stance_off2 LOWLAB=0.01 11:17
+  LOWLAB 0.01: |tr|=71
+  fallback: stack val 76.81 vs E1 GCN[bge] val 77.01 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 74.26 vs E1 GCN[bge] val 76.81 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== mgtab_stance_off2 N=10199 K=3 |tr|=71 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 74.31±0.59
+  E3 GCN[PROTO]              acc= 72.65±0.10
+  E4 MLP[PROTO,S,Lab]        acc= 70.15±0.44
+  E5 MLP[S]                  acc= 64.90±0.29
+  E6 label propagation       acc= 41.08±0.00
+  E7 MLP[text,S,Lab]         acc= 71.76±0.10
+  OURS-FAIR stacking (train-only) acc= 73.43±1.47
+  OURS-FAIR+FB               acc= 74.31±0.59
+  E1 GCN[bge] (full train)   acc= 73.97±0.54
+  E3 GCN[PROTO] (full train) acc= 72.35±0.10
+  CRITERION mgtab_stance_off2: OURS 73.43 vs GLBench best 87.78 -> -14.35 | vs best expert -0.88
+### mgtab_bot_off2 LOWLAB=0.01 11:41
+  LOWLAB 0.01: |tr|=71
+  fallback: stack val 87.30 vs E1 GCN[bge] val 83.24 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 86.37 vs E1 GCN[bge] val 82.89 -> stack
+  seed 1 done (fair, C=0.1)
+== mgtab_bot_off2 N=10199 K=2 |tr|=71 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 84.17±0.15
+  E3 GCN[PROTO]              acc= 81.13±0.74
+  E4 MLP[PROTO,S,Lab]        acc= 81.62±0.54
+  E5 MLP[S]                  acc= 80.54±0.05
+  E6 label propagation       acc= 73.33±0.00
+  E7 MLP[text,S,Lab]         acc= 83.73±0.29
+  OURS-FAIR stacking (train-only) acc= 86.72±0.05
+  OURS-FAIR+FB               acc= 86.72±0.05
+  E1 GCN[bge] (full train)   acc= 82.94±0.59
+  E3 GCN[PROTO] (full train) acc= 80.78±0.49
+  CRITERION mgtab_bot_off2: OURS 86.72 vs GLBench best 92.12 -> -5.40 | vs best expert +2.55
+### mgtab_stance_off1 LOWLAB=0.02 13:03
+  LOWLAB 0.02: |tr|=142
+  fallback: stack val 78.24 vs E4 MLP[PROTO,S,Lab] val 77.21 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 78.19 vs E3 GCN[PROTO] val 76.52 -> stack
+  seed 1 done (fair, C=0.01)
+== mgtab_stance_off1 N=10199 K=3 |tr|=142 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 77.55±0.39
+  E3 GCN[PROTO]              acc= 78.82±0.10
+  E4 MLP[PROTO,S,Lab]        acc= 77.99±0.05
+  E5 MLP[S]                  acc= 68.38±0.15
+  E6 label propagation       acc= 47.65±0.00
+  E7 MLP[text,S,Lab]         acc= 75.88±0.10
+  OURS-FAIR stacking (train-only) acc= 80.34±0.25
+  OURS-FAIR+FB               acc= 80.34±0.25
+  E1 GCN[bge] (full train)   acc= 75.49±0.10
+  E3 GCN[PROTO] (full train) acc= 79.02±0.20
+  CRITERION mgtab_stance_off1: OURS 80.34 vs GLBench best 87.78 -> -7.44 | vs best expert +1.32
+### mgtab_bot_off1 LOWLAB=0.02 13:33
+  LOWLAB 0.02: |tr|=142
+  fallback: stack val 87.35 vs E7 MLP[text,S,Lab] val 85.39 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 87.40 vs E7 MLP[text,S,Lab] val 85.05 -> stack
+  seed 1 done (fair, C=0.01)
+== mgtab_bot_off1 N=10199 K=2 |tr|=142 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 84.66±0.93
+  E3 GCN[PROTO]              acc= 82.06±0.10
+  E4 MLP[PROTO,S,Lab]        acc= 86.03±0.05
+  E5 MLP[S]                  acc= 79.02±0.20
+  E6 label propagation       acc= 73.73±0.00
+  E7 MLP[text,S,Lab]         acc= 87.06±0.00
+  OURS-FAIR stacking (train-only) acc= 88.77±0.25
+  OURS-FAIR+FB               acc= 88.77±0.25
+  E1 GCN[bge] (full train)   acc= 83.48±0.05
+  E3 GCN[PROTO] (full train) acc= 82.25±0.00
+  CRITERION mgtab_bot_off1: OURS 88.77 vs GLBench best 92.12 -> -3.35 | vs best expert +1.72
+### mgtab_stance_off2 LOWLAB=0.02 13:51
+  LOWLAB 0.02: |tr|=142
+  fallback: stack val 78.92 vs E7 MLP[text,S,Lab] val 77.21 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 78.97 vs E1 GCN[bge] val 77.45 -> stack
+  seed 1 done (fair, C=0.01)
+== mgtab_stance_off2 N=10199 K=3 |tr|=142 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 72.75±0.00
+  E3 GCN[PROTO]              acc= 73.63±0.10
+  E4 MLP[PROTO,S,Lab]        acc= 73.09±0.25
+  E5 MLP[S]                  acc= 64.07±0.05
+  E6 label propagation       acc= 41.27±0.00
+  E7 MLP[text,S,Lab]         acc= 74.31±0.20
+  OURS-FAIR stacking (train-only) acc= 75.74±0.05
+  OURS-FAIR+FB               acc= 75.74±0.05
+  E1 GCN[bge] (full train)   acc= 72.30±0.34
+  E3 GCN[PROTO] (full train) acc= 73.77±0.05
+  CRITERION mgtab_stance_off2: OURS 75.74 vs GLBench best 87.78 -> -12.04 | vs best expert +1.42
+### mgtab_bot_off2 LOWLAB=0.02 14:09
+  LOWLAB 0.02: |tr|=142
+  fallback: stack val 87.55 vs E7 MLP[text,S,Lab] val 85.10 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 87.35 vs E7 MLP[text,S,Lab] val 85.78 -> stack
+  seed 1 done (fair, C=0.1)
+== mgtab_bot_off2 N=10199 K=2 |tr|=142 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 84.75±0.25
+  E3 GCN[PROTO]              acc= 82.50±0.25
+  E4 MLP[PROTO,S,Lab]        acc= 82.21±0.44
+  E5 MLP[S]                  acc= 80.15±0.44
+  E6 label propagation       acc= 73.33±0.00
+  E7 MLP[text,S,Lab]         acc= 85.64±0.44
+  OURS-FAIR stacking (train-only) acc= 88.73±0.10
+  OURS-FAIR+FB               acc= 88.73±0.10
+  E1 GCN[bge] (full train)   acc= 83.87±0.64
+  E3 GCN[PROTO] (full train) acc= 81.91±0.44
+  CRITERION mgtab_bot_off2: OURS 88.73 vs GLBench best 92.12 -> -3.39 | vs best expert +3.09
+ALLDONE

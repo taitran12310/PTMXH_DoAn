@@ -1,0 +1,33 @@
+  instagram s0 BASE  test 67.30 (fallback)
+  instagram s0 DEG   test 67.30 (fallback)
+  instagram s0 DEGR  test 67.30 (fallback)
+  instagram s1 BASE  test 66.95 (fallback)
+  instagram s1 DEG   test 66.95 (fallback)
+  instagram s1 DEGR  test 66.95 (fallback)
+== instagram: saved LMFTG 67.13 | BASE 67.13 (pred. agreement with saved 100.00%) | DEG 67.13 | DEGR 67.13 | DEG-LMFTG +0.00 | DEG-DEGR +0.00
+   by degree bin (n, BASE, DEG, DEG-BASE): 0-1 2311 63.39 63.39 +0.00 | 2-5 1978 65.65 65.65 +0.00 | 6-20 2920 68.85 68.85 +0.00 | >20 1880 70.59 70.59 +0.00
+  reddit s0 BASE  test 71.57 (stack)
+  reddit s0 DEG   test 71.67 (stack)
+  reddit s0 DEGR  test 71.55 (stack)
+  reddit s1 BASE  test 71.33 (stack)
+  reddit s1 DEG   test 71.34 (stack)
+  reddit s1 DEGR  test 71.24 (stack)
+== reddit: saved LMFTG 71.46 | BASE 71.45 (pred. agreement with saved 99.83%) | DEG 71.51 | DEGR 71.39 | DEG-LMFTG +0.05 | DEG-DEGR +0.11
+   by degree bin (n, BASE, DEG, DEG-BASE): 0-1 2242 81.27 81.22 -0.04 | 2-5 10975 67.38 67.34 -0.04 | 6-20 12056 70.74 70.91 +0.17 | >20 1538 91.71 91.74 +0.03
+  cora s0 BASE  test 83.32 (stack)
+  cora s0 DEG   test 80.95 (stack)
+  cora s0 DEGR  test 81.82 (fallback)
+  cora s1 BASE  test 83.27 (stack)
+  cora s1 DEG   test 83.37 (fallback)
+  cora s1 DEGR  test 83.37 (fallback)
+== cora: saved LMFTG 83.29 | BASE 83.29 (pred. agreement with saved 99.95%) | DEG 82.16 | DEGR 82.59 | DEG-LMFTG -1.14 | DEG-DEGR -0.44
+   by degree bin (n, BASE, DEG, DEG-BASE): 0-1 377 77.45 73.47 -3.98 | 2-5 1375 84.65 84.47 -0.18 | 6-20 301 84.22 82.23 -1.99 | >20 15 86.67 86.67 +0.00
+  citeseer s0 BASE  test 73.11 (fallback)
+  citeseer s0 DEG   test 73.11 (fallback)
+  citeseer s0 DEGR  test 73.11 (fallback)
+  citeseer s1 BASE  test 72.88 (fallback)
+  citeseer s1 DEG   test 72.88 (fallback)
+  citeseer s1 DEGR  test 72.88 (fallback)
+== citeseer: saved LMFTG 72.99 | BASE 72.99 (pred. agreement with saved 100.00%) | DEG 72.99 | DEGR 72.99 | DEG-LMFTG +0.00 | DEG-DEGR +0.00
+   by degree bin (n, BASE, DEG, DEG-BASE): 0-1 1126 67.27 67.27 +0.00 | 2-5 1203 76.56 76.56 +0.00 | 6-20 229 81.44 81.44 +0.00 | >20 8 100.00 100.00 +0.00
+C6: mean social DEG-LMFTG +0.02 (>= +0.3), DEG-DEGR +0.06 (>= +0.3), Reddit DEG-LMFTG +0.05 (> 0), worst of 4 datasets -1.14 (> -0.5) -> FAIL

@@ -1,0 +1,669 @@
+### cora r0 5 rand 11:17
+  SELIDX ~/doan_work/selcite/cora_r0_5_rand.npy: |tr|=35 counts [3 9 4 6 4 3 6]
+  TEIDX |te|=1104
+  fallback: stack val 70.80 vs E1 GCN[bge] val 76.60 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 71.40 vs E1 GCN[bge] val 75.20 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 78.76±0.14
+  E3 GCN[PROTO]              acc= 70.15±0.41
+  E4 MLP[PROTO,S,Lab]        acc= 59.33±0.63
+  E5 MLP[S]                  acc= 32.70±2.45
+  E6 label propagation       acc= 57.43±0.00
+  E7 MLP[text,S,Lab]         acc= 67.30±1.27
+  OURS-FAIR stacking (train-only) acc= 67.66±0.36
+  OURS-FAIR+FB               acc= 78.76±0.14
+  E1 GCN[bge] (full train)   acc= 76.99±1.45
+  E3 GCN[PROTO] (full train) acc= 68.48±0.91
+  CRITERION cora: OURS 67.66 vs GLBench best 82.11 -> -14.45 | vs best expert -11.10
+### cora r0 5 fl 11:19
+  SELIDX ~/doan_work/selcite/cora_r0_5_fl.npy: |tr|=35 counts [ 2 12  4  4  4  2  7]
+  TEIDX |te|=1104
+  fallback: stack val 75.60 vs E3 GCN[PROTO] val 79.60 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 72.60 vs E1 GCN[bge] val 80.20 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.1)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 81.61±0.00
+  E3 GCN[PROTO]              acc= 81.66±0.77
+  E4 MLP[PROTO,S,Lab]        acc= 62.09±0.23
+  E5 MLP[S]                  acc= 34.06±0.27
+  E6 label propagation       acc= 68.12±0.00
+  E7 MLP[text,S,Lab]         acc= 75.32±0.32
+  OURS-FAIR stacking (train-only) acc= 72.87±1.95
+  OURS-FAIR+FB               acc= 82.02±0.41
+  E1 GCN[bge] (full train)   acc= 81.43±0.27
+  E3 GCN[PROTO] (full train) acc= 81.20±1.22
+  CRITERION cora: OURS 72.87 vs GLBench best 82.11 -> -9.24 | vs best expert -8.79
+### cora r0 5 fp 11:20
+  SELIDX ~/doan_work/selcite/cora_r0_5_fp.npy: |tr|=35 counts [ 2 12  3  3  5  2  8]
+  TEIDX |te|=1104
+  fallback: stack val 76.60 vs E1 GCN[bge] val 80.60 -> E1 GCN[bge]
+  seed 0 done (fair, C=10)
+  fallback: stack val 76.80 vs E3 GCN[PROTO] val 82.00 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 80.43±0.54
+  E3 GCN[PROTO]              acc= 81.66±0.59
+  E4 MLP[PROTO,S,Lab]        acc= 68.16±0.77
+  E5 MLP[S]                  acc= 33.47±0.14
+  E6 label propagation       acc= 70.74±0.00
+  E7 MLP[text,S,Lab]         acc= 68.03±0.63
+  OURS-FAIR stacking (train-only) acc= 75.23±0.32
+  OURS-FAIR+FB               acc= 81.07±1.18
+  E1 GCN[bge] (full train)   acc= 79.85±0.95
+  E3 GCN[PROTO] (full train) acc= 81.25±0.36
+  CRITERION cora: OURS 75.23 vs GLBench best 82.11 -> -6.88 | vs best expert -6.43
+### cora r0 20 rand 11:21
+  SELIDX ~/doan_work/selcite/cora_r0_20_rand.npy: |tr|=140 counts [10 38 17 23 18 12 22]
+  TEIDX |te|=1104
+  fallback: stack val 83.40 vs E3 GCN[PROTO] val 82.00 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 84.00 vs E1 GCN[bge] val 83.40 -> stack
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 84.33±0.00
+  E3 GCN[PROTO]              acc= 81.70±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 77.31±0.32
+  E5 MLP[S]                  acc= 35.60±0.27
+  E6 label propagation       acc= 74.91±0.00
+  E7 MLP[text,S,Lab]         acc= 77.54±0.00
+  OURS-FAIR stacking (train-only) acc= 81.84±0.05
+  OURS-FAIR+FB               acc= 81.84±0.05
+  E1 GCN[bge] (full train)   acc= 83.24±0.27
+  E3 GCN[PROTO] (full train) acc= 82.25±0.09
+  CRITERION cora: OURS 81.84 vs GLBench best 82.11 -> -0.27 | vs best expert -2.49
+### cora r0 20 fl 11:22
+  SELIDX ~/doan_work/selcite/cora_r0_20_fl.npy: |tr|=140 counts [10 41 13 18 23 10 25]
+  TEIDX |te|=1104
+  fallback: stack val 84.80 vs E1 GCN[bge] val 85.80 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 84.20 vs E1 GCN[bge] val 86.60 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 87.00±0.86
+  E3 GCN[PROTO]              acc= 84.69±0.27
+  E4 MLP[PROTO,S,Lab]        acc= 78.80±1.00
+  E5 MLP[S]                  acc= 36.82±1.04
+  E6 label propagation       acc= 78.44±0.00
+  E7 MLP[text,S,Lab]         acc= 79.30±0.77
+  OURS-FAIR stacking (train-only) acc= 84.51±0.09
+  OURS-FAIR+FB               acc= 87.00±0.86
+  E1 GCN[bge] (full train)   acc= 86.32±0.45
+  E3 GCN[PROTO] (full train) acc= 84.28±0.32
+  CRITERION cora: OURS 84.51 vs GLBench best 82.11 -> +2.40 | vs best expert -2.49
+### cora r0 20 fp 11:23
+  SELIDX ~/doan_work/selcite/cora_r0_20_fp.npy: |tr|=140 counts [ 7 48 15 18 22 10 20]
+  TEIDX |te|=1104
+  fallback: stack val 83.40 vs E1 GCN[bge] val 87.40 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 83.60 vs E1 GCN[bge] val 86.80 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 87.77±0.36
+  E3 GCN[PROTO]              acc= 84.42±0.18
+  E4 MLP[PROTO,S,Lab]        acc= 81.07±0.00
+  E5 MLP[S]                  acc= 36.19±0.41
+  E6 label propagation       acc= 76.36±0.00
+  E7 MLP[text,S,Lab]         acc= 78.67±0.59
+  OURS-FAIR stacking (train-only) acc= 83.70±0.72
+  OURS-FAIR+FB               acc= 87.77±0.36
+  E1 GCN[bge] (full train)   acc= 87.59±0.36
+  E3 GCN[PROTO] (full train) acc= 83.24±0.36
+  CRITERION cora: OURS 83.70 vs GLBench best 82.11 -> +1.59 | vs best expert -4.08
+### cora r1 5 rand 11:24
+  SELIDX ~/doan_work/selcite/cora_r1_5_rand.npy: |tr|=35 counts [ 3 10  4  6  4  3  5]
+  TEIDX |te|=1104
+  fallback: stack val 75.00 vs E1 GCN[bge] val 78.80 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 76.40 vs E3 GCN[PROTO] val 78.20 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=10)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 78.53±0.45
+  E3 GCN[PROTO]              acc= 76.54±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 68.25±0.23
+  E5 MLP[S]                  acc= 34.78±0.09
+  E6 label propagation       acc= 68.03±0.00
+  E7 MLP[text,S,Lab]         acc= 69.75±0.36
+  OURS-FAIR stacking (train-only) acc= 73.82±0.36
+  OURS-FAIR+FB               acc= 77.72±1.27
+  E1 GCN[bge] (full train)   acc= 77.76±0.77
+  E3 GCN[PROTO] (full train) acc= 75.72±0.72
+  CRITERION cora: OURS 73.82 vs GLBench best 82.11 -> -8.29 | vs best expert -4.71
+### cora r1 5 fl 11:25
+  SELIDX ~/doan_work/selcite/cora_r1_5_fl.npy: |tr|=35 counts [ 3 11  3  5  4  1  8]
+  TEIDX |te|=1104
+  fallback: stack val 71.40 vs E1 GCN[bge] val 80.40 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 67.20 vs E1 GCN[bge] val 78.80 -> E1 GCN[bge]
+  seed 1 done (fair, C=10)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 80.71±0.36
+  E3 GCN[PROTO]              acc= 79.12±0.05
+  E4 MLP[PROTO,S,Lab]        acc= 67.71±0.05
+  E5 MLP[S]                  acc= 30.48±0.50
+  E6 label propagation       acc= 72.64±0.00
+  E7 MLP[text,S,Lab]         acc= 70.61±0.77
+  OURS-FAIR stacking (train-only) acc= 67.12±1.00
+  OURS-FAIR+FB               acc= 80.71±0.36
+  E1 GCN[bge] (full train)   acc= 80.03±0.41
+  E3 GCN[PROTO] (full train) acc= 78.40±0.23
+  CRITERION cora: OURS 67.12 vs GLBench best 82.11 -> -14.99 | vs best expert -13.59
+### cora r1 5 fp 11:26
+  SELIDX ~/doan_work/selcite/cora_r1_5_fp.npy: |tr|=35 counts [2 9 3 4 6 2 9]
+  TEIDX |te|=1104
+  fallback: stack val 71.20 vs E1 GCN[bge] val 79.60 -> E1 GCN[bge]
+  seed 0 done (fair, C=10)
+  fallback: stack val 76.80 vs E3 GCN[PROTO] val 79.60 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 82.52±0.27
+  E3 GCN[PROTO]              acc= 79.08±1.09
+  E4 MLP[PROTO,S,Lab]        acc= 61.37±0.14
+  E5 MLP[S]                  acc= 27.94±1.13
+  E6 label propagation       acc= 71.56±0.00
+  E7 MLP[text,S,Lab]         acc= 71.29±0.09
+  OURS-FAIR stacking (train-only) acc= 68.48±1.36
+  OURS-FAIR+FB               acc= 81.48±1.31
+  E1 GCN[bge] (full train)   acc= 81.07±1.27
+  E3 GCN[PROTO] (full train) acc= 79.08±0.54
+  CRITERION cora: OURS 68.48 vs GLBench best 82.11 -> -13.63 | vs best expert -14.04
+### cora r1 20 rand 11:27
+  SELIDX ~/doan_work/selcite/cora_r1_20_rand.npy: |tr|=140 counts [11 39 16 23 17 12 22]
+  TEIDX |te|=1104
+  fallback: stack val 83.40 vs E1 GCN[bge] val 84.40 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 83.80 vs E3 GCN[PROTO] val 85.00 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 83.29±0.32
+  E3 GCN[PROTO]              acc= 82.88±0.18
+  E4 MLP[PROTO,S,Lab]        acc= 78.03±0.23
+  E5 MLP[S]                  acc= 38.13±0.00
+  E6 label propagation       acc= 74.82±0.00
+  E7 MLP[text,S,Lab]         acc= 77.22±0.32
+  OURS-FAIR stacking (train-only) acc= 81.61±0.18
+  OURS-FAIR+FB               acc= 83.02±0.05
+  E1 GCN[bge] (full train)   acc= 82.61±0.82
+  E3 GCN[PROTO] (full train) acc= 82.61±0.18
+  CRITERION cora: OURS 81.61 vs GLBench best 82.11 -> -0.50 | vs best expert -1.68
+### cora r1 20 fl 11:28
+  SELIDX ~/doan_work/selcite/cora_r1_20_fl.npy: |tr|=140 counts [10 43 15 17 20 11 24]
+  TEIDX |te|=1104
+  fallback: stack val 84.60 vs E1 GCN[bge] val 84.60 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 84.80 vs E1 GCN[bge] val 84.60 -> stack
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 85.37±0.23
+  E3 GCN[PROTO]              acc= 83.29±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 81.84±0.05
+  E5 MLP[S]                  acc= 38.63±1.86
+  E6 label propagation       acc= 80.34±0.00
+  E7 MLP[text,S,Lab]         acc= 80.84±0.14
+  OURS-FAIR stacking (train-only) acc= 83.61±0.27
+  OURS-FAIR+FB               acc= 83.61±0.27
+  E1 GCN[bge] (full train)   acc= 85.42±0.18
+  E3 GCN[PROTO] (full train) acc= 83.51±0.36
+  CRITERION cora: OURS 83.61 vs GLBench best 82.11 -> +1.50 | vs best expert -1.81
+### cora r1 20 fp 11:30
+  SELIDX ~/doan_work/selcite/cora_r1_20_fp.npy: |tr|=140 counts [10 41 17 20 20  9 23]
+  TEIDX |te|=1104
+  fallback: stack val 83.20 vs E1 GCN[bge] val 86.20 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 83.00 vs E1 GCN[bge] val 85.60 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 85.14±0.09
+  E3 GCN[PROTO]              acc= 83.47±0.32
+  E4 MLP[PROTO,S,Lab]        acc= 77.90±0.72
+  E5 MLP[S]                  acc= 38.04±0.82
+  E6 label propagation       acc= 79.71±0.00
+  E7 MLP[text,S,Lab]         acc= 76.68±0.41
+  OURS-FAIR stacking (train-only) acc= 84.24±0.82
+  OURS-FAIR+FB               acc= 85.14±0.09
+  E1 GCN[bge] (full train)   acc= 84.10±0.14
+  E3 GCN[PROTO] (full train) acc= 82.88±0.18
+  CRITERION cora: OURS 84.24 vs GLBench best 82.11 -> +2.13 | vs best expert -0.91
+### cora r2 5 rand 11:31
+  SELIDX ~/doan_work/selcite/cora_r2_5_rand.npy: |tr|=35 counts [ 3 10  4  5  4  3  6]
+  TEIDX |te|=1104
+  fallback: stack val 75.80 vs E1 GCN[bge] val 77.20 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 76.80 vs E1 GCN[bge] val 79.00 -> E1 GCN[bge]
+  seed 1 done (fair, C=10)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 78.08±1.36
+  E3 GCN[PROTO]              acc= 76.99±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 64.45±0.05
+  E5 MLP[S]                  acc= 29.30±0.23
+  E6 label propagation       acc= 69.38±0.00
+  E7 MLP[text,S,Lab]         acc= 66.94±0.18
+  OURS-FAIR stacking (train-only) acc= 74.28±1.54
+  OURS-FAIR+FB               acc= 78.08±1.36
+  E1 GCN[bge] (full train)   acc= 77.22±1.13
+  E3 GCN[PROTO] (full train) acc= 74.41±0.23
+  CRITERION cora: OURS 74.28 vs GLBench best 82.11 -> -7.83 | vs best expert -3.80
+### cora r2 5 fl 11:32
+  SELIDX ~/doan_work/selcite/cora_r2_5_fl.npy: |tr|=35 counts [ 3 11  4  4  2  1 10]
+  TEIDX |te|=1104
+  fallback: stack val 67.40 vs E3 GCN[PROTO] val 78.80 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 67.20 vs E1 GCN[bge] val 80.40 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 79.94±0.86
+  E3 GCN[PROTO]              acc= 79.48±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 60.33±0.82
+  E5 MLP[S]                  acc= 31.25±0.36
+  E6 label propagation       acc= 68.21±0.00
+  E7 MLP[text,S,Lab]         acc= 68.39±0.54
+  OURS-FAIR stacking (train-only) acc= 65.53±0.23
+  OURS-FAIR+FB               acc= 79.21±0.14
+  E1 GCN[bge] (full train)   acc= 79.62±0.54
+  E3 GCN[PROTO] (full train) acc= 79.17±0.09
+  CRITERION cora: OURS 65.53 vs GLBench best 82.11 -> -16.58 | vs best expert -14.40
+### cora r2 5 fp 11:33
+  SELIDX ~/doan_work/selcite/cora_r2_5_fp.npy: |tr|=35 counts [ 2 10  2  6  4  3  8]
+  TEIDX |te|=1104
+  fallback: stack val 78.60 vs E1 GCN[bge] val 81.40 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 75.20 vs E1 GCN[bge] val 81.00 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.1)
+== cora N=2708 K=7 |tr|=35 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 80.84±0.05
+  E3 GCN[PROTO]              acc= 79.39±0.23
+  E4 MLP[PROTO,S,Lab]        acc= 62.45±0.41
+  E5 MLP[S]                  acc= 28.08±0.72
+  E6 label propagation       acc= 71.74±0.00
+  E7 MLP[text,S,Lab]         acc= 69.84±0.36
+  OURS-FAIR stacking (train-only) acc= 73.10±0.72
+  OURS-FAIR+FB               acc= 80.84±0.05
+  E1 GCN[bge] (full train)   acc= 80.39±0.05
+  E3 GCN[PROTO] (full train) acc= 78.35±0.54
+  CRITERION cora: OURS 73.10 vs GLBench best 82.11 -> -9.01 | vs best expert -7.74
+### cora r2 20 rand 11:34
+  SELIDX ~/doan_work/selcite/cora_r2_20_rand.npy: |tr|=140 counts [11 41 15 22 17 11 23]
+  TEIDX |te|=1104
+  fallback: stack val 81.40 vs E1 GCN[bge] val 83.00 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 82.40 vs E1 GCN[bge] val 84.20 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 83.24±0.18
+  E3 GCN[PROTO]              acc= 80.62±0.09
+  E4 MLP[PROTO,S,Lab]        acc= 80.39±0.05
+  E5 MLP[S]                  acc= 33.06±0.18
+  E6 label propagation       acc= 77.36±0.00
+  E7 MLP[text,S,Lab]         acc= 74.86±0.05
+  OURS-FAIR stacking (train-only) acc= 82.65±1.04
+  OURS-FAIR+FB               acc= 83.24±0.18
+  E1 GCN[bge] (full train)   acc= 82.79±0.82
+  E3 GCN[PROTO] (full train) acc= 80.57±0.23
+  CRITERION cora: OURS 82.65 vs GLBench best 82.11 -> +0.54 | vs best expert -0.59
+### cora r2 20 fl 11:35
+  SELIDX ~/doan_work/selcite/cora_r2_20_fl.npy: |tr|=140 counts [ 7 45 17 18 20  9 24]
+  TEIDX |te|=1104
+  fallback: stack val 84.00 vs E1 GCN[bge] val 86.00 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 84.80 vs E1 GCN[bge] val 85.00 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 86.32±0.36
+  E3 GCN[PROTO]              acc= 85.37±0.14
+  E4 MLP[PROTO,S,Lab]        acc= 80.93±0.14
+  E5 MLP[S]                  acc= 33.15±0.18
+  E6 label propagation       acc= 78.71±0.00
+  E7 MLP[text,S,Lab]         acc= 80.57±0.32
+  OURS-FAIR stacking (train-only) acc= 83.83±0.86
+  OURS-FAIR+FB               acc= 86.32±0.36
+  E1 GCN[bge] (full train)   acc= 85.82±0.95
+  E3 GCN[PROTO] (full train) acc= 85.28±0.23
+  CRITERION cora: OURS 83.83 vs GLBench best 82.11 -> +1.72 | vs best expert -2.49
+### cora r2 20 fp 11:36
+  SELIDX ~/doan_work/selcite/cora_r2_20_fp.npy: |tr|=140 counts [ 9 48 18 15 17 12 21]
+  TEIDX |te|=1104
+  fallback: stack val 81.20 vs E1 GCN[bge] val 83.60 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 80.80 vs E1 GCN[bge] val 84.40 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=1104 sources=1
+  E1 GCN[bge]                acc= 86.32±0.27
+  E3 GCN[PROTO]              acc= 82.97±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 80.48±0.05
+  E5 MLP[S]                  acc= 32.74±0.23
+  E6 label propagation       acc= 77.26±0.00
+  E7 MLP[text,S,Lab]         acc= 78.35±0.36
+  OURS-FAIR stacking (train-only) acc= 83.24±0.45
+  OURS-FAIR+FB               acc= 86.32±0.27
+  E1 GCN[bge] (full train)   acc= 85.37±0.68
+  E3 GCN[PROTO] (full train) acc= 82.70±0.18
+  CRITERION cora: OURS 83.24 vs GLBench best 82.11 -> +1.13 | vs best expert -3.08
+### citeseer r0 5 rand 11:37
+  SELIDX ~/doan_work/selcite/citeseer_r0_5_rand.npy: |tr|=30 counts [5 5 6 7 5 2]
+  TEIDX |te|=1343
+  fallback: stack val 62.00 vs E3 GCN[PROTO] val 68.80 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 54.60 vs E3 GCN[PROTO] val 68.20 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 65.97±0.60
+  E3 GCN[PROTO]              acc= 66.72±0.15
+  E4 MLP[PROTO,S,Lab]        acc= 59.05±0.67
+  E5 MLP[S]                  acc= 18.91±0.30
+  E6 label propagation       acc= 33.80±0.00
+  E7 MLP[text,S,Lab]         acc= 65.75±0.37
+  OURS-FAIR stacking (train-only) acc= 53.20±3.69
+  OURS-FAIR+FB               acc= 66.72±0.15
+  E1 GCN[bge] (full train)   acc= 64.59±1.38
+  E3 GCN[PROTO] (full train) acc= 66.01±0.56
+  CRITERION citeseer: OURS 53.20 vs GLBench best 73.04 -> -19.84 | vs best expert -13.51
+### citeseer r0 5 fl 11:39
+  SELIDX ~/doan_work/selcite/citeseer_r0_5_fl.npy: |tr|=30 counts [5 9 5 6 3 2]
+  TEIDX |te|=1343
+  fallback: stack val 70.80 vs E1 GCN[bge] val 75.20 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 69.80 vs E3 GCN[PROTO] val 77.20 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 70.40±0.04
+  E3 GCN[PROTO]              acc= 71.41±0.37
+  E4 MLP[PROTO,S,Lab]        acc= 66.83±0.26
+  E5 MLP[S]                  acc= 25.17±0.60
+  E6 label propagation       acc= 48.92±0.00
+  E7 MLP[text,S,Lab]         acc= 70.18±0.19
+  OURS-FAIR stacking (train-only) acc= 67.27±0.19
+  OURS-FAIR+FB               acc= 71.07±0.71
+  E1 GCN[bge] (full train)   acc= 69.99±0.22
+  E3 GCN[PROTO] (full train) acc= 71.22±0.19
+  CRITERION citeseer: OURS 67.27 vs GLBench best 73.04 -> -5.77 | vs best expert -4.13
+### citeseer r0 5 fp 11:40
+  SELIDX ~/doan_work/selcite/citeseer_r0_5_fp.npy: |tr|=30 counts [7 6 6 7 2 2]
+  TEIDX |te|=1343
+  fallback: stack val 69.60 vs E3 GCN[PROTO] val 73.60 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=10)
+  fallback: stack val 66.00 vs E3 GCN[PROTO] val 73.20 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.1)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 67.65±1.75
+  E3 GCN[PROTO]              acc= 69.14±0.11
+  E4 MLP[PROTO,S,Lab]        acc= 63.96±0.82
+  E5 MLP[S]                  acc= 26.40±0.78
+  E6 label propagation       acc= 42.59±0.00
+  E7 MLP[text,S,Lab]         acc= 66.72±0.07
+  OURS-FAIR stacking (train-only) acc= 61.02±1.01
+  OURS-FAIR+FB               acc= 69.14±0.11
+  E1 GCN[bge] (full train)   acc= 67.65±0.86
+  E3 GCN[PROTO] (full train) acc= 69.43±0.41
+  CRITERION citeseer: OURS 61.02 vs GLBench best 73.04 -> -12.02 | vs best expert -8.41
+### citeseer r0 20 rand 11:41
+  SELIDX ~/doan_work/selcite/citeseer_r0_20_rand.npy: |tr|=120 counts [21 21 25 26 18  9]
+  TEIDX |te|=1343
+  fallback: stack val 73.00 vs E3 GCN[PROTO] val 75.60 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 73.40 vs E3 GCN[PROTO] val 76.40 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 70.92±0.48
+  E3 GCN[PROTO]              acc= 70.07±0.07
+  E4 MLP[PROTO,S,Lab]        acc= 68.47±0.48
+  E5 MLP[S]                  acc= 28.41±0.11
+  E6 label propagation       acc= 48.70±0.00
+  E7 MLP[text,S,Lab]         acc= 71.07±0.34
+  OURS-FAIR stacking (train-only) acc= 68.88±0.15
+  OURS-FAIR+FB               acc= 70.07±0.07
+  E1 GCN[bge] (full train)   acc= 70.51±0.82
+  E3 GCN[PROTO] (full train) acc= 69.73±0.26
+  CRITERION citeseer: OURS 68.88 vs GLBench best 73.04 -> -4.16 | vs best expert -2.20
+### citeseer r0 20 fl 11:42
+  SELIDX ~/doan_work/selcite/citeseer_r0_20_fl.npy: |tr|=120 counts [18 26 22 29 18  7]
+  TEIDX |te|=1343
+  fallback: stack val 76.80 vs E3 GCN[PROTO] val 78.40 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 78.00 vs E1 GCN[bge] val 77.60 -> stack
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 72.60±0.30
+  E3 GCN[PROTO]              acc= 72.86±0.26
+  E4 MLP[PROTO,S,Lab]        acc= 69.92±0.22
+  E5 MLP[S]                  acc= 24.98±0.11
+  E6 label propagation       acc= 54.88±0.00
+  E7 MLP[text,S,Lab]         acc= 73.01±0.34
+  OURS-FAIR stacking (train-only) acc= 71.97±0.34
+  OURS-FAIR+FB               acc= 72.45±0.15
+  E1 GCN[bge] (full train)   acc= 72.71±0.71
+  E3 GCN[PROTO] (full train) acc= 71.82±0.48
+  CRITERION citeseer: OURS 71.97 vs GLBench best 73.04 -> -1.07 | vs best expert -1.04
+### citeseer r0 20 fp 11:43
+  SELIDX ~/doan_work/selcite/citeseer_r0_20_fp.npy: |tr|=120 counts [23 21 20 30 17  9]
+  TEIDX |te|=1343
+  fallback: stack val 75.00 vs E3 GCN[PROTO] val 77.40 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 73.80 vs E1 GCN[bge] val 77.80 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 72.60±0.00
+  E3 GCN[PROTO]              acc= 71.82±0.34
+  E4 MLP[PROTO,S,Lab]        acc= 69.32±0.00
+  E5 MLP[S]                  acc= 27.22±0.04
+  E6 label propagation       acc= 52.49±0.00
+  E7 MLP[text,S,Lab]         acc= 70.70±0.56
+  OURS-FAIR stacking (train-only) acc= 70.81±0.15
+  OURS-FAIR+FB               acc= 72.04±0.56
+  E1 GCN[bge] (full train)   acc= 72.60±0.00
+  E3 GCN[PROTO] (full train) acc= 71.89±0.26
+  CRITERION citeseer: OURS 70.81 vs GLBench best 73.04 -> -2.23 | vs best expert -1.79
+### citeseer r1 5 rand 11:44
+  SELIDX ~/doan_work/selcite/citeseer_r1_5_rand.npy: |tr|=30 counts [5 5 6 7 5 2]
+  TEIDX |te|=1343
+  fallback: stack val 69.60 vs E1 GCN[bge] val 74.40 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 69.00 vs E1 GCN[bge] val 74.80 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 69.96±0.11
+  E3 GCN[PROTO]              acc= 67.80±0.04
+  E4 MLP[PROTO,S,Lab]        acc= 59.57±0.30
+  E5 MLP[S]                  acc= 24.50±0.52
+  E6 label propagation       acc= 46.91±0.00
+  E7 MLP[text,S,Lab]         acc= 64.11±0.60
+  OURS-FAIR stacking (train-only) acc= 64.26±0.07
+  OURS-FAIR+FB               acc= 69.96±0.11
+  E1 GCN[bge] (full train)   acc= 69.47±0.15
+  E3 GCN[PROTO] (full train) acc= 67.98±0.45
+  CRITERION citeseer: OURS 64.26 vs GLBench best 73.04 -> -8.78 | vs best expert -5.70
+### citeseer r1 5 fl 11:46
+  SELIDX ~/doan_work/selcite/citeseer_r1_5_fl.npy: |tr|=30 counts [5 7 5 7 4 2]
+  TEIDX |te|=1343
+  fallback: stack val 72.80 vs E3 GCN[PROTO] val 75.20 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 69.40 vs E1 GCN[bge] val 75.60 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.1)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 70.96±0.22
+  E3 GCN[PROTO]              acc= 70.63±0.34
+  E4 MLP[PROTO,S,Lab]        acc= 66.42±0.22
+  E5 MLP[S]                  acc= 24.31±0.41
+  E6 label propagation       acc= 51.08±0.00
+  E7 MLP[text,S,Lab]         acc= 70.48±0.34
+  OURS-FAIR stacking (train-only) acc= 65.82±1.94
+  OURS-FAIR+FB               acc= 71.07±0.11
+  E1 GCN[bge] (full train)   acc= 70.81±0.37
+  E3 GCN[PROTO] (full train) acc= 69.96±0.04
+  CRITERION citeseer: OURS 65.82 vs GLBench best 73.04 -> -7.22 | vs best expert -5.14
+### citeseer r1 5 fp 11:47
+  SELIDX ~/doan_work/selcite/citeseer_r1_5_fp.npy: |tr|=28 counts [8 8 3 6 3 0]
+  TEIDX |te|=1343
+  fallback: stack val 68.40 vs E1 GCN[bge] val 73.60 -> E1 GCN[bge]
+Traceback (most recent call last):
+  File "llmfe/stack2.py", line 426, in <module>
+    np.savez_compressed(f"{os.environ['SAVEP']}/{ds}_{os.environ.get('SELTAG', os.environ.get('LOWLAB', '1'))}_s{sd}.npz", y=y, tr=tr, va=va, te=te, names=np.array(list(P)), P=np.stack([np.asarray(v, np.float32) for v in P.values()]))
+                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/numpy/_core/shape_base.py", line 458, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape
+### citeseer r1 20 rand 11:48
+  SELIDX ~/doan_work/selcite/citeseer_r1_20_rand.npy: |tr|=120 counts [21 21 24 27 18  9]
+  TEIDX |te|=1343
+  fallback: stack val 70.40 vs E3 GCN[PROTO] val 75.40 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 71.20 vs E3 GCN[PROTO] val 78.40 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 70.14±0.22
+  E3 GCN[PROTO]              acc= 70.29±0.30
+  E4 MLP[PROTO,S,Lab]        acc= 66.27±0.82
+  E5 MLP[S]                  acc= 26.77±0.63
+  E6 label propagation       acc= 51.90±0.00
+  E7 MLP[text,S,Lab]         acc= 68.73±0.60
+  OURS-FAIR stacking (train-only) acc= 67.83±0.74
+  OURS-FAIR+FB               acc= 70.29±0.30
+  E1 GCN[bge] (full train)   acc= 69.81±0.19
+  E3 GCN[PROTO] (full train) acc= 70.29±0.07
+  CRITERION citeseer: OURS 67.83 vs GLBench best 73.04 -> -5.21 | vs best expert -2.46
+### citeseer r1 20 fl 11:49
+  SELIDX ~/doan_work/selcite/citeseer_r1_20_fl.npy: |tr|=120 counts [17 24 17 33 18 11]
+  TEIDX |te|=1343
+  fallback: stack val 74.00 vs E3 GCN[PROTO] val 76.20 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 74.40 vs E3 GCN[PROTO] val 75.40 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 70.40±0.26
+  E3 GCN[PROTO]              acc= 70.70±0.41
+  E4 MLP[PROTO,S,Lab]        acc= 69.29±0.48
+  E5 MLP[S]                  acc= 27.62±0.15
+  E6 label propagation       acc= 53.61±0.00
+  E7 MLP[text,S,Lab]         acc= 71.82±0.19
+  OURS-FAIR stacking (train-only) acc= 70.18±0.56
+  OURS-FAIR+FB               acc= 70.70±0.41
+  E1 GCN[bge] (full train)   acc= 69.40±0.74
+  E3 GCN[PROTO] (full train) acc= 70.77±0.41
+  CRITERION citeseer: OURS 70.18 vs GLBench best 73.04 -> -2.86 | vs best expert -1.64
+### citeseer r1 20 fp 11:50
+  SELIDX ~/doan_work/selcite/citeseer_r1_20_fp.npy: |tr|=120 counts [18 24 17 30 19 12]
+  TEIDX |te|=1343
+  fallback: stack val 75.60 vs E3 GCN[PROTO] val 77.40 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 75.20 vs E3 GCN[PROTO] val 76.80 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 73.01±0.19
+  E3 GCN[PROTO]              acc= 72.93±0.11
+  E4 MLP[PROTO,S,Lab]        acc= 70.89±0.15
+  E5 MLP[S]                  acc= 28.78±0.48
+  E6 label propagation       acc= 52.79±0.00
+  E7 MLP[text,S,Lab]         acc= 73.01±0.56
+  OURS-FAIR stacking (train-only) acc= 72.23±0.22
+  OURS-FAIR+FB               acc= 72.93±0.11
+  E1 GCN[bge] (full train)   acc= 71.97±0.63
+  E3 GCN[PROTO] (full train) acc= 72.60±0.07
+  CRITERION citeseer: OURS 72.23 vs GLBench best 73.04 -> -0.81 | vs best expert -0.78
+### citeseer r2 5 rand 11:51
+  SELIDX ~/doan_work/selcite/citeseer_r2_5_rand.npy: |tr|=30 counts [5 5 6 7 5 2]
+  TEIDX |te|=1343
+  fallback: stack val 64.80 vs E1 GCN[bge] val 70.80 -> E1 GCN[bge]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 62.20 vs E1 GCN[bge] val 70.40 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 66.68±0.04
+  E3 GCN[PROTO]              acc= 63.18±0.19
+  E4 MLP[PROTO,S,Lab]        acc= 56.37±1.12
+  E5 MLP[S]                  acc= 21.67±0.30
+  E6 label propagation       acc= 43.56±0.00
+  E7 MLP[text,S,Lab]         acc= 65.64±0.04
+  OURS-FAIR stacking (train-only) acc= 59.05±0.97
+  OURS-FAIR+FB               acc= 66.68±0.04
+  E1 GCN[bge] (full train)   acc= 66.98±0.04
+  E3 GCN[PROTO] (full train) acc= 63.14±0.22
+  CRITERION citeseer: OURS 59.05 vs GLBench best 73.04 -> -13.99 | vs best expert -7.93
+### citeseer r2 5 fl 11:52
+  SELIDX ~/doan_work/selcite/citeseer_r2_5_fl.npy: |tr|=30 counts [5 6 7 7 4 1]
+  TEIDX |te|=1343
+  fallback: stack val 70.40 vs E3 GCN[PROTO] val 76.20 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 69.60 vs E3 GCN[PROTO] val 76.20 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=30 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 72.60±0.52
+  E3 GCN[PROTO]              acc= 74.16±0.07
+  E4 MLP[PROTO,S,Lab]        acc= 66.79±0.82
+  E5 MLP[S]                  acc= 24.72±0.15
+  E6 label propagation       acc= 45.20±0.00
+  E7 MLP[text,S,Lab]         acc= 70.48±0.48
+  OURS-FAIR stacking (train-only) acc= 69.58±0.11
+  OURS-FAIR+FB               acc= 74.16±0.07
+  E1 GCN[bge] (full train)   acc= 72.26±0.71
+  E3 GCN[PROTO] (full train) acc= 73.53±0.19
+  CRITERION citeseer: OURS 69.58 vs GLBench best 73.04 -> -3.46 | vs best expert -4.58
+### citeseer r2 5 fp 11:54
+  SELIDX ~/doan_work/selcite/citeseer_r2_5_fp.npy: |tr|=28 counts [4 8 5 9 2 0]
+  TEIDX |te|=1343
+  fallback: stack val 70.20 vs E1 GCN[bge] val 73.60 -> E1 GCN[bge]
+Traceback (most recent call last):
+  File "llmfe/stack2.py", line 426, in <module>
+    np.savez_compressed(f"{os.environ['SAVEP']}/{ds}_{os.environ.get('SELTAG', os.environ.get('LOWLAB', '1'))}_s{sd}.npz", y=y, tr=tr, va=va, te=te, names=np.array(list(P)), P=np.stack([np.asarray(v, np.float32) for v in P.values()]))
+                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/numpy/_core/shape_base.py", line 458, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape
+### citeseer r2 20 rand 11:54
+  SELIDX ~/doan_work/selcite/citeseer_r2_20_rand.npy: |tr|=120 counts [20 21 26 26 18  9]
+  TEIDX |te|=1343
+  fallback: stack val 76.40 vs E1 GCN[bge] val 76.20 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 76.20 vs E3 GCN[PROTO] val 76.20 -> stack
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 72.67±0.07
+  E3 GCN[PROTO]              acc= 71.00±0.56
+  E4 MLP[PROTO,S,Lab]        acc= 69.73±0.11
+  E5 MLP[S]                  acc= 29.23±0.26
+  E6 label propagation       acc= 42.89±0.00
+  E7 MLP[text,S,Lab]         acc= 73.23±0.26
+  OURS-FAIR stacking (train-only) acc= 71.52±0.41
+  OURS-FAIR+FB               acc= 71.52±0.41
+  E1 GCN[bge] (full train)   acc= 72.08±0.15
+  E3 GCN[PROTO] (full train) acc= 70.48±0.86
+  CRITERION citeseer: OURS 71.52 vs GLBench best 73.04 -> -1.52 | vs best expert -1.71
+### citeseer r2 20 fl 11:56
+  SELIDX ~/doan_work/selcite/citeseer_r2_20_fl.npy: |tr|=120 counts [22 23 19 30 16 10]
+  TEIDX |te|=1343
+  fallback: stack val 74.20 vs E3 GCN[PROTO] val 76.00 -> E3 GCN[PROTO]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 74.40 vs E3 GCN[PROTO] val 76.60 -> E3 GCN[PROTO]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 73.72±0.22
+  E3 GCN[PROTO]              acc= 73.57±0.30
+  E4 MLP[PROTO,S,Lab]        acc= 70.89±0.22
+  E5 MLP[S]                  acc= 25.35±0.04
+  E6 label propagation       acc= 55.62±0.00
+  E7 MLP[text,S,Lab]         acc= 73.19±0.52
+  OURS-FAIR stacking (train-only) acc= 73.57±0.22
+  OURS-FAIR+FB               acc= 73.57±0.30
+  E1 GCN[bge] (full train)   acc= 72.86±0.34
+  E3 GCN[PROTO] (full train) acc= 73.27±0.07
+  CRITERION citeseer: OURS 73.57 vs GLBench best 73.04 -> +0.53 | vs best expert -0.15
+### citeseer r2 20 fp 11:57
+  SELIDX ~/doan_work/selcite/citeseer_r2_20_fp.npy: |tr|=120 counts [21 26 24 25 17  7]
+  TEIDX |te|=1343
+  fallback: stack val 73.20 vs E4 MLP[PROTO,S,Lab] val 75.20 -> E4 MLP[PROTO,S,Lab]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 73.20 vs E1 GCN[bge] val 77.20 -> E1 GCN[bge]
+  seed 1 done (fair, C=0.01)
+== citeseer N=3186 K=6 |tr|=120 |va|=500 |te|=1343 sources=1
+  E1 GCN[bge]                acc= 73.34±0.22
+  E3 GCN[PROTO]              acc= 72.67±0.07
+  E4 MLP[PROTO,S,Lab]        acc= 70.59±0.37
+  E5 MLP[S]                  acc= 28.56±0.41
+  E6 label propagation       acc= 53.24±0.00
+  E7 MLP[text,S,Lab]         acc= 72.75±0.22
+  OURS-FAIR stacking (train-only) acc= 72.34±0.26
+  OURS-FAIR+FB               acc= 72.26±1.30
+  E1 GCN[bge] (full train)   acc= 73.57±0.07
+  E3 GCN[PROTO] (full train) acc= 73.75±0.04
+  CRITERION citeseer: OURS 72.34 vs GLBench best 73.04 -> -0.70 | vs best expert -1.41
+G20DONE

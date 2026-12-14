@@ -1,0 +1,25 @@
+### RGT LOWLAB=0.05 cresci15 01:27
+== cresci15  N=5301 K=2 edges=14220
+    per seed [0]: 94.90
+  RGT      official  acc= 94.90±0.00  macroF1= 94.42  (137s)
+### RGT LOWLAB=0.05 stance 01:29
+== stance  N=10199 K=3 edges=720695
+    per seed [0]: 81.18
+  RGT      official  acc= 81.18±0.00  macroF1= 80.61  (6285s)
+### RGT LOWLAB=0.05 bot 03:14
+== bot  N=10199 K=2 edges=720695
+    per seed [0]: 84.61
+  RGT      official  acc= 84.61±0.00  macroF1= 80.83  (4039s)
+### RGT LOWLAB=0.01 cresci15 04:22
+== cresci15  N=5301 K=2 edges=14220
+    per seed [0]: 87.15
+  RGT      official  acc= 87.15±0.00  macroF1= 86.31  (129s)
+### RGT LOWLAB=0.01 stance 04:24
+== stance  N=10199 K=3 edges=720695
+    per seed [0]: 74.51
+  RGT      official  acc= 74.51±0.00  macroF1= 74.07  (3760s)
+### RGT LOWLAB=0.01 bot 05:27
+== bot  N=10199 K=2 edges=720695
+    per seed [0]: 82.45
+  RGT      official  acc= 82.45±0.00  macroF1= 75.22  (3260s)
+ALLDONE

@@ -1,0 +1,20 @@
+--- 1.5b
+dataset           E1      E17     LMFT    LMFTG   LMFTGR      LMG    G-FT    G-GR
+instagram      66.85    67.13    66.62    67.13    66.69    67.13   +0.51   +0.44
+reddit         67.09    67.60    71.37    71.46    71.41    71.40   +0.09   +0.05
+cora           82.57    81.77    83.27    83.29    83.24    83.15   +0.02   +0.05
+citeseer       71.90    72.04    72.99    72.99    72.70    72.06   +0.00   +0.29
+--- 3b
+dataset           E1      E17     LMFT    LMFTG   LMFTGR      LMG    G-FT    G-GR
+instagram      66.85    67.26    66.91    67.15    66.98    67.26   +0.24   +0.17
+reddit         67.09    67.61    71.51    71.57    71.51    71.39   +0.06   +0.06
+cora           82.57    82.06    83.00    83.10    82.98    82.74   +0.10   +0.12
+citeseer       71.90    71.88    72.99    72.62    72.70    71.55   -0.37   -0.08
+--- 7b
+dataset           E1      E17     LMFT    LMFTG   LMFTGR      LMG    G-FT    G-GR
+instagram      66.85    66.97    66.84    66.97    66.85    66.97   +0.13   +0.12
+reddit         67.09    67.52    71.37    71.42    71.45    71.39   +0.05   -0.03
+cora           82.57    82.16    82.45    83.05    83.00    83.15   +0.60   +0.05
+citeseer       71.90    71.94    72.99    72.37    72.70    71.41   -0.62   -0.33
+C5 (social: Instagram, Reddit; 3 sizes): mean LMFTG-LMFT +0.18, mean LMFTG-LMFTGR +0.13, per dataset instagram +0.29, reddit +0.07 -> FAIL
+C5-all (reported only, 4 datasets): mean LMFTG-LMFT +0.07, mean LMFTG-LMFTGR +0.08, per dataset instagram +0.29, reddit +0.07, cora +0.24, citeseer -0.33 -> FAIL

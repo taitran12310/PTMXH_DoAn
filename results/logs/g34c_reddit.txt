@@ -1,0 +1,3 @@
+== G34c Reddit: OURS-FAIR+FB vs tuned GCN[bge] (protofeat recipe), McNemar exact, per seed
+ seed 0: OURS 71.41 GCN 70.04 | only OURS right 1913, only GCN right 1546, p=4.70e-10
+ seed 1: OURS 71.08 GCN 70.27 | only OURS right 1745, only GCN right 1529, p=1.71e-04

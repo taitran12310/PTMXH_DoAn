@@ -1,0 +1,65 @@
+### cresci15_off - 2 02:13
+  cresci15_off seed 0: MLP 98.11 (val 95.70, (0.3, 0.003)) -> C&S 98.20 F1 98.05 (val 95.33, a1 0.5 a2 0.5)
+  cresci15_off seed 1: MLP 98.20 (val 95.14, (0.3, 0.01)) -> C&S 98.30 F1 98.16 (val 95.14, a1 0.5 a2 0.5)
+== cresci15_off: MLP 98.16  C&S 98.25  F1 98.10
+### instagram - 3 02:14
+  instagram seed 0: MLP 63.88 (val 66.42, (0.5, 0.003)) -> C&S 65.40 F1 53.83 (val 65.96, a1 0.5 a2 0.9)
+  instagram seed 1: MLP 63.80 (val 66.42, (0.5, 0.01)) -> C&S 65.46 F1 52.61 (val 66.33, a1 0.5 a2 0.9)
+  instagram seed 2: MLP 64.00 (val 65.96, (0.5, 0.01)) -> C&S 65.42 F1 54.20 (val 65.96, a1 0.5 a2 0.9)
+== instagram: MLP 63.89  C&S 65.43  F1 53.55
+### reddit - 2 02:15
+  reddit seed 0: MLP 68.34 (val 68.83, (0.3, 0.003)) -> C&S 63.94 F1 63.55 (val 64.96, a1 0.9 a2 0.5)
+  reddit seed 1: MLP 68.35 (val 69.05, (0.5, 0.003)) -> C&S 60.31 F1 58.70 (val 60.90, a1 0.5 a2 0.5)
+== reddit: MLP 68.34  C&S 62.12  F1 61.12
+### fox8 0-4 2 02:17
+  fox8_s0 seed 0: MLP 99.78 (val 100.00, (0.3, 0.01)) -> C&S 99.78 F1 99.78 (val 100.00, a1 0.5 a2 0.5)
+  fox8_s0 seed 1: MLP 99.78 (val 100.00, (0.3, 0.01)) -> C&S 99.78 F1 99.78 (val 100.00, a1 0.5 a2 0.5)
+== fox8_s0: MLP 99.78  C&S 99.78  F1 99.78
+  fox8_s1 seed 0: MLP 99.78 (val 100.00, (0.3, 0.01)) -> C&S 99.78 F1 99.78 (val 100.00, a1 0.5 a2 0.5)
+  fox8_s1 seed 1: MLP 99.56 (val 100.00, (0.3, 0.01)) -> C&S 99.56 F1 99.56 (val 100.00, a1 0.5 a2 0.5)
+== fox8_s1: MLP 99.67  C&S 99.67  F1 99.67
+  fox8_s2 seed 0: MLP 100.00 (val 100.00, (0.3, 0.01)) -> C&S 100.00 F1 100.00 (val 100.00, a1 0.5 a2 0.5)
+  fox8_s2 seed 1: MLP 100.00 (val 100.00, (0.3, 0.01)) -> C&S 100.00 F1 100.00 (val 100.00, a1 0.5 a2 0.5)
+== fox8_s2: MLP 100.00  C&S 100.00  F1 100.00
+  fox8_s3 seed 0: MLP 100.00 (val 99.78, (0.3, 0.01)) -> C&S 100.00 F1 100.00 (val 99.78, a1 0.5 a2 0.5)
+  fox8_s3 seed 1: MLP 100.00 (val 99.78, (0.3, 0.01)) -> C&S 100.00 F1 100.00 (val 99.78, a1 0.5 a2 0.5)
+== fox8_s3: MLP 100.00  C&S 100.00  F1 100.00
+  fox8_s4 seed 0: MLP 99.56 (val 99.78, (0.3, 0.01)) -> C&S 99.56 F1 99.56 (val 99.78, a1 0.5 a2 0.5)
+  fox8_s4 seed 1: MLP 99.78 (val 100.00, (0.5, 0.01)) -> C&S 99.78 F1 99.78 (val 100.00, a1 0.5 a2 0.5)
+== fox8_s4: MLP 99.67  C&S 99.67  F1 99.67
+== SUMMARY fox8: MLP 99.82  C&S 99.82  per split 99.78 99.67 100.00 100.00 99.67
+### botsim 0-4 2 02:17
+  botsim_s0 seed 0: MLP 99.31 (val 99.66, (0.3, 0.01)) -> C&S 99.31 F1 99.23 (val 99.48, a1 0.5 a2 0.5)
+  botsim_s0 seed 1: MLP 99.48 (val 99.66, (0.3, 0.01)) -> C&S 99.48 F1 99.43 (val 99.48, a1 0.5 a2 0.5)
+== botsim_s0: MLP 99.40  C&S 99.40  F1 99.33
+  botsim_s1 seed 0: MLP 99.83 (val 99.66, (0.3, 0.01)) -> C&S 99.83 F1 99.81 (val 99.48, a1 0.5 a2 0.5)
+  botsim_s1 seed 1: MLP 99.83 (val 99.66, (0.3, 0.003)) -> C&S 99.83 F1 99.81 (val 99.48, a1 0.5 a2 0.5)
+== botsim_s1: MLP 99.83  C&S 99.83  F1 99.81
+  botsim_s2 seed 0: MLP 99.31 (val 99.66, (0.3, 0.01)) -> C&S 99.14 F1 99.04 (val 99.31, a1 0.5 a2 0.5)
+  botsim_s2 seed 1: MLP 99.31 (val 99.66, (0.3, 0.01)) -> C&S 99.31 F1 99.24 (val 99.66, a1 0.5 a2 0.5)
+== botsim_s2: MLP 99.31  C&S 99.23  F1 99.14
+  botsim_s3 seed 0: MLP 99.14 (val 99.83, (0.3, 0.01)) -> C&S 99.48 F1 99.43 (val 99.66, a1 0.5 a2 0.5)
+  botsim_s3 seed 1: MLP 99.48 (val 99.83, (0.3, 0.01)) -> C&S 99.48 F1 99.43 (val 99.31, a1 0.5 a2 0.5)
+== botsim_s3: MLP 99.31  C&S 99.48  F1 99.43
+  botsim_s4 seed 0: MLP 99.14 (val 100.00, (0.5, 0.01)) -> C&S 99.31 F1 99.23 (val 100.00, a1 0.5 a2 0.5)
+  botsim_s4 seed 1: MLP 99.31 (val 99.83, (0.3, 0.003)) -> C&S 99.48 F1 99.43 (val 100.00, a1 0.5 a2 0.5)
+== botsim_s4: MLP 99.23  C&S 99.40  F1 99.33
+== SUMMARY botsim: MLP 99.42  C&S 99.47  per split 99.40 99.83 99.23 99.48 99.40
+### twiusd_biden 0-4 2 02:18
+  twiusd_biden_s0 seed 0: MLP 81.66 (val 83.82, (0.3, 0.01)) -> C&S 91.60 F1 88.30 (val 91.23, a1 0.5 a2 0.5)
+  twiusd_biden_s0 seed 1: MLP 81.39 (val 83.91, (0.3, 0.01)) -> C&S 91.15 F1 87.55 (val 90.33, a1 0.5 a2 0.8)
+== twiusd_biden_s0: MLP 81.53  C&S 91.37  F1 87.92
+  twiusd_biden_s1 seed 0: MLP 82.48 (val 84.18, (0.3, 0.003)) -> C&S 90.88 F1 87.42 (val 92.86, a1 0.5 a2 0.5)
+  twiusd_biden_s1 seed 1: MLP 83.74 (val 84.27, (0.3, 0.003)) -> C&S 91.33 F1 88.00 (val 92.31, a1 0.9 a2 0.8)
+== twiusd_biden_s1: MLP 83.11  C&S 91.10  F1 87.71
+  twiusd_biden_s2 seed 0: MLP 82.84 (val 85.35, (0.3, 0.01)) -> C&S 90.06 F1 85.79 (val 90.60, a1 0.5 a2 0.5)
+  twiusd_biden_s2 seed 1: MLP 83.20 (val 85.35, (0.5, 0.01)) -> C&S 90.97 F1 87.33 (val 90.96, a1 0.5 a2 0.5)
+== twiusd_biden_s2: MLP 83.02  C&S 90.51  F1 86.56
+  twiusd_biden_s3 seed 0: MLP 82.02 (val 84.81, (0.3, 0.003)) -> C&S 90.79 F1 87.22 (val 91.41, a1 0.5 a2 0.8)
+  twiusd_biden_s3 seed 1: MLP 82.48 (val 84.36, (0.3, 0.01)) -> C&S 90.51 F1 86.82 (val 90.78, a1 0.5 a2 0.8)
+== twiusd_biden_s3: MLP 82.25  C&S 90.65  F1 87.02
+  twiusd_biden_s4 seed 0: MLP 82.84 (val 85.17, (0.3, 0.01)) -> C&S 91.78 F1 88.73 (val 91.59, a1 0.5 a2 0.8)
+  twiusd_biden_s4 seed 1: MLP 81.57 (val 84.27, (0.5, 0.01)) -> C&S 91.69 F1 88.82 (val 91.68, a1 0.5 a2 0.5)
+== twiusd_biden_s4: MLP 82.20  C&S 91.73  F1 88.77
+== SUMMARY twiusd_biden: MLP 82.42  C&S 91.07  per split 91.37 91.10 90.51 90.65 91.73
+G33CDONE

@@ -1,0 +1,191 @@
+G27 7b run started Sun Dec  6 06:59:39 UTC 2026 on 267ffcf94655 | model Qwen/Qwen2.5-7B | 4bit=1 | datasets: cora citeseer instagram reddit
+
+==== [06:59:39] 1/8 GPU, driver, disk
+0, NVIDIA GeForce RTX 5090, 32607 MiB, 620.70.06
+1, NVIDIA GeForce RTX 5090, 32607 MiB, 620.70.06
+  2 GPU(s)
+overlay          80G   16G   65G  19% /
+  network OK (pypi, github, hugging face, vast api)
+[32mActivated conda/uv virtual environment at [36m/venv/main[0m
+
+==== [06:59:41] 2/8 Python environment
+  [OK ] python 3.12.16, torch 2.11.0+cu128, CUDA build 12.8
+  [OK ] GPU 0: NVIDIA GeForce RTX 5090, 31 GB, sm_120 - fp16 matmul OK
+  [OK ] GPU 1: NVIDIA GeForce RTX 5090, 31 GB, sm_120 - fp16 matmul OK
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+kernels 0.19.1 requires huggingface-hub>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+
+==== [06:59:54] 3/8 Environment check
+  [OK ] python 3.12.16, torch 2.11.0+cu128, CUDA build 12.8
+  [OK ] GPU 0: NVIDIA GeForce RTX 5090, 31 GB, sm_120 - fp16 matmul OK
+  [OK ] GPU 1: NVIDIA GeForce RTX 5090, 31 GB, sm_120 - fp16 matmul OK
+  [OK ] transformers 4.57.6 (need >= 4.51)
+  [OK ] peft 0.17.1 (need >= 0.15)
+  [OK ] bitsandbytes 0.50.2 (need >= 0.46)
+  [OK ] accelerate 1.16.0 (need >= 1.0)
+  [OK ] transformers / peft imports used by ft_worker.py
+  [OK ] GPU 0: bitsandbytes NF4 forward/backward
+  [OK ] GPU 1: bitsandbytes NF4 forward/backward
+  [OK ] free disk at /workspace/.hf_home: 65 GB (need >= 5 GB; model already downloaded)
+ENV CHECK: PASSED
+versions: torch 2.11.0+cu128 | transformers 4.57.6 | peft 0.17.1 | bitsandbytes 0.50.2
+  uploaded to <results repo> runs/20261206_065939/: started.txt env_check.txt 
+  auto shutdown ready: instance 64359831 will be DESTROYED after the results are uploaded (stopped if the run fails)
+
+==== [07:00:21] 4/8 Data files
+citeseer.json.gz: OK
+cora.json.gz: OK
+instagram.json.gz: OK
+reddit.json.gz: OK
+  ft_worker.py sha256 fe4459c6beac22fc OK
+
+==== [07:00:21] 5/8 Download Qwen/Qwen2.5-7B (~15 GB, once)
+  model at /workspace/.hf_home/hub/models--Qwen--Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796
+
+==== [07:00:22] 6/8 Smoke test (tiny job on each GPU, ~5 min)
+  2 jobs on GPU 0,1
+  07:00 start cora s0 f0 on GPU 0 (try 1)
+  07:00 start cora s0 f1 on GPU 1 (try 1)
+  07:01 DONE  cora s0 f0 in 0h00m | 1/2 done, elapsed 0h00m, ETA ~0h00m
+  07:01 DONE  cora s0 f1 in 0h00m | 2/2 done, elapsed 0h00m, ETA ~0h00m
+  cora s0 f0: shape ok, finite ok, rows sum to 1 ok, model ok, 4bit ok, val acc ok | val acc 12.5 (tiny run, value not meaningful)
+  cora s0 f1: shape ok, finite ok, rows sum to 1 ok, model ok, 4bit ok, val acc ok | val acc 15.6 (tiny run, value not meaningful)
+SMOKE: PASSED in 0h00m
+
+==== [07:01:12] 7/8 Full run: 4 datasets x 2 seeds x 5 folds on 2 GPU(s) (per-job logs: logs/jobs/)
+  40 jobs on GPU 0,1
+  07:01 start cora s0 f0 on GPU 0 (try 1)
+  07:01 start cora s0 f1 on GPU 1 (try 1)
+  07:06 DONE  cora s0 f0 in 0h05m | 1/40 done, elapsed 0h05m, ETA ~14h05m
+  07:06 DONE  cora s0 f1 in 0h05m | 2/40 done, elapsed 0h05m, ETA ~14h06m
+  07:06 start cora s0 f2 on GPU 0 (try 1)
+  07:06 start cora s0 f3 on GPU 1 (try 1)
+  07:11 DONE  cora s0 f2 in 0h04m | 3/40 done, elapsed 0h09m, ETA ~13h56m
+  07:11 start cora s0 f4 on GPU 0 (try 1)
+  07:11 DONE  cora s0 f3 in 0h05m | 4/40 done, elapsed 0h10m, ETA ~13h58m
+  07:11 start cora s1 f0 on GPU 1 (try 1)
+  07:16 DONE  cora s0 f4 in 0h04m | 5/40 done, elapsed 0h14m, ETA ~13h48m
+  07:16 start cora s1 f1 on GPU 0 (try 1)
+  07:16 DONE  cora s1 f0 in 0h04m | 6/40 done, elapsed 0h14m, ETA ~13h45m
+  07:16 start cora s1 f2 on GPU 1 (try 1)
+  07:20 DONE  cora s1 f1 in 0h04m | 7/40 done, elapsed 0h19m, ETA ~13h34m
+  07:20 start cora s1 f3 on GPU 0 (try 1)
+  07:20 DONE  cora s1 f2 in 0h04m | 8/40 done, elapsed 0h19m, ETA ~13h31m
+  07:20 start cora s1 f4 on GPU 1 (try 1)
+  07:25 DONE  cora s1 f3 in 0h04m | 9/40 done, elapsed 0h24m, ETA ~13h24m
+  07:25 start citeseer s0 f0 on GPU 0 (try 1)
+  07:25 DONE  cora s1 f4 in 0h04m | 10/40 done, elapsed 0h24m, ETA ~13h22m
+  07:25 start citeseer s0 f1 on GPU 1 (try 1)
+  07:30 DONE  citeseer s0 f0 in 0h05m | 11/40 done, elapsed 0h29m, ETA ~13h22m
+  07:30 start citeseer s0 f2 on GPU 0 (try 1)
+  07:30 DONE  citeseer s0 f1 in 0h05m | 12/40 done, elapsed 0h29m, ETA ~13h22m
+  07:30 start citeseer s0 f3 on GPU 1 (try 1)
+  07:36 DONE  citeseer s0 f2 in 0h05m | 13/40 done, elapsed 0h34m, ETA ~13h17m
+  07:36 start citeseer s0 f4 on GPU 0 (try 1)
+  07:36 DONE  citeseer s0 f3 in 0h05m | 14/40 done, elapsed 0h34m, ETA ~13h17m
+  07:36 start citeseer s1 f0 on GPU 1 (try 1)
+  07:41 DONE  citeseer s0 f4 in 0h05m | 15/40 done, elapsed 0h40m, ETA ~13h12m
+  07:41 start citeseer s1 f1 on GPU 0 (try 1)
+  07:41 DONE  citeseer s1 f0 in 0h05m | 16/40 done, elapsed 0h40m, ETA ~13h12m
+  07:41 start citeseer s1 f2 on GPU 1 (try 1)
+  07:46 DONE  citeseer s1 f1 in 0h05m | 17/40 done, elapsed 0h45m, ETA ~13h07m
+  07:46 start citeseer s1 f3 on GPU 0 (try 1)
+  07:46 DONE  citeseer s1 f2 in 0h05m | 18/40 done, elapsed 0h45m, ETA ~13h06m
+  07:46 start citeseer s1 f4 on GPU 1 (try 1)
+  07:51 DONE  citeseer s1 f3 in 0h05m | 19/40 done, elapsed 0h50m, ETA ~13h01m
+  07:51 start instagram s0 f0 on GPU 0 (try 1)
+  07:52 DONE  citeseer s1 f4 in 0h05m | 20/40 done, elapsed 0h50m, ETA ~13h01m
+  07:52 start instagram s0 f1 on GPU 1 (try 1)
+  07:55 DONE  instagram s0 f0 in 0h03m | 21/40 done, elapsed 0h54m, ETA ~9h54m
+  07:55 start instagram s0 f2 on GPU 0 (try 1)
+  07:55 DONE  instagram s0 f1 in 0h03m | 22/40 done, elapsed 0h54m, ETA ~9h54m
+  07:55 start instagram s0 f3 on GPU 1 (try 1)
+  07:58 DONE  instagram s0 f2 in 0h03m | 23/40 done, elapsed 0h57m, ETA ~9h51m
+  07:58 start instagram s0 f4 on GPU 0 (try 1)
+  07:59 DONE  instagram s0 f3 in 0h03m | 24/40 done, elapsed 0h57m, ETA ~9h50m
+  07:59 start instagram s1 f0 on GPU 1 (try 1)
+  08:02 DONE  instagram s0 f4 in 0h03m | 25/40 done, elapsed 1h01m, ETA ~9h47m
+  08:02 start instagram s1 f1 on GPU 0 (try 1)
+  08:02 DONE  instagram s1 f0 in 0h03m | 26/40 done, elapsed 1h01m, ETA ~9h47m
+  08:02 start instagram s1 f2 on GPU 1 (try 1)
+  08:05 DONE  instagram s1 f1 in 0h03m | 27/40 done, elapsed 1h04m, ETA ~9h44m
+  08:05 start instagram s1 f3 on GPU 0 (try 1)
+  08:06 DONE  instagram s1 f2 in 0h03m | 28/40 done, elapsed 1h04m, ETA ~9h43m
+  08:06 start instagram s1 f4 on GPU 1 (try 1)
+  08:09 DONE  instagram s1 f3 in 0h03m | 29/40 done, elapsed 1h08m, ETA ~9h40m
+  08:09 start reddit s0 f0 on GPU 0 (try 1)
+  08:09 DONE  instagram s1 f4 in 0h03m | 30/40 done, elapsed 1h08m, ETA ~9h40m
+  08:09 start reddit s0 f1 on GPU 1 (try 1)
+  08:28 DONE  reddit s0 f0 in 0h18m | 31/40 done, elapsed 1h27m, ETA ~1h15m
+  08:28 start reddit s0 f2 on GPU 0 (try 1)
+  08:28 DONE  reddit s0 f1 in 0h19m | 32/40 done, elapsed 1h27m, ETA ~1h16m
+  08:28 start reddit s0 f3 on GPU 1 (try 1)
+  08:47 DONE  reddit s0 f2 in 0h19m | 33/40 done, elapsed 1h46m, ETA ~0h57m
+  08:47 start reddit s0 f4 on GPU 0 (try 1)
+  08:47 DONE  reddit s0 f3 in 0h19m | 34/40 done, elapsed 1h46m, ETA ~0h56m
+  08:47 start reddit s1 f0 on GPU 1 (try 1)
+  09:06 DONE  reddit s0 f4 in 0h19m | 35/40 done, elapsed 2h05m, ETA ~0h38m
+  09:06 start reddit s1 f1 on GPU 0 (try 1)
+  09:07 DONE  reddit s1 f0 in 0h19m | 36/40 done, elapsed 2h05m, ETA ~0h37m
+  09:07 start reddit s1 f2 on GPU 1 (try 1)
+  09:25 DONE  reddit s1 f1 in 0h19m | 37/40 done, elapsed 2h24m, ETA ~0h19m
+  09:25 start reddit s1 f3 on GPU 0 (try 1)
+  09:26 DONE  reddit s1 f2 in 0h19m | 38/40 done, elapsed 2h24m, ETA ~0h18m
+  09:26 start reddit s1 f4 on GPU 1 (try 1)
+  09:44 DONE  reddit s1 f3 in 0h19m | 39/40 done, elapsed 2h43m, ETA ~0h00m
+  09:45 DONE  reddit s1 f4 in 0h19m | 40/40 done, elapsed 2h44m, ETA ~0h00m
+RUN: all jobs finished
+
+==== [09:45:14] 8/8 Assemble results
+  cora s0 f0: val 45.80 epoch 11 model Qwen/Qwen2.5-7B
+  cora s0 f1: val 42.80 epoch 14 model Qwen/Qwen2.5-7B
+  cora s0 f2: val 42.40 epoch 12 model Qwen/Qwen2.5-7B
+  cora s0 f3: val 42.00 epoch 13 model Qwen/Qwen2.5-7B
+  cora s0 f4: val 43.80 epoch 8 model Qwen/Qwen2.5-7B
+cora seed 0: OOF train acc 46.43  val 55.00  test 52.90
+  cora s1 f0: val 42.00 epoch 12 model Qwen/Qwen2.5-7B
+  cora s1 f1: val 48.60 epoch 12 model Qwen/Qwen2.5-7B
+  cora s1 f2: val 58.00 epoch 13 model Qwen/Qwen2.5-7B
+  cora s1 f3: val 46.60 epoch 9 model Qwen/Qwen2.5-7B
+  cora s1 f4: val 52.80 epoch 12 model Qwen/Qwen2.5-7B
+cora seed 1: OOF train acc 49.29  val 59.80  test 60.74
+saved /workspace/vast/results/cora_ft_7b.npz
+  citeseer s0 f0: val 37.80 epoch 14 model Qwen/Qwen2.5-7B
+  citeseer s0 f1: val 43.80 epoch 11 model Qwen/Qwen2.5-7B
+  citeseer s0 f2: val 35.80 epoch 13 model Qwen/Qwen2.5-7B
+  citeseer s0 f3: val 34.60 epoch 15 model Qwen/Qwen2.5-7B
+  citeseer s0 f4: val 36.20 epoch 14 model Qwen/Qwen2.5-7B
+citeseer seed 0: OOF train acc 37.50  val 45.60  test 46.34
+  citeseer s1 f0: val 39.60 epoch 15 model Qwen/Qwen2.5-7B
+  citeseer s1 f1: val 33.20 epoch 13 model Qwen/Qwen2.5-7B
+  citeseer s1 f2: val 42.80 epoch 13 model Qwen/Qwen2.5-7B
+  citeseer s1 f3: val 46.20 epoch 12 model Qwen/Qwen2.5-7B
+  citeseer s1 f4: val 33.80 epoch 15 model Qwen/Qwen2.5-7B
+citeseer seed 1: OOF train acc 45.83  val 48.20  test 45.64
+saved /workspace/vast/results/citeseer_ft_7b.npz
+  instagram s0 f0: val 63.76 epoch 2 model Qwen/Qwen2.5-7B
+  instagram s0 f1: val 61.10 epoch 1 model Qwen/Qwen2.5-7B
+  instagram s0 f2: val 61.56 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s0 f3: val 62.66 epoch 1 model Qwen/Qwen2.5-7B
+  instagram s0 f4: val 60.55 epoch 3 model Qwen/Qwen2.5-7B
+instagram seed 0: OOF train acc 61.12  val 66.70  test 65.50
+  instagram s1 f0: val 61.28 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s1 f1: val 62.29 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s1 f2: val 64.04 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s1 f3: val 62.29 epoch 1 model Qwen/Qwen2.5-7B
+  instagram s1 f4: val 60.00 epoch 2 model Qwen/Qwen2.5-7B
+instagram seed 1: OOF train acc 60.95  val 67.52  test 63.90
+saved /workspace/vast/results/instagram_ft_7b.npz
+  reddit s0 f0: val 59.07 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f1: val 61.88 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f2: val 59.04 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f3: val 60.11 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s0 f4: val 59.90 epoch 3 model Qwen/Qwen2.5-7B
+reddit seed 0: OOF train acc 58.34  val 61.91  test 61.10
+  reddit s1 f0: val 60.63 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s1 f1: val 60.45 epoch 2 model Qwen/Qwen2.5-7B
+  reddit s1 f2: val 59.87 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s1 f3: val 60.48 epoch 3 model Qwen/Qwen2.5-7B
+  reddit s1 f4: val 58.22 epoch 2 model Qwen/Qwen2.5-7B
+reddit seed 1: OOF train acc 56.88  val 62.40  test 61.16
+saved /workspace/vast/results/reddit_ft_7b.npz

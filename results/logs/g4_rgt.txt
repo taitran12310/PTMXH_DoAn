@@ -1,0 +1,70 @@
+### RGT LOWLAB=0.02 cresci15 seeds 0-2 09:19
+== cresci15  N=5301 K=2 edges=14220
+    per seed [0, 1, 2]: 92.44 92.06 91.30
+  RGT      official  acc= 91.93±0.47  macroF1= 91.24  (164s)
+### RGT LOWLAB=0.01 stance seeds 1-2 09:22
+== stance  N=10199 K=3 edges=720695
+    per seed [1, 2]: 77.35 73.53
+  RGT      official  acc= 75.44±1.91  macroF1= 75.02  (7376s)
+### RGT LOWLAB=0.01 bot seeds 1-2 11:25
+== bot  N=10199 K=2 edges=720695
+### RGT LOWLAB=0.01 bot  seeds 1-2 00:48
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "social3/repro_official.py", line 83, in <module>
+    x = L(mg + '/features.pt').float(); y = L(mg + f'/labels_{task}.pt'); ei = L(mg + '/edge_index.pt'); et = L(mg + '/edge_type.pt'); WD = 5e-4
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "social3/repro_official.py", line 22, in <lambda>
+    L = lambda p: torch.load(p, weights_only=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/torch/serialization.py", line 1566, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/dl_mgtab/MGTAB/labels_RGT.pt'
+### RGT LOWLAB=0.02 stance  seeds 1-2 00:48
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "social3/repro_official.py", line 83, in <module>
+    x = L(mg + '/features.pt').float(); y = L(mg + f'/labels_{task}.pt'); ei = L(mg + '/edge_index.pt'); et = L(mg + '/edge_type.pt'); WD = 5e-4
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "social3/repro_official.py", line 22, in <lambda>
+    L = lambda p: torch.load(p, weights_only=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/torch/serialization.py", line 1566, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/torch/serialization.py", line 796, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/torch/serialization.py", line 777, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/dl_mgtab/MGTAB/labels_RGT.pt'
+--- (relaunch, previous attempt aborted: zsh word-split bug) ---
+### RGT LOWLAB=0.01 bot seeds 1-2 00:48
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+== bot  N=10199 K=2 edges=720695
+    per seed [1, 2]: 85.29 84.71
+  RGT      official  acc= 85.00±0.29  macroF1= 80.45  (4444s)
+### RGT LOWLAB=0.02 stance seeds 1-2 02:02
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+== stance  N=10199 K=3 edges=720695
+    per seed [1, 2]: 78.73 75.98
+  RGT      official  acc= 77.35±1.37  macroF1= 76.79  (4095s)
+### RGT LOWLAB=0.02 bot seeds 1-2 03:11
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+== bot  N=10199 K=2 edges=720695
+    per seed [1, 2]: 86.27 85.78
+  RGT      official  acc= 86.03±0.25  macroF1= 81.26  (3992s)
+RGTDONE

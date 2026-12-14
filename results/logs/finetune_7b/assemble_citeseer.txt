@@ -1,0 +1,13 @@
+  citeseer s0 f0: val 37.80 epoch 14 model Qwen/Qwen2.5-7B
+  citeseer s0 f1: val 43.80 epoch 11 model Qwen/Qwen2.5-7B
+  citeseer s0 f2: val 35.80 epoch 13 model Qwen/Qwen2.5-7B
+  citeseer s0 f3: val 34.60 epoch 15 model Qwen/Qwen2.5-7B
+  citeseer s0 f4: val 36.20 epoch 14 model Qwen/Qwen2.5-7B
+citeseer seed 0: OOF train acc 37.50  val 45.60  test 46.34
+  citeseer s1 f0: val 39.60 epoch 15 model Qwen/Qwen2.5-7B
+  citeseer s1 f1: val 33.20 epoch 13 model Qwen/Qwen2.5-7B
+  citeseer s1 f2: val 42.80 epoch 13 model Qwen/Qwen2.5-7B
+  citeseer s1 f3: val 46.20 epoch 12 model Qwen/Qwen2.5-7B
+  citeseer s1 f4: val 33.80 epoch 15 model Qwen/Qwen2.5-7B
+citeseer seed 1: OOF train acc 45.83  val 48.20  test 45.64
+saved /workspace/vast/results/citeseer_ft_7b.npz

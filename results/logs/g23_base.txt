@@ -1,0 +1,157 @@
+### fox8 21:39
+  warnings.warn(
+  fox8_s0 MLP   seed 0: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s0 MLP   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s0 GCN   seed 0: val 99.56 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s0 GCN   seed 1: val 99.56 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s0 SAGE  seed 0: val 99.78 test acc 99.78 F1 99.78  [bge, dp 0.5, lr 0.01]
+  fox8_s0 SAGE  seed 1: val 99.78 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s0 GAT   seed 0: val 99.78 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s0 GAT   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  split 0 done (71s)
+  fox8_s1 MLP   seed 0: val 100.00 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8_s1 MLP   seed 1: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.5, lr 0.01]
+  fox8_s1 GCN   seed 0: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.5, lr 0.01]
+  fox8_s1 GCN   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8_s1 SAGE  seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.5, lr 0.01]
+  fox8_s1 SAGE  seed 1: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8_s1 GAT   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.003]
+  fox8_s1 GAT   seed 1: val 100.00 test acc 100.00 F1 100.00  [bge+S, dp 0.5, lr 0.003]
+  split 1 done (65s)
+  fox8_s2 MLP   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s2 MLP   seed 1: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s2 GCN   seed 0: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s2 GCN   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8_s2 SAGE  seed 0: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8_s2 SAGE  seed 1: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8_s2 GAT   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s2 GAT   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge+S, dp 0.3, lr 0.01]
+  split 2 done (58s)
+  fox8_s3 MLP   seed 0: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8_s3 MLP   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8_s3 GCN   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s3 GCN   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s3 SAGE  seed 0: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s3 SAGE  seed 1: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s3 GAT   seed 0: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8_s3 GAT   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  split 3 done (69s)
+  fox8_s4 MLP   seed 0: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.5, lr 0.01]
+  fox8_s4 MLP   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge+S, dp 0.5, lr 0.01]
+  fox8_s4 GCN   seed 0: val 99.56 test acc 99.34 F1 99.34  [bge, dp 0.3, lr 0.01]
+  fox8_s4 GCN   seed 1: val 99.56 test acc 99.12 F1 99.12  [bge, dp 0.3, lr 0.01]
+  fox8_s4 SAGE  seed 0: val 99.78 test acc 99.34 F1 99.34  [bge, dp 0.3, lr 0.01]
+  fox8_s4 SAGE  seed 1: val 99.78 test acc 99.34 F1 99.34  [bge, dp 0.3, lr 0.003]
+  fox8_s4 GAT   seed 0: val 100.00 test acc 99.56 F1 99.56  [bge, dp 0.5, lr 0.01]
+  fox8_s4 GAT   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  split 4 done (62s)
+== SUMMARY fox8 (mean over splits of seed-mean)
+  MLP   acc 99.85±0.13  F1 99.85   per split 99.78 99.78 100.00 100.00 99.67
+  GCN   acc 99.76±0.28  F1 99.76   per split 99.78 100.00 99.78 100.00 99.23
+  SAGE  acc 99.69±0.22  F1 99.69   per split 99.78 99.78 99.56 100.00 99.34
+  GAT   acc 99.87±0.13  F1 99.87   per split 99.78 100.00 99.89 100.00 99.67
+### botsim 21:44
+  warnings.warn(
+  botsim_s0 MLP   seed 0: val 99.66 test acc 99.66 F1 99.62  [bge, dp 0.5, lr 0.01]
+  botsim_s0 MLP   seed 1: val 99.66 test acc 99.48 F1 99.43  [bge+S, dp 0.3, lr 0.01]
+  botsim_s0 GCN   seed 0: val 98.97 test acc 96.91 F1 96.56  [bge, dp 0.3, lr 0.01]
+  botsim_s0 GCN   seed 1: val 98.97 test acc 97.42 F1 97.13  [bge, dp 0.3, lr 0.01]
+  botsim_s0 SAGE  seed 0: val 99.66 test acc 99.48 F1 99.43  [bge+S, dp 0.3, lr 0.01]
+  botsim_s0 SAGE  seed 1: val 99.48 test acc 98.63 F1 98.48  [bge, dp 0.3, lr 0.01]
+  botsim_s0 GAT   seed 0: val 99.31 test acc 97.77 F1 97.53  [bge+S, dp 0.3, lr 0.01]
+  botsim_s0 GAT   seed 1: val 98.80 test acc 97.77 F1 97.53  [bge+S, dp 0.3, lr 0.003]
+  split 0 done (269s)
+  botsim_s1 MLP   seed 0: val 99.83 test acc 99.83 F1 99.81  [bge, dp 0.5, lr 0.01]
+  botsim_s1 MLP   seed 1: val 99.83 test acc 99.83 F1 99.81  [bge, dp 0.3, lr 0.01]
+  botsim_s1 GCN   seed 0: val 98.45 test acc 97.42 F1 97.13  [bge+S, dp 0.5, lr 0.01]
+  botsim_s1 GCN   seed 1: val 98.62 test acc 97.77 F1 97.51  [bge, dp 0.3, lr 0.01]
+  botsim_s1 SAGE  seed 0: val 99.66 test acc 99.66 F1 99.62  [bge, dp 0.3, lr 0.003]
+  botsim_s1 SAGE  seed 1: val 99.66 test acc 99.48 F1 99.43  [bge+S, dp 0.3, lr 0.003]
+  botsim_s1 GAT   seed 0: val 98.28 test acc 99.31 F1 99.24  [bge+S, dp 0.3, lr 0.01]
+  botsim_s1 GAT   seed 1: val 97.93 test acc 98.45 F1 98.29  [bge, dp 0.3, lr 0.01]
+  split 1 done (294s)
+  botsim_s2 MLP   seed 0: val 99.66 test acc 99.31 F1 99.24  [bge+S, dp 0.3, lr 0.01]
+  botsim_s2 MLP   seed 1: val 99.66 test acc 99.31 F1 99.24  [bge+S, dp 0.3, lr 0.01]
+  botsim_s2 GCN   seed 0: val 98.62 test acc 96.74 F1 96.38  [bge, dp 0.3, lr 0.01]
+  botsim_s2 GCN   seed 1: val 98.62 test acc 96.05 F1 95.59  [bge, dp 0.3, lr 0.01]
+  botsim_s2 SAGE  seed 0: val 99.83 test acc 98.97 F1 98.86  [bge, dp 0.3, lr 0.01]
+  botsim_s2 SAGE  seed 1: val 99.83 test acc 98.80 F1 98.67  [bge, dp 0.5, lr 0.003]
+  botsim_s2 GAT   seed 0: val 99.83 test acc 97.25 F1 96.97  [bge+S, dp 0.5, lr 0.01]
+  botsim_s2 GAT   seed 1: val 99.48 test acc 96.56 F1 96.20  [bge+S, dp 0.5, lr 0.01]
+  split 2 done (264s)
+  botsim_s3 MLP   seed 0: val 99.83 test acc 99.14 F1 99.05  [bge+S, dp 0.3, lr 0.01]
+  botsim_s3 MLP   seed 1: val 99.83 test acc 98.45 F1 98.28  [bge, dp 0.3, lr 0.01]
+  botsim_s3 GCN   seed 0: val 97.76 test acc 97.25 F1 96.92  [bge, dp 0.3, lr 0.01]
+  botsim_s3 GCN   seed 1: val 97.76 test acc 97.08 F1 96.73  [bge, dp 0.5, lr 0.01]
+  botsim_s3 SAGE  seed 0: val 99.66 test acc 99.48 F1 99.43  [bge+S, dp 0.5, lr 0.01]
+  botsim_s3 SAGE  seed 1: val 99.48 test acc 99.48 F1 99.43  [bge+S, dp 0.5, lr 0.01]
+  botsim_s3 GAT   seed 0: val 98.45 test acc 97.77 F1 97.52  [bge, dp 0.3, lr 0.01]
+  botsim_s3 GAT   seed 1: val 98.45 test acc 98.28 F1 98.10  [bge, dp 0.3, lr 0.003]
+  split 3 done (226s)
+  botsim_s4 MLP   seed 0: val 100.00 test acc 99.14 F1 99.05  [bge+S, dp 0.5, lr 0.01]
+  botsim_s4 MLP   seed 1: val 99.83 test acc 98.80 F1 98.67  [bge, dp 0.5, lr 0.01]
+  botsim_s4 GCN   seed 0: val 98.62 test acc 96.91 F1 96.56  [bge+S, dp 0.5, lr 0.01]
+  botsim_s4 GCN   seed 1: val 98.80 test acc 96.91 F1 96.56  [bge+S, dp 0.3, lr 0.01]
+  botsim_s4 SAGE  seed 0: val 100.00 test acc 99.31 F1 99.24  [bge, dp 0.5, lr 0.01]
+  botsim_s4 SAGE  seed 1: val 100.00 test acc 99.66 F1 99.62  [bge+S, dp 0.5, lr 0.01]
+  botsim_s4 GAT   seed 0: val 99.66 test acc 96.91 F1 96.56  [bge, dp 0.3, lr 0.003]
+  botsim_s4 GAT   seed 1: val 99.31 test acc 97.25 F1 96.95  [bge, dp 0.3, lr 0.003]
+  split 4 done (217s)
+== SUMMARY botsim (mean over splits of seed-mean)
+  MLP   acc 99.30±0.38  F1 99.22   per split 99.57 99.83 99.31 98.80 98.97
+  GCN   acc 97.04±0.39  F1 96.71   per split 97.16 97.59 96.39 97.16 96.91
+  SAGE  acc 99.30±0.27  F1 99.22   per split 99.05 99.57 98.88 99.48 99.48
+  GAT   acc 97.73±0.71  F1 97.49   per split 97.77 98.88 96.91 98.02 97.08
+### twiusd_biden 22:05
+  warnings.warn(
+  twiusd_biden_s0 MLP   seed 0: val 83.82 test acc 81.66 F1 74.52  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s0 MLP   seed 1: val 83.91 test acc 81.39 F1 74.52  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s0 GCN   seed 0: val 90.96 test acc 90.24 F1 86.84  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s0 GCN   seed 1: val 91.23 test acc 90.61 F1 87.42  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s0 SAGE  seed 0: val 91.41 test acc 89.79 F1 86.54  [bge, dp 0.5, lr 0.01]
+  twiusd_biden_s0 SAGE  seed 1: val 92.04 test acc 89.88 F1 86.42  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s0 GAT   seed 0: val 92.04 test acc 91.15 F1 88.17  [bge, dp 0.5, lr 0.01]
+  twiusd_biden_s0 GAT   seed 1: val 91.95 test acc 90.33 F1 87.07  [bge+S, dp 0.3, lr 0.01]
+  split 0 done (247s)
+  twiusd_biden_s1 MLP   seed 0: val 84.18 test acc 82.48 F1 75.75  [bge+S, dp 0.3, lr 0.003]
+  twiusd_biden_s1 MLP   seed 1: val 84.27 test acc 83.74 F1 77.38  [bge+S, dp 0.3, lr 0.003]
+  twiusd_biden_s1 GCN   seed 0: val 92.86 test acc 91.51 F1 88.34  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s1 GCN   seed 1: val 92.95 test acc 90.61 F1 87.42  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s1 SAGE  seed 0: val 92.31 test acc 89.43 F1 86.00  [bge+S, dp 0.3, lr 0.003]
+  twiusd_biden_s1 SAGE  seed 1: val 92.68 test acc 90.33 F1 87.07  [bge, dp 0.5, lr 0.01]
+  twiusd_biden_s1 GAT   seed 0: val 93.40 test acc 91.60 F1 88.79  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s1 GAT   seed 1: val 93.04 test acc 90.33 F1 87.01  [bge+S, dp 0.3, lr 0.01]
+  split 1 done (297s)
+  twiusd_biden_s2 MLP   seed 0: val 85.35 test acc 82.84 F1 76.43  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s2 MLP   seed 1: val 85.35 test acc 83.20 F1 76.50  [bge+S, dp 0.5, lr 0.01]
+  twiusd_biden_s2 GCN   seed 0: val 92.59 test acc 90.70 F1 87.07  [bge+S, dp 0.3, lr 0.003]
+  twiusd_biden_s2 GCN   seed 1: val 92.22 test acc 90.42 F1 86.64  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s2 SAGE  seed 0: val 91.68 test acc 90.88 F1 87.52  [bge+S, dp 0.5, lr 0.01]
+  twiusd_biden_s2 SAGE  seed 1: val 91.68 test acc 89.97 F1 86.32  [bge+S, dp 0.5, lr 0.01]
+  twiusd_biden_s2 GAT   seed 0: val 91.95 test acc 90.97 F1 87.30  [bge+S, dp 0.5, lr 0.01]
+  twiusd_biden_s2 GAT   seed 1: val 92.04 test acc 90.88 F1 87.22  [bge+S, dp 0.5, lr 0.01]
+  split 2 done (226s)
+  twiusd_biden_s3 MLP   seed 0: val 84.81 test acc 82.02 F1 75.22  [bge+S, dp 0.3, lr 0.003]
+  twiusd_biden_s3 MLP   seed 1: val 84.36 test acc 82.48 F1 75.15  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s3 GCN   seed 0: val 91.77 test acc 90.97 F1 87.99  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s3 GCN   seed 1: val 91.77 test acc 90.97 F1 88.16  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s3 SAGE  seed 0: val 91.95 test acc 89.88 F1 86.61  [bge, dp 0.5, lr 0.003]
+  twiusd_biden_s3 SAGE  seed 1: val 91.77 test acc 90.24 F1 87.24  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s3 GAT   seed 0: val 91.95 test acc 91.96 F1 89.00  [bge+S, dp 0.5, lr 0.01]
+  twiusd_biden_s3 GAT   seed 1: val 91.86 test acc 91.42 F1 88.14  [bge+S, dp 0.5, lr 0.01]
+  split 3 done (204s)
+  twiusd_biden_s4 MLP   seed 0: val 85.17 test acc 82.84 F1 76.12  [bge+S, dp 0.3, lr 0.01]
+  twiusd_biden_s4 MLP   seed 1: val 84.27 test acc 81.57 F1 74.16  [bge+S, dp 0.5, lr 0.01]
+  twiusd_biden_s4 GCN   seed 0: val 91.50 test acc 90.61 F1 87.51  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s4 GCN   seed 1: val 91.50 test acc 90.24 F1 86.94  [bge, dp 0.3, lr 0.01]
+  twiusd_biden_s4 SAGE  seed 0: val 91.68 test acc 91.15 F1 88.26  [bge, dp 0.5, lr 0.01]
+  twiusd_biden_s4 SAGE  seed 1: val 91.77 test acc 90.79 F1 87.89  [bge+S, dp 0.5, lr 0.003]
+  twiusd_biden_s4 GAT   seed 0: val 92.22 test acc 91.60 F1 89.00  [bge+S, dp 0.3, lr 0.003]
+  twiusd_biden_s4 GAT   seed 1: val 92.31 test acc 91.78 F1 89.21  [bge, dp 0.3, lr 0.01]
+  split 4 done (227s)
+== SUMMARY twiusd_biden (mean over splits of seed-mean)
+  MLP   acc 82.42±0.58  F1 75.58   per split 81.53 83.11 83.02 82.25 82.20
+  GCN   acc 90.69±0.27  F1 87.43   per split 90.42 91.06 90.56 90.97 90.42
+  SAGE  acc 90.23±0.42  F1 86.99   per split 89.84 89.88 90.42 90.06 90.97
+  GAT   acc 91.20±0.41  F1 88.09   per split 90.74 90.97 90.92 91.69 91.69
+G23DONE

@@ -1,0 +1,53 @@
+### mgtab_stance_off0 20:16
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  REL: 1 relations, union edges 1805712 (base graph 662502)
+  fallback: stack val 86.86 vs E7 MLP[text,S,Lab] val 85.69 -> stack
+  REL fallback: stack val 89.22 vs E9 GCN[bge] all relations val 86.42
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 86.91 vs E7 MLP[text,S,Lab] val 85.44 -> stack
+  REL fallback: stack val 89.26 vs E9 GCN[bge] all relations val 86.76
+  seed 1 done (fair, C=0.1)
+== mgtab_stance_off0 N=10199 K=3 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 81.37±0.29
+  E3 GCN[PROTO]              acc= 77.40±0.25
+  E4 MLP[PROTO,S,Lab]        acc= 83.28±0.05
+  E5 MLP[S]                  acc= 74.85±0.44
+  E6 label propagation       acc= 48.43±0.00
+  E7 MLP[text,S,Lab]         acc= 85.83±0.25
+  OURS-FAIR stacking (train-only) acc= 85.83±0.15
+  OURS-FAIR+FB               acc= 85.83±0.15
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 83.68±0.25
+  E9 GCN[bge] all relations  acc= 85.93±0.64
+  OURS-REL stacking          acc= 87.50±0.34
+  OURS-REL+FB                acc= 87.50±0.34
+  E1 GCN[bge] (full train)   acc= 81.62±0.05
+  E3 GCN[PROTO] (full train) acc= 77.30±0.15
+  CRITERION mgtab_stance_off0: OURS 85.83 vs GLBench best 87.78 -> -1.95 | vs best expert -0.10
+### mgtab_stance_off1 20:40
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  REL: 1 relations, union edges 1805712 (base graph 662502)
+  fallback: stack val 85.64 vs E7 MLP[text,S,Lab] val 85.59 -> stack
+  REL fallback: stack val 88.73 vs E9 GCN[bge] all relations val 86.72
+  seed 0 done (fair, C=1)
+  fallback: stack val 85.98 vs E7 MLP[text,S,Lab] val 85.39 -> stack
+  REL fallback: stack val 88.87 vs E9 GCN[bge] all relations val 86.62
+  seed 1 done (fair, C=0.1)
+== mgtab_stance_off1 N=10199 K=3 |tr|=7139 |va|=2040 |te|=1020 sources=1
+  E1 GCN[bge]                acc= 83.77±0.05
+  E3 GCN[PROTO]              acc= 80.39±0.20
+  E4 MLP[PROTO,S,Lab]        acc= 85.54±0.05
+  E5 MLP[S]                  acc= 77.60±0.05
+  E6 label propagation       acc= 48.33±0.00
+  E7 MLP[text,S,Lab]         acc= 87.30±0.25
+  OURS-FAIR stacking (train-only) acc= 88.77±0.05
+  OURS-FAIR+FB               acc= 88.77±0.05
+  E8 MLP[PROTO,PRR,S,Lab]    acc= 86.27±0.00
+  E9 GCN[bge] all relations  acc= 87.89±0.25
+  OURS-REL stacking          acc= 89.46±0.15
+  OURS-REL+FB                acc= 89.46±0.15
+  E1 GCN[bge] (full train)   acc= 84.02±0.00
+  E3 GCN[PROTO] (full train) acc= 80.29±0.20
+  CRITERION mgtab_stance_off1: OURS 88.77 vs GLBench best 87.78 -> +0.99 | vs best expert +0.88
+G6ADONE

@@ -1,0 +1,8 @@
+dataset      E16 1.5b    E16 3b    E16 7b  LMFT 1.5b    LMFT 3b    LMFT 7b
+cora            58.22     62.48     56.82      83.27      83.00      82.45
+citeseer        44.37     47.04     45.99      72.99      72.99      72.99
+instagram       66.18     65.73     64.70      66.62      66.91      66.84
+reddit          61.11     61.07     61.13      71.37      71.51      71.37
+C4a (4 datasets): mean E16 7b-1.5b -0.31, monotone(0.3) 1/4 -> FAIL
+C4b: mean LMFT 7b-1.5b -0.15, mean LMFT 7b-LMRND +0.17 -> FAIL
+7B rule (ADD. 29b): D1 mean E16 3b-1.5b +1.61 (>= +0.5), D2 mean LMFT 3b-1.5b +0.04 (> 0) -> RUN 7B

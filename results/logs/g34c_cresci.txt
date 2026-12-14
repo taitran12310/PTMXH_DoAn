@@ -1,0 +1,3 @@
+== G34c Cresci-15: OURS-BRG+FB vs BotRGCN (E12), McNemar exact, per seed
+ seed 0: OURS 98.58 BotRGCN 98.58 | only OURS right 1, only BotRGCN right 1, p=1.000
+ seed 1: OURS 98.49 BotRGCN 98.96 | only OURS right 1, only BotRGCN right 6, p=0.125

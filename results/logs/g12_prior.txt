@@ -1,0 +1,73 @@
+### prior llama3b 11:16
+0 / 11339 0s
+1000 / 11339 432s
+2000 / 11339 886s
+3000 / 11339 1334s
+4000 / 11339 1778s
+5000 / 11339 2212s
+6000 / 11339 2664s
+7000 / 11339 3109s
+8000 / 11339 3559s
+9000 / 11339 4010s
+10000 / 11339 4473s
+11000 / 11339 4930s
+saved (11339,) 5079s
+### cache qwen7b 12:41
+layers [6, 13, 20, 27] dim 3584
+0 / 11339 1s
+1000 / 11339 394s
+2000 / 11339 787s
+3000 / 11339 1179s
+4000 / 11339 1566s
+5000 / 11339 1949s
+6000 / 11339 2343s
+7000 / 11339 2746s
+8000 / 11339 3140s
+9000 / 11339 3540s
+10000 / 11339 3931s
+11000 / 11339 4326s
+saved (4, 11339, 3584) 4466s
+### cache llama3b 13:56
+layers [6, 13, 20, 27] dim 3072
+0 / 11339 0s
+1000 / 11339 193s
+2000 / 11339 384s
+3000 / 11339 578s
+4000 / 11339 766s
+5000 / 11339 963s
+6000 / 11339 1202s
+7000 / 11339 1456s
+8000 / 11339 1759s
+9000 / 11339 2026s
+10000 / 11339 2412s
+11000 / 11339 2731s
+saved (4, 11339, 3072) 2899s
+### instagram G12 14:44
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  PRIOR: (11339, 3)
+  fallback: stack val 67.61 vs E3 GCN[PROTO] val 68.81 -> E3 GCN[PROTO]
+  PRI fallback: stack val 67.61 vs E3 GCN[PROTO] val 68.81
+  seed 0 done (fair, C=10)
+  fallback: stack val 67.06 vs E3 GCN[PROTO] val 68.90 -> E3 GCN[PROTO]
+  PRI fallback: stack val 67.25 vs E3 GCN[PROTO] val 68.90
+  seed 1 done (fair, C=0.01)
+  fallback: stack val 67.43 vs E4 MLP[PROTO,S,Lab] val 68.35 -> E4 MLP[PROTO,S,Lab]
+  PRI fallback: stack val 67.52 vs E13 MLP[PROTO,PRIOR,S,Lab] val 68.53
+  seed 2 done (fair, C=0.01)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=9
+  E1 GCN[bge]                acc= 66.78±0.10
+  E3 GCN[PROTO]              acc= 67.07±0.36
+  E4 MLP[PROTO,S,Lab]        acc= 67.33±0.11
+  E5 MLP[S]                  acc= 63.58±0.03
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.74±0.29
+  OURS-FAIR stacking (train-only) acc= 66.48±0.41
+  OURS-FAIR+FB               acc= 67.06±0.35
+  E13 MLP[PROTO,PRIOR,S,Lab] acc= 67.40±0.06
+  OURS-PRI stacking          acc= 66.63±0.28
+  OURS-PRI+FB                acc= 67.09±0.37
+  E1 GCN[bge] (full train)   acc= 65.78±1.04
+  E3 GCN[PROTO] (full train) acc= 67.28±0.51
+  CRITERION instagram: OURS 66.48 vs GLBench best 67.62 -> -1.14 | vs best expert -0.92
+G12DONE

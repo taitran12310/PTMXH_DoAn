@@ -1,0 +1,912 @@
+# Kết quả các lần chạy ngày 25 và 27/11 chỉ in ra màn hình (không ghi log), được chép lại từ nhật ký phiên làm việc
+
+##### 2026-11-25T06:07:22.789Z
+saved (11339, 384)
+saved (33434, 384)
+
+[exited with code 0]
+W1125 13:04:41.848000 60697 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+== instagram  N=11339 test=9089 pos_rate(test)=0.36  LLM prior={'degree': 'Commercial Users', 'mean_neighbor_degree': 'Commercial Users', 'clustering': 'Commercial Users', 'isolated': 'none'}
+  majority class (reference)                           acc=63.57  macroF1=38.86  pred_pos=0.00
+  text zero-shot (class-name similarity)               acc=43.01  macroF1=41.70  pred_pos=0.79
+  Emb w/ NA (GLBench training-free baseline)           acc=38.30  macroF1=32.27  pred_pos=0.93
+  LLM structural prior only                            acc=43.94  macroF1=43.86  pred_pos=0.60
+  self-train LR, text pseudo-labels (q=0.1)            acc=52.46  macroF1=50.73  pred_pos=0.45
+  OURS-LR: text+LLM-prior pseudo-labels (q=0.1)        acc=42.37  macroF1=42.24  pred_pos=0.68
+  OURS-GNN: text+LLM-prior pseudo-labels (q=0.1)       acc=42.52  macroF1=42.35  pred_pos=0.69
+  self-train LR, text pseudo-labels (q=0.2)            acc=51.55  macroF1=50.18  pred_pos=0.47
+  OURS-LR: text+LLM-prior pseudo-labels (q=0.2)        acc=44.10  macroF1=44.06  pred_pos=0.61
+  OURS-GNN: text+LLM-prior pseudo-labels (q=0.2)       acc=45.13  macroF1=45.05  pred_pos=0.60
+W1125 13:05:50.915000 60989 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+== reddit  N=33434 test=26811 pos_rate(test)=0.50  LLM prior={'degree': 'Popular Users', 'mean_neighbor_degree': 'Popular Users', 'clustering': 'Popular Users', 'isolated': 'none'}
+  majority class (reference)                           acc=50.05  macroF1=33.36  pred_pos=0.00
+  text zero-shot (class-name similarity)               acc=52.69  macroF1=52.13  pred_pos=0.39
+  Emb w/ NA (GLBench training-free baseline)           acc=51.92  macroF1=49.83  pred_pos=0.30
+  LLM structural prior only                            acc=58.64  macroF1=58.47  pred_pos=0.44
+  self-train LR, text pseudo-labels (q=0.1)            acc=53.48  macroF1=53.47  pred_pos=0.49
+  OURS-LR: text+LLM-prior pseudo-labels (q=0.1)        acc=60.50  macroF1=60.50  pred_pos=0.50
+  OURS-GNN: text+LLM-prior pseudo-labels (q=0.1)       acc=59.96  macroF1=59.95  pred_pos=0.51
+  self-train LR, text pseudo-labels (q=0.2)            acc=53.39  macroF1=53.38  pred_pos=0.49
+  OURS-LR: text+LLM-prior pseudo-labels (q=0.2)        acc=60.36  macroF1=60.35  pred_pos=0.49
+  OURS-GNN: text+LLM-prior pseudo-labels (q=0.2)       acc=59.82  macroF1=59.82  pred_pos=0.51
+
+##### 2026-11-25T06:12:16.104Z
+== instagram  N=11339 test=9089 pos_rate(test)=0.36  LLM prior={'degree': 'Commercial Users', 'mean_neighbor_degree': 'Commercial Users', 'clustering': 'Commercial Users', 'isolated': 'none'}
+  majority class (reference)                           acc=63.57  macroF1=38.86  pred_pos=0.00
+  text zero-shot (class-name similarity)               acc=43.01  macroF1=41.70  pred_pos=0.79
+  Emb w/ NA (GLBench training-free baseline)           acc=38.30  macroF1=32.27  pred_pos=0.93
+  self-train LR, text pseudo-labels (q=0.1)            acc=52.46  macroF1=50.73  pred_pos=0.45
+  verified prior [NA text view]: {'degree': 'drop', 'mean_neighbor_degree': 'drop', 'clustering': 'drop'}
+  verified prior [raw text view]: {'degree': 'FLIP (auc=0.42)', 'mean_neighbor_degree': 'FLIP (auc=0.41)', 'clustering': 'drop'}
+  OURS-verified-LR [raw] (q=0.1)                       acc=56.25  macroF1=53.89  pred_pos=0.41
+  OURS-verified-GNN [raw] (q=0.1)                      acc=55.77  macroF1=53.48  pred_pos=0.41
+  OURS-verified-LR [raw] (q=0.2)                       acc=55.10  macroF1=53.12  pred_pos=0.43
+  OURS-verified-GNN [raw] (q=0.2)                      acc=55.12  macroF1=53.34  pred_pos=0.44
+== reddit  N=33434 test=26811 pos_rate(test)=0.50  LLM prior={'degree': 'Popular Users', 'mean_neighbor_degree': 'Popular Users', 'clustering': 'Popular Users', 'isolated': 'none'}
+  majority class (reference)                           acc=50.05  macroF1=33.36  pred_pos=0.00
+  text zero-shot (class-name similarity)               acc=52.69  macroF1=52.13  pred_pos=0.39
+  Emb w/ NA (GLBench training-free baseline)           acc=51.92  macroF1=49.83  pred_pos=0.30
+  self-train LR, text pseudo-labels (q=0.1)            acc=53.48  macroF1=53.47  pred_pos=0.49
+  verified prior [NA text view]: {'degree': 'keep (auc=0.58)', 'mean_neighbor_degree': 'drop', 'clustering': 'drop'}
+  OURS-verified-LR [NA] (q=0.1)                        acc=65.28  macroF1=65.25  pred_pos=0.53
+  OURS-verified-GNN [NA] (q=0.1)                       acc=65.15  macroF1=65.13  pred_pos=0.52
+  OURS-verified-LR [NA] (q=0.2)                        acc=64.91  macroF1=64.91  pred_pos=0.51
+  OURS-verified-GNN [NA] (q=0.2)                       acc=64.59  macroF1=64.59  pred_pos=0.50
+  verified prior [raw text view]: {'degree': 'drop', 'mean_neighbor_degree': 'drop', 'clustering': 'drop'}
+
+##### 2026-11-25T06:28:26.344Z
+== botsim | prior=Llama-3.2-3B-Instruct-4bit | N=2907 test=2907 pos(test)=0.34
+   LLM prior={'degree': 'Human Users', 'mean_neighbor_degree': 'Bot Users', 'isolated': 'Bot Users'}
+   verified={'degree': 'FLIP(0.69)', 'mean_neighbor_degree': 'keep(0.61)', 'isolated': 'FLIP(0.40)'}
+  majority class                                 acc=65.60±0.00  macroF1=39.61±0.00
+  text zero-shot (raw similarity)                acc=36.57±0.00  macroF1=35.37±0.00
+  Emb w/ NA (GLBench training-free)              acc=36.60±0.00  macroF1=29.75±0.00
+  A1 self-train, text only (LR)                  acc=37.01±0.54  macroF1=36.86±0.59
+  A2 self-train, text + struct feats, no prior   acc=39.61±0.20  macroF1=39.57±0.18
+  A3 + UNverified LLM prior (LR)                 acc=66.68±0.50  macroF1=62.67±0.39
+  OURS verified prior (LR)                       acc=47.26±0.35  macroF1=47.02±0.39
+  OURS verified prior (GNN)                      acc=49.45±1.01  macroF1=49.30±1.09
+  A4 verified prior only, no text (rule s>0)     acc=49.57±0.00  macroF1=49.50±0.00
+    sensitivity: OURS (LR) q=0.05                acc=40.32±0.36  macroF1=37.82±0.52
+    sensitivity: OURS (LR) q=0.2                 acc=50.40±0.34  macroF1=50.33±0.34
+    sensitivity: OURS (LR) q=0.3                 acc=49.08±0.22  macroF1=48.66±0.22
+
+== instagram | prior=Llama-3.2-3B-Instruct-4bit | N=11339 test=9089 pos(test)=0.36
+   LLM prior={'degree': 'Commercial Users', 'mean_neighbor_degree': 'Commercial Users', 'clustering': 'Commercial Users'}
+   verified={'degree': 'drop(0.46)', 'mean_neighbor_degree': 'FLIP(0.44)', 'clustering': 'drop(0.49)'}
+  majority class                                 acc=63.57±0.00  macroF1=38.86±0.00
+  text zero-shot (raw similarity)                acc=43.01±0.00  macroF1=41.70±0.00
+  Emb w/ NA (GLBench training-free)              acc=38.30±0.00  macroF1=32.27±0.00
+  A1 self-train, text only (LR)                  acc=53.28±0.15  macroF1=51.14±0.08
+  A2 self-train, text + struct feats, no prior   acc=52.93±0.15  macroF1=50.96±0.11
+  A3 + UNverified LLM prior (LR)                 acc=42.92±0.12  macroF1=42.90±0.12
+  OURS verified prior (LR)                       acc=58.36±0.17  macroF1=53.42±0.10
+  OURS verified prior (GNN)                      acc=56.89±0.33  macroF1=53.30±0.20
+  A4 verified prior only, no text (rule s>0)     acc=57.12±0.00  macroF1=52.95±0.00
+    sensitivity: OURS (LR) q=0.05                acc=59.91±0.14  macroF1=53.13±0.03
+    sensitivity: OURS (LR) q=0.2                 acc=56.06±0.06  macroF1=53.28±0.05
+    sensitivity: OURS (LR) q=0.3                 acc=53.96±0.11  macroF1=52.16±0.08
+
+== reddit | prior=Llama-3.2-3B-Instruct-4bit | N=33434 test=26811 pos(test)=0.50
+   LLM prior={'degree': 'Popular Users', 'mean_neighbor_degree': 'Popular Users', 'clustering': 'Popular Users'}
+   verified={'degree': 'keep(0.56)', 'mean_neighbor_degree': 'drop(0.49)', 'clustering': 'drop(0.50)'}
+  majority class                                 acc=50.05±0.00  macroF1=33.36±0.00
+  text zero-shot (raw similarity)                acc=52.69±0.00  macroF1=52.13±0.00
+  Emb w/ NA (GLBench training-free)              acc=51.92±0.00  macroF1=49.83±0.00
+  A1 self-train, text only (LR)                  acc=53.55±0.05  macroF1=53.54±0.05
+  A2 self-train, text + struct feats, no prior   acc=54.09±0.14  macroF1=54.08±0.14
+  A3 + UNverified LLM prior (LR)                 acc=60.69±0.05  macroF1=60.68±0.05
+  OURS verified prior (LR)                       acc=65.68±0.02  macroF1=65.66±0.02
+  OURS verified prior (GNN)                      acc=65.22±0.13  macroF1=65.17±0.16
+  A4 verified prior only, no text (rule s>0)     acc=65.75±0.00  macroF1=65.75±0.00
+    sensitivity: OURS (LR) q=0.05                acc=65.73±0.07  macroF1=65.62±0.09
+    sensitivity: OURS (LR) q=0.2                 acc=65.34±0.06  macroF1=65.34±0.06
+    sensitivity: OURS (LR) q=0.3                 acc=64.63±0.05  macroF1=64.63±0.05
+
+== botsim | prior=Qwen2.5-Coder-7B-Instruct-4bit | N=2907 test=2907 pos(test)=0.34
+   LLM prior={'degree': 'Human Users', 'mean_neighbor_degree': 'Human Users', 'clustering': 'Human Users', 'isolated': 'Bot Users'}
+   verified={'degree': 'FLIP(0.69)', 'mean_neighbor_degree': 'FLIP(0.61)', 'clustering': 'FLIP(0.64)', 'isolated': 'FLIP(0.40)'}
+  majority class                                 acc=65.60±0.00  macroF1=39.61±0.00
+  text zero-shot (raw similarity)                acc=36.57±0.00  macroF1=35.37±0.00
+  Emb w/ NA (GLBench training-free)              acc=36.60±0.00  macroF1=29.75±0.00
+  A1 self-train, text only (LR)                  acc=37.01±0.54  macroF1=36.86±0.59
+  A2 self-train, text + struct feats, no prior   acc=39.61±0.20  macroF1=39.57±0.18
+  A3 + UNverified LLM prior (LR)                 acc=58.22±0.10  macroF1=49.20±0.17
+  OURS verified prior (LR)                       acc=46.68±0.68  macroF1=46.54±0.72
+  OURS verified prior (GNN)                      acc=48.98±0.86  macroF1=48.90±0.93
+  A4 verified prior only, no text (rule s>0)     acc=50.40±0.00  macroF1=50.40±0.00
+    sensitivity: OURS (LR) q=0.05                acc=42.12±0.35  macroF1=40.56±0.42
+    sensitivity: OURS (LR) q=0.2                 acc=50.20±0.67  macroF1=50.03±0.63
+    sensitivity: OURS (LR) q=0.3                 acc=48.30±0.36  macroF1=47.50±0.35
+
+== instagram | prior=Qwen2.5-Coder-7B-Instruct-4bit | N=11339 test=9089 pos(test)=0.36
+   LLM prior={'degree': 'Normal Users', 'mean_neighbor_degree': 'Normal Users', 'clustering': 'Normal Users', 'isolated': 'Commercial Users'}
+   verified={'degree': 'drop(0.46)', 'mean_neighbor_degree': 'keep(0.44)', 'clustering': 'drop(0.49)', 'isolated': 'drop(0.51)'}
+  majority class                                 acc=63.57±0.00  macroF1=38.86±0.00
+  text zero-shot (raw similarity)                acc=43.01±0.00  macroF1=41.70±0.00
+  Emb w/ NA (GLBench training-free)              acc=38.30±0.00  macroF1=32.27±0.00
+  A1 self-train, text only (LR)                  acc=53.28±0.15  macroF1=51.14±0.08
+  A2 self-train, text + struct feats, no prior   acc=52.93±0.15  macroF1=50.96±0.11
+  A3 + UNverified LLM prior (LR)                 acc=57.62±0.11  macroF1=53.75±0.06
+  OURS verified prior (LR)                       acc=58.36±0.17  macroF1=53.42±0.10
+  OURS verified prior (GNN)                      acc=56.89±0.33  macroF1=53.30±0.20
+  A4 verified prior only, no text (rule s>0)     acc=57.12±0.00  macroF1=52.95±0.00
+    sensitivity: OURS (LR) q=0.05                acc=59.91±0.14  macroF1=53.13±0.03
+    sensitivity: OURS (LR) q=0.2                 acc=56.06±0.06  macroF1=53.28±0.05
+    sensitivity: OURS (LR) q=0.3                 acc=53.96±0.11  macroF1=52.16±0.08
+
+== reddit | prior=Qwen2.5-Coder-7B-Instruct-4bit | N=33434 test=26811 pos(test)=0.50
+   LLM prior={'degree': 'Popular Users', 'mean_neighbor_degree': 'Popular Users', 'clustering': 'Popular Users'}
+   verified={'degree': 'keep(0.56)', 'mean_neighbor_degree': 'drop(0.49)', 'clustering': 'drop(0.50)'}
+  majority class                                 acc=50.05±0.00  macroF1=33.36±0.00
+  text zero-shot (raw similarity)                acc=52.69±0.00  macroF1=52.13±0.00
+  Emb w/ NA (GLBench training-free)              acc=51.92±0.00  macroF1=49.83±0.00
+  A1 self-train, text only (LR)                  acc=53.55±0.05  macroF1=53.54±0.05
+  A2 self-train, text + struct feats, no prior   acc=54.09±0.14  macroF1=54.08±0.14
+  A3 + UNverified LLM prior (LR)                 acc=60.69±0.05  macroF1=60.68±0.05
+  OURS verified prior (LR)                       acc=65.68±0.02  macroF1=65.66±0.02
+  OURS verified prior (GNN)                      acc=65.22±0.13  macroF1=65.17±0.16
+  A4 verified prior only, no text (rule s>0)     acc=65.75±0.00  macroF1=65.75±0.00
+    sensitivity: OURS (LR) q=0.05                acc=65.73±0.07  macroF1=65.62±0.09
+    sensitivity: OURS (LR) q=0.2                 acc=65.34±0.06  macroF1=65.34±0.06
+    sensitivity: OURS (LR) q=0.3                 acc=64.63±0.05  macroF1=64.63±0.05
+
+== botsim | prior=gemma-2-2b-it-4bit | N=2907 test=2907 pos(test)=0.34
+   LLM prior={'degree': 'Human Users', 'mean_neighbor_degree': 'Human Users', 'clustering': 'Human Users', 'isolated': 'Human Users'}
+   verified={'degree': 'FLIP(0.69)', 'mean_neighbor_degree': 'FLIP(0.61)', 'clustering': 'FLIP(0.64)', 'isolated': 'keep(0.40)'}
+  majority class                                 acc=65.60±0.00  macroF1=39.61±0.00
+  text zero-shot (raw similarity)                acc=36.57±0.00  macroF1=35.37±0.00
+  Emb w/ NA (GLBench training-free)              acc=36.60±0.00  macroF1=29.75±0.00
+  A1 self-train, text only (LR)                  acc=37.01±0.54  macroF1=36.86±0.59
+  A2 self-train, text + struct feats, no prior   acc=39.61±0.20  macroF1=39.57±0.18
+  A3 + UNverified LLM prior (LR)                 acc=47.75±0.16  macroF1=42.41±0.29
+  OURS verified prior (LR)                       acc=46.68±0.68  macroF1=46.54±0.72
+  OURS verified prior (GNN)                      acc=48.98±0.86  macroF1=48.90±0.93
+  A4 verified prior only, no text (rule s>0)     acc=50.40±0.00  macroF1=50.40±0.00
+    sensitivity: OURS (LR) q=0.05                acc=42.12±0.35  macroF1=40.56±0.42
+    sensitivity: OURS (LR) q=0.2                 acc=50.20±0.67  macroF1=50.03±0.63
+    sensitivity: OURS (LR) q=0.3                 acc=48.30±0.36  macroF1=47.50±0.35
+
+== instagram | prior=gemma-2-2b-it-4bit | N=11339 test=9089 pos(test)=0.36
+   LLM prior={'degree': 'Commercial Users', 'mean_neighbor_degree': 'Normal Users', 'clustering': 'Normal Users', 'isolated': 'Commercial Users'}
+   verified={'degree': 'drop(0.46)', 'mean_neighbor_degree': 'keep(0.44)', 'clustering': 'drop(0.49)', 'isolated': 'drop(0.51)'}
+  majority class                                 acc=63.57±0.00  macroF1=38.86±0.00
+  text zero-shot (raw similarity)                acc=43.01±0.00  macroF1=41.70±0.00
+  Emb w/ NA (GLBench training-free)              acc=38.30±0.00  macroF1=32.27±0.00
+  A1 self-train, text only (LR)                  acc=53.28±0.15  macroF1=51.14±0.08
+  A2 self-train, text + struct feats, no prior   acc=52.93±0.15  macroF1=50.96±0.11
+  A3 + UNverified LLM prior (LR)                 acc=55.64±0.07  macroF1=52.23±0.05
+  OURS verified prior (LR)                       acc=58.36±0.17  macroF1=53.42±0.10
+  OURS verified prior (GNN)                      acc=56.89±0.33  macroF1=53.30±0.20
+  A4 verified prior only, no text (rule s>0)     acc=57.12±0.00  macroF1=52.95±0.00
+    sensitivity: OURS (LR) q=0.05                acc=59.91±0.14  macroF1=53.13±0.03
+    sensitivity: OURS (LR) q=0.2                 acc=56.06±0.06  macroF1=53.28±0.05
+    sensitivity: OURS (LR) q=0.3                 acc=53.96±0.11  macroF1=52.16±0.08
+
+== reddit | prior=gemma-2-2b-it-4bit | N=33434 test=26811 pos(test)=0.50
+   LLM prior={'degree': 'Normal Users', 'mean_neighbor_degree': 'Normal Users', 'clustering': 'Normal Users'}
+   verified={'degree': 'FLIP(0.56)', 'mean_neighbor_degree': 'drop(0.49)', 'clustering': 'drop(0.50)'}
+  majority class                                 acc=50.05±0.00  macroF1=33.36±0.00
+  text zero-shot (raw similarity)                acc=52.69±0.00  macroF1=52.13±0.00
+  Emb w/ NA (GLBench training-free)              acc=51.92±0.00  macroF1=49.83±0.00
+  A1 self-train, text only (LR)                  acc=53.55±0.05  macroF1=53.54±0.05
+  A2 self-train, text + struct feats, no prior   acc=54.09±0.14  macroF1=54.08±0.14
+  A3 + UNverified LLM prior (LR)                 acc=43.00±0.08  macroF1=42.55±0.09
+  OURS verified prior (LR)                       acc=65.68±0.02  macroF1=65.66±0.02
+  OURS verified prior (GNN)                      acc=65.22±0.13  macroF1=65.17±0.16
+  A4 verified prior only, no text (rule s>0)     acc=65.75±0.00  macroF1=65.75±0.00
+    sensitivity: OURS (LR) q=0.05                acc=65.73±0.07  macroF1=65.62±0.09
+    sensitivity: OURS (LR) q=0.2                 acc=65.34±0.06  macroF1=65.34±0.06
+    sensitivity: OURS (LR) q=0.3                 acc=64.63±0.05  macroF1=64.63±0.05
+
+[exited with code 0]
+
+##### 2026-11-25T11:37:39.048Z
+== botsim N=2907 pos=0.34 eval=2907
+  k= 3 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.42
+    LR text                                  acc=81.77±10.38  macroF1=80.95±10.22
+    LR text+role (naive concat)              acc=57.22±9.34  macroF1=54.34±9.26
+    GNN (SAGE) on text                       acc=78.27±13.68  macroF1=77.16±13.87
+    label propagation                        acc=64.82±12.15  macroF1=59.64±12.91
+    OURS reliability-weighted multi-view     acc=55.05±10.19  macroF1=52.10±10.03
+  k= 5 per class | mean LOO reliability: T=0.02 NA=0.00 R=0.56
+    LR text                                  acc=88.89±8.96  macroF1=88.46±8.86
+    LR text+role (naive concat)              acc=64.46±6.23  macroF1=63.59±6.65
+    GNN (SAGE) on text                       acc=90.14±8.81  macroF1=89.38±9.41
+    label propagation                        acc=63.85±10.99  macroF1=58.48±11.81
+    OURS reliability-weighted multi-view     acc=59.44±8.01  macroF1=58.68±8.01
+  k=10 per class | mean LOO reliability: T=0.72 NA=0.16 R=0.61
+    LR text                                  acc=94.21±4.14  macroF1=93.75±4.38
+    LR text+role (naive concat)              acc=71.38±6.77  macroF1=70.01±6.56
+    GNN (SAGE) on text                       acc=96.05±4.03  macroF1=95.78±4.09
+    label propagation                        acc=65.63±6.48  macroF1=58.23±8.69
+    OURS reliability-weighted multi-view     acc=68.66±5.09  macroF1=67.71±4.79
+
+== fox8 N=2280 pos=0.50 eval=2280
+  k= 3 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.75
+    LR text                                  acc=80.53±10.89  macroF1=78.75±13.58
+    LR text+role (naive concat)              acc=90.04±4.41  macroF1=89.91±4.57
+    GNN (SAGE) on text                       acc=91.22±8.00  macroF1=90.96±8.40
+    label propagation                        acc=92.96±8.03  macroF1=92.75±8.35
+    OURS reliability-weighted multi-view     acc=89.17±4.01  macroF1=89.03±4.16
+  k= 5 per class | mean LOO reliability: T=0.00 NA=0.68 R=0.91
+    LR text                                  acc=87.36±9.57  macroF1=86.64±10.87
+    LR text+role (naive concat)              acc=90.31±3.75  macroF1=90.21±3.88
+    GNN (SAGE) on text                       acc=94.04±6.26  macroF1=93.92±6.50
+    label propagation                        acc=94.67±6.64  macroF1=94.54±6.89
+    OURS reliability-weighted multi-view     acc=89.92±3.78  macroF1=89.81±3.90
+  k=10 per class | mean LOO reliability: T=0.35 NA=0.80 R=0.91
+    LR text                                  acc=96.00±3.08  macroF1=95.98±3.13
+    LR text+role (naive concat)              acc=92.24±2.89  macroF1=92.20±2.92
+    GNN (SAGE) on text                       acc=98.89±0.64  macroF1=98.89±0.64
+    label propagation                        acc=97.19±1.52  macroF1=97.18±1.53
+    OURS reliability-weighted multi-view     acc=91.63±2.54  macroF1=91.58±2.57
+
+== twiusd_biden N=5531 pos=0.75 eval=5531
+  k= 3 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.30
+    LR text                                  acc=51.19±7.75  macroF1=48.70±5.26
+    LR text+role (naive concat)              acc=53.05±9.93  macroF1=46.86±3.56
+    GNN (SAGE) on text                       acc=59.16±11.53  macroF1=52.02±8.80
+    label propagation                        acc=59.36±7.14  macroF1=55.47±5.82
+    OURS reliability-weighted multi-view     acc=52.85±5.88  macroF1=48.45±3.80
+  k= 5 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.44
+    LR text                                  acc=55.63±9.34  macroF1=52.10±6.52
+    LR text+role (naive concat)              acc=52.43±5.82  macroF1=46.65±2.94
+    GNN (SAGE) on text                       acc=61.24±13.64  macroF1=54.49±8.64
+    label propagation                        acc=57.24±10.86  macroF1=54.31±9.74
+    OURS reliability-weighted multi-view     acc=49.72±1.51  macroF1=46.53±2.17
+  k=10 per class | mean LOO reliability: T=0.05 NA=0.18 R=0.33
+    LR text                                  acc=61.02±5.28  macroF1=55.97±3.94
+    LR text+role (naive concat)              acc=55.16±6.03  macroF1=49.47±3.04
+    GNN (SAGE) on text                       acc=68.53±6.39  macroF1=63.00±5.30
+    label propagation                        acc=67.08±3.05  macroF1=63.76±2.32
+    OURS reliability-weighted multi-view     acc=56.94±6.97  macroF1=49.26±3.95
+
+== instagram N=11339 pos=0.36 eval=9089
+  k= 3 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.38
+    LR text                                  acc=54.47±5.99  macroF1=50.19±2.93
+    LR text+role (naive concat)              acc=46.66±6.32  macroF1=45.44±5.30
+    GNN (SAGE) on text                       acc=48.47±8.50  macroF1=45.46±6.62
+    label propagation                        acc=50.12±7.49  macroF1=46.41±5.21
+    OURS reliability-weighted multi-view     acc=48.35±7.64  macroF1=46.55±5.95
+  k= 5 per class | mean LOO reliability: T=0.00 NA=0.03 R=0.44
+    LR text                                  acc=53.14±5.81  macroF1=50.36±3.70
+    LR text+role (naive concat)              acc=53.01±4.76  macroF1=49.74±3.19
+    GNN (SAGE) on text                       acc=56.83±6.51  macroF1=50.85±3.39
+    label propagation                        acc=54.66±7.25  macroF1=45.88±3.73
+    OURS reliability-weighted multi-view     acc=51.46±5.54  macroF1=49.21±4.05
+  k=10 per class | mean LOO reliability: T=0.15 NA=0.03 R=0.37
+    LR text                                  acc=51.61±2.83  macroF1=50.09±1.95
+    LR text+role (naive concat)              acc=51.65±4.62  macroF1=49.55±3.13
+    GNN (SAGE) on text                       acc=53.19±3.86  macroF1=51.30±2.96
+    label propagation                        acc=49.44±4.30  macroF1=47.38±3.05
+    OURS reliability-weighted multi-view     acc=51.58±5.67  macroF1=49.19±3.18
+
+== reddit N=33434 pos=0.50 eval=26811
+  k= 3 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.13
+    LR text                                  acc=52.43±1.05  macroF1=51.25±1.04
+    LR text+role (naive concat)              acc=53.76±7.90  macroF1=51.12±8.35
+    GNN (SAGE) on text                       acc=53.09±1.14  macroF1=50.96±2.80
+    label propagation                        acc=52.17±0.72  macroF1=51.21±1.81
+    OURS reliability-weighted multi-view     acc=54.63±8.47  macroF1=53.02±8.82
+  k= 5 per class | mean LOO reliability: T=0.00 NA=0.00 R=0.51
+    LR text                                  acc=52.56±1.53  macroF1=51.37±2.28
+    LR text+role (naive concat)              acc=61.39±4.47  macroF1=60.57±4.95
+    GNN (SAGE) on text                       acc=53.14±2.07  macroF1=51.64±2.83
+    label propagation                        acc=52.28±0.79  macroF1=48.26±1.92
+    OURS reliability-weighted multi-view     acc=60.73±5.06  macroF1=59.57±6.20
+  k=10 per class | mean LOO reliability: T=0.11 NA=0.01 R=0.65
+    LR text                                  acc=52.58±1.59  macroF1=52.39±1.48
+    LR text+role (naive concat)              acc=63.06±4.04  macroF1=62.20±5.12
+    GNN (SAGE) on text                       acc=53.54±1.11  macroF1=53.15±0.99
+    label propagation                        acc=52.45±1.04  macroF1=48.71±2.64
+    OURS reliability-weighted multi-view     acc=62.84±3.94  macroF1=62.17±4.61
+
+[exited with code 0]
+
+##### 2026-11-25T12:32:30.981Z
+== botsim N=2907 pos=0.34 eval=2907
+  k= 3 per class | mean LOO reliability: T=0.77 NA=0.62 R=0.66
+    LR text                                  acc=81.77±10.38  macroF1=80.95±10.22
+    GNN (SAGE) on text                       acc=78.27±13.68  macroF1=77.16±13.87
+    label propagation                        acc=64.82±12.15  macroF1=59.64±12.91
+    OURS reliability-weighted multi-view     acc=63.19±12.41  macroF1=60.60±13.36
+  k= 5 per class | mean LOO reliability: T=0.84 NA=0.63 R=0.61
+    LR text                                  acc=88.89±8.96  macroF1=88.46±8.86
+    GNN (SAGE) on text                       acc=90.14±8.81  macroF1=89.38±9.41
+    label propagation                        acc=63.85±10.99  macroF1=58.48±11.81
+    OURS reliability-weighted multi-view     acc=70.58±13.83  macroF1=69.74±13.78
+  k=10 per class | mean LOO reliability: T=0.93 NA=0.67 R=0.65
+    LR text                                  acc=94.21±4.14  macroF1=93.75±4.38
+    GNN (SAGE) on text                       acc=96.05±4.03  macroF1=95.78±4.09
+    label propagation                        acc=65.63±6.48  macroF1=58.23±8.69
+    OURS reliability-weighted multi-view     acc=68.10±5.06  macroF1=67.18±4.89
+== fox8 N=2280 pos=0.50 eval=2280
+  k= 3 per class | mean LOO reliability: T=0.79 NA=0.80 R=0.77
+    LR text                                  acc=80.53±10.89  macroF1=78.75±13.58
+    GNN (SAGE) on text                       acc=91.22±8.00  macroF1=90.96±8.40
+    label propagation                        acc=92.96±8.03  macroF1=92.75±8.35
+    OURS reliability-weighted multi-view     acc=89.00±3.88  macroF1=88.86±4.03
+  k= 5 per class | mean LOO reliability: T=0.86 NA=0.82 R=0.91
+    LR text                                  acc=87.36±9.57  macroF1=86.64±10.87
+    GNN (SAGE) on text                       acc=94.04±6.26  macroF1=93.92±6.50
+    label propagation                        acc=94.67±6.64  macroF1=94.54±6.89
+    OURS reliability-weighted multi-view     acc=89.63±3.46  macroF1=89.52±3.59
+  k=10 per class | mean LOO reliability: T=0.97 NA=0.82 R=0.91
+    LR text                                  acc=96.00±3.08  macroF1=95.98±3.13
+    GNN (SAGE) on text                       acc=98.89±0.64  macroF1=98.89±0.64
+    label propagation                        acc=97.19±1.52  macroF1=97.18±1.53
+    OURS reliability-weighted multi-view     acc=91.51±2.42  macroF1=91.47±2.46
+== twiusd_biden N=5531 pos=0.75 eval=5531
+  k= 3 per class | mean LOO reliability: T=0.65 NA=0.57 R=0.52
+    LR text                                  acc=51.19±7.75  macroF1=48.70±5.26
+    GNN (SAGE) on text                       acc=59.16±11.53  macroF1=52.02±8.80
+    label propagation                        acc=59.36±7.14  macroF1=55.47±5.82
+    OURS reliability-weighted multi-view     acc=52.75±7.06  macroF1=48.87±4.15
+  k= 5 per class | mean LOO reliability: T=0.54 NA=0.60 R=0.57
+    LR text                                  acc=55.63±9.34  macroF1=52.10±6.52
+    GNN (SAGE) on text                       acc=61.24±13.64  macroF1=54.49±8.64
+    label propagation                        acc=57.24±10.86  macroF1=54.31±9.74
+    OURS reliability-weighted multi-view     acc=49.09±2.37  macroF1=46.16±2.41
+  k=10 per class | mean LOO reliability: T=0.65 NA=0.58 R=0.46
+    LR text                                  acc=61.02±5.28  macroF1=55.97±3.94
+    GNN (SAGE) on text                       acc=68.53±6.39  macroF1=63.00±5.30
+    label propagation                        acc=67.08±3.05  macroF1=63.76±2.32
+    OURS reliability-weighted multi-view     acc=54.45±9.00  macroF1=49.52±6.40
+== instagram N=11339 pos=0.36 eval=9089
+  k= 3 per class | mean LOO reliability: T=0.41 NA=0.53 R=0.53
+    LR text                                  acc=54.47±5.99  macroF1=50.19±2.93
+    GNN (SAGE) on text                       acc=48.47±8.50  macroF1=45.46±6.62
+    label propagation                        acc=50.12±7.49  macroF1=46.41±5.21
+    OURS reliability-weighted multi-view     acc=48.59±7.94  macroF1=46.52±5.92
+  k= 5 per class | mean LOO reliability: T=0.56 NA=0.57 R=0.56
+    LR text                                  acc=53.14±5.81  macroF1=50.36±3.70
+    GNN (SAGE) on text                       acc=56.83±6.51  macroF1=50.85±3.39
+    label propagation                        acc=54.66±7.25  macroF1=45.88±3.73
+    OURS reliability-weighted multi-view     acc=52.16±5.85  macroF1=49.46±4.41
+  k=10 per class | mean LOO reliability: T=0.55 NA=0.49 R=0.46
+    LR text                                  acc=51.61±2.83  macroF1=50.09±1.95
+    GNN (SAGE) on text                       acc=53.19±3.86  macroF1=51.30±2.96
+    label propagation                        acc=49.44±4.30  macroF1=47.38±3.05
+    OURS reliability-weighted multi-view     acc=53.46±5.62  macroF1=50.34±2.96
+== reddit N=33434 pos=0.50 eval=26811
+  k= 3 per class | mean LOO reliability: T=0.51 NA=0.58 R=0.43
+    LR text                                  acc=52.43±1.05  macroF1=51.25±1.04
+    GNN (SAGE) on text                       acc=53.09±1.14  macroF1=50.96±2.80
+    label propagation                        acc=52.17±0.72  macroF1=51.21±1.81
+    OURS reliability-weighted multi-view     acc=54.73±5.42  macroF1=53.29±5.92
+  k= 5 per class | mean LOO reliability: T=0.50 NA=0.54 R=0.58
+    LR text                                  acc=52.56±1.53  macroF1=51.37±2.28
+    GNN (SAGE) on text                       acc=53.14±2.07  macroF1=51.64±2.83
+    label propagation                        acc=52.28±0.79  macroF1=48.26±1.92
+    OURS reliability-weighted multi-view     acc=60.15±5.26  macroF1=59.40±6.23
+  k=10 per class | mean LOO reliability: T=0.50 NA=0.50 R=0.71
+    LR text                                  acc=52.58±1.59  macroF1=52.39±1.48
+    GNN (SAGE) on text                       acc=53.54±1.11  macroF1=53.15±0.99
+    label propagation                        acc=52.45±1.04  macroF1=48.71±2.64
+    OURS reliability-weighted multi-view     acc=62.81±3.88  macroF1=62.08±4.61
+
+##### 2026-11-25T13:04:08.573Z
+== botsim  N=2907 pos=0.34
+  E1 text LR                           acc= 98.73±0.47  macroF1= 98.58±0.52
+  E2 GNN on text                       acc= 99.35±0.44  macroF1= 99.28±0.49
+  E3 MLP on structural role            acc= 83.51±1.10  macroF1= 81.35±1.21
+  E4 label propagation                 acc= 65.64±0.00  macroF1= 39.63±0.00
+  E5 GNN on [text, role]               acc= 99.28±0.35  macroF1= 99.20±0.39
+  pick best expert by val              acc= 99.31±0.49  macroF1= 99.24±0.54
+  stacking (no role interaction)       acc= 99.35±0.47  macroF1= 99.28±0.52
+  OURS role-conditioned gating         acc= 98.93±0.33  macroF1= 98.82±0.37
+  CRITERION: best expert = E2 GNN on text (99.35); OURS - best = -0.41; pick-by-val - best = -0.03
+
+== fox8  N=2280 pos=0.50
+  E1 text LR                           acc= 99.12±0.34  macroF1= 99.12±0.34
+  E2 GNN on text                       acc= 99.34±0.31  macroF1= 99.34±0.31
+  E3 MLP on structural role            acc= 97.81±0.54  macroF1= 97.81±0.54
+  E4 label propagation                 acc= 98.82±0.18  macroF1= 98.82±0.18
+  E5 GNN on [text, role]               acc= 99.34±0.39  macroF1= 99.34±0.39
+  pick best expert by val              acc= 99.21±0.18  macroF1= 99.21±0.18
+  stacking (no role interaction)       acc= 99.69±0.22  macroF1= 99.69±0.22
+  OURS role-conditioned gating         acc= 99.61±0.26  macroF1= 99.61±0.26
+  CRITERION: best expert = E5 GNN on [text, role] (99.34); OURS - best = +0.26; pick-by-val - best = -0.13
+
+== twiusd_biden  N=5531 pos=0.75
+  E1 text LR                           acc= 78.41±0.27  macroF1= 60.26±0.81
+  E2 GNN on text                       acc= 89.68±0.62  macroF1= 85.95±1.14
+  E3 MLP on structural role            acc= 74.80±0.00  macroF1= 42.79±0.00
+  E4 label propagation                 acc= 87.57±0.76  macroF1= 80.47±1.59
+  E5 GNN on [text, role]               acc= 89.83±0.37  macroF1= 86.12±0.63
+  pick best expert by val              acc= 89.83±0.37  macroF1= 86.12±0.63
+  stacking (no role interaction)       acc= 90.89±0.53  macroF1= 87.62±0.79
+  OURS role-conditioned gating         acc= 90.91±0.68  macroF1= 87.68±1.07
+  CRITERION: best expert = E5 GNN on [text, role] (89.83); OURS - best = +1.08; pick-by-val - best = +0.00
+
+== instagram  N=11339 pos=0.36
+  E1 text LR                           acc= 66.00±0.00  macroF1= 51.00±0.00
+  E2 GNN on text                       acc= 66.03±0.18  macroF1= 53.75±0.68
+  E3 MLP on structural role            acc= 63.13±0.17  macroF1= 40.04±0.48
+  E4 label propagation                 acc= 63.63±0.00  macroF1= 45.94±0.00
+  E5 GNN on [text, role]               acc= 65.94±0.22  macroF1= 52.73±1.89
+  pick best expert by val              acc= 66.03±0.18  macroF1= 53.75±0.68
+  stacking (no role interaction)       acc= 66.25±0.10  macroF1= 53.54±0.20
+  OURS role-conditioned gating         acc= 66.43±0.08  macroF1= 55.62±0.07
+  CRITERION: best expert = E2 GNN on text (66.03); OURS - best = +0.39; pick-by-val - best = +0.00
+
+== reddit  N=33434 pos=0.50
+  E1 text LR                           acc= 59.70±0.00  macroF1= 59.69±0.00
+  E2 GNN on text                       acc= 60.64±0.19  macroF1= 60.48±0.09
+  E3 MLP on structural role            acc= 67.83±0.06  macroF1= 67.79±0.06
+  E4 label propagation                 acc= 52.65±0.00  macroF1= 41.16±0.00
+  E5 GNN on [text, role]               acc= 70.60±0.13  macroF1= 70.55±0.15
+  pick best expert by val              acc= 70.60±0.13  macroF1= 70.55±0.15
+  stacking (no role interaction)       acc= 71.19±0.06  macroF1= 71.18±0.06
+  OURS role-conditioned gating         acc= 71.13±0.12  macroF1= 71.10±0.12
+  CRITERION: best expert = E5 GNN on [text, role] (70.60); OURS - best = +0.53; pick-by-val - best = +0.00
+
+[exited with code 0]
+
+##### 2026-11-25T14:26:19.431Z
+== botsim  N=2907 pos=0.34
+  E1 text LR                               acc= 98.68±0.58  macroF1= 98.53±0.65
+  E2 GNN on text                           acc= 99.26±0.53  macroF1= 99.17±0.59
+  E3 MLP on structural role                acc= 83.91±1.27  macroF1= 81.69±1.47
+  E4 label propagation                     acc= 65.64±0.00  macroF1= 39.63±0.00
+  E5 GNN on [text, role]                   acc= 99.14±0.37  macroF1= 99.05±0.41
+  pick best expert by val                  acc= 99.20±0.58  macroF1= 99.11±0.65
+  stacking v1 (val only)                   acc= 99.26±0.57  macroF1= 99.17±0.63
+  stacking + OOF (super learner)           acc= 99.31±0.51  macroF1= 99.24±0.56
+  v1 role-gating + OOF                     acc= 99.08±0.63  macroF1= 98.98±0.70
+  OURS-v2: OOF + role + neighbour gate     acc= 99.14±0.70  macroF1= 99.05±0.78
+  CRITERION: best expert=E2 GNN on text (99.26); OURS-v2 - best = -0.11; OURS-v2 - stacking+OOF = -0.17; OURS-v2 - stacking v1 = -0.11
+
+== fox8  N=2280 pos=0.50
+  E1 text LR                               acc= 99.27±0.10  macroF1= 99.27±0.10
+  E2 GNN on text                           acc= 99.27±0.27  macroF1= 99.27±0.27
+  E3 MLP on structural role                acc= 97.51±0.37  macroF1= 97.51±0.37
+  E4 label propagation                     acc= 98.90±0.18  macroF1= 98.90±0.18
+  E5 GNN on [text, role]                   acc= 99.27±0.41  macroF1= 99.27±0.41
+  pick best expert by val                  acc= 99.20±0.21  macroF1= 99.20±0.21
+  stacking v1 (val only)                   acc= 99.63±0.27  macroF1= 99.63±0.27
+  stacking + OOF (super learner)           acc= 99.71±0.27  macroF1= 99.71±0.27
+  v1 role-gating + OOF                     acc= 99.78±0.18  macroF1= 99.78±0.18
+  OURS-v2: OOF + role + neighbour gate     acc= 99.78±0.18  macroF1= 99.78±0.18
+  CRITERION: best expert=E2 GNN on text (99.27); OURS-v2 - best = +0.51; OURS-v2 - stacking+OOF = +0.07; OURS-v2 - stacking v1 = +0.15
+
+== twiusd_biden  N=5531 pos=0.75
+  E1 text LR                               acc= 78.41±0.27  macroF1= 59.90±0.74
+  E2 GNN on text                           acc= 89.67±0.80  macroF1= 85.80±1.45
+  E3 MLP on structural role                acc= 74.80±0.00  macroF1= 42.79±0.00
+  E4 label propagation                     acc= 87.14±0.67  macroF1= 79.59±1.44
+  E5 GNN on [text, role]                   acc= 89.67±0.34  macroF1= 85.62±0.14
+  pick best expert by val                  acc= 89.67±0.34  macroF1= 85.62±0.14
+  stacking v1 (val only)                   acc= 90.94±0.55  macroF1= 87.57±0.76
+  stacking + OOF (super learner)           acc= 90.94±0.23  macroF1= 87.48±0.24
+  v1 role-gating + OOF                     acc= 91.09±0.54  macroF1= 87.69±0.82
+  OURS-v2: OOF + role + neighbour gate     acc= 90.15±0.64  macroF1= 86.36±0.86
+  CRITERION: best expert=E5 GNN on [text, role] (89.67); OURS-v2 - best = +0.48; OURS-v2 - stacking+OOF = -0.78; OURS-v2 - stacking v1 = -0.78
+
+== instagram  N=11339 pos=0.36
+  E1 text LR                               acc= 66.00±0.00  macroF1= 51.00±0.00
+  E2 GNN on text                           acc= 66.10±0.21  macroF1= 53.48±0.56
+  E3 MLP on structural role                acc= 63.09±0.17  macroF1= 40.01±0.35
+  E4 label propagation                     acc= 63.63±0.00  macroF1= 45.94±0.00
+  E5 GNN on [text, role]                   acc= 65.85±0.25  macroF1= 52.55±2.41
+  pick best expert by val                  acc= 66.10±0.21  macroF1= 53.48±0.56
+  stacking v1 (val only)                   acc= 66.29±0.04  macroF1= 53.63±0.16
+  stacking + OOF (super learner)           acc= 66.20±0.13  macroF1= 53.77±0.60
+  v1 role-gating + OOF                     acc= 66.19±0.14  macroF1= 54.70±0.40
+  OURS-v2: OOF + role + neighbour gate     acc= 65.60±0.20  macroF1= 56.24±0.19
+  CRITERION: best expert=E2 GNN on text (66.10); OURS-v2 - best = -0.50; OURS-v2 - stacking+OOF = -0.60; OURS-v2 - stacking v1 = -0.69
+
+== reddit  N=33434 pos=0.50
+  E1 text LR                               acc= 59.70±0.00  macroF1= 59.69±0.00
+  E2 GNN on text                           acc= 60.56±0.16  macroF1= 60.42±0.06
+  E3 MLP on structural role                acc= 67.84±0.06  macroF1= 67.82±0.06
+  E4 label propagation                     acc= 52.65±0.00  macroF1= 41.16±0.00
+  E5 GNN on [text, role]                   acc= 70.51±0.01  macroF1= 70.45±0.03
+  pick best expert by val                  acc= 70.51±0.01  macroF1= 70.45±0.03
+  stacking v1 (val only)                   acc= 71.16±0.07  macroF1= 71.15±0.07
+  stacking + OOF (super learner)           acc= 70.85±0.07  macroF1= 70.84±0.07
+  v1 role-gating + OOF                     acc= 70.97±0.05  macroF1= 70.95±0.07
+  OURS-v2: OOF + role + neighbour gate     acc= 68.27±0.10  macroF1= 68.19±0.10
+  CRITERION: best expert=E5 GNN on [text, role] (70.51); OURS-v2 - best = -2.24; OURS-v2 - stacking+OOF = -2.58; OURS-v2 - stacking v1 = -2.89
+
+[exited with code 0]
+
+##### 2026-11-25T15:44:04.561Z
+== botsim  N=2907 pos=0.34  train-edge homophily=0.564  alphas={'C&S': [0.4, 0, 0.2], 'compat': [0.4, 0, 0.2], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 98.68±0.58  macroF1= 98.53±0.65
+  E2 GNN on text                           acc= 99.26±0.53  macroF1= 99.17±0.59
+  E3 MLP on structural role                acc= 83.91±1.27  macroF1= 81.69±1.47
+  E4 label propagation                     acc= 65.64±0.00  macroF1= 39.63±0.00
+  E5 GNN on [text, role]                   acc= 99.14±0.37  macroF1= 99.05±0.41
+  stacking (adaptive v1 baseline)          acc= 99.26±0.57  macroF1= 99.17±0.63
+  stacking + C&S smoothing (H=I)           acc= 99.26±0.57  macroF1= 99.17±0.63
+  stacking + compat smoothing              acc= 99.31±0.51  macroF1= 99.24±0.56
+  label-context stacking                   acc= 99.08±0.63  macroF1= 98.98±0.70
+  OURS label-context + compat smoothing    acc= 99.08±0.63  macroF1= 98.98±0.70
+  CRITERION: OURS-stack=-0.17  OURS-best expert(E2 GNN on text)=-0.17  (i)=PASS  (ii)win>=0.3: no
+
+== fox8  N=2280 pos=0.50  train-edge homophily=0.994  alphas={'C&S': [0, 0, 0], 'compat': [0, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 99.27±0.10  macroF1= 99.27±0.10
+  E2 GNN on text                           acc= 99.27±0.27  macroF1= 99.27±0.27
+  E3 MLP on structural role                acc= 97.51±0.37  macroF1= 97.51±0.37
+  E4 label propagation                     acc= 98.90±0.18  macroF1= 98.90±0.18
+  E5 GNN on [text, role]                   acc= 99.27±0.41  macroF1= 99.27±0.41
+  stacking (adaptive v1 baseline)          acc= 99.63±0.27  macroF1= 99.63±0.27
+  stacking + C&S smoothing (H=I)           acc= 99.63±0.27  macroF1= 99.63±0.27
+  stacking + compat smoothing              acc= 99.63±0.27  macroF1= 99.63±0.27
+  label-context stacking                   acc= 99.63±0.27  macroF1= 99.63±0.27
+  OURS label-context + compat smoothing    acc= 99.63±0.27  macroF1= 99.63±0.27
+  CRITERION: OURS-stack=+0.00  OURS-best expert(E2 GNN on text)=+0.37  (i)=PASS  (ii)win>=0.3: no
+
+== twiusd_biden  N=5531 pos=0.75  train-edge homophily=0.906  alphas={'C&S': [0.2, 0.4, 0.6], 'compat': [0.4, 0, 0], 'OURS': [0, 0, 0.4]}
+  E1 text LR                               acc= 78.41±0.27  macroF1= 59.90±0.74
+  E2 GNN on text                           acc= 89.67±0.80  macroF1= 85.80±1.45
+  E3 MLP on structural role                acc= 74.80±0.00  macroF1= 42.79±0.00
+  E4 label propagation                     acc= 87.14±0.67  macroF1= 79.59±1.44
+  E5 GNN on [text, role]                   acc= 89.67±0.34  macroF1= 85.62±0.14
+  stacking (adaptive v1 baseline)          acc= 90.94±0.55  macroF1= 87.57±0.76
+  stacking + C&S smoothing (H=I)           acc= 90.88±0.30  macroF1= 87.47±0.56
+  stacking + compat smoothing              acc= 91.03±0.57  macroF1= 87.68±0.81
+  label-context stacking                   acc= 91.12±0.30  macroF1= 87.82±0.38
+  OURS label-context + compat smoothing    acc= 91.12±0.30  macroF1= 87.78±0.34
+  CRITERION: OURS-stack=+0.18  OURS-best expert(E5 GNN on [text, role])=+1.45  (i)=PASS  (ii)win>=0.3: no
+
+== instagram  N=11339 pos=0.36  train-edge homophily=0.569  alphas={'C&S': [0, 0, 0], 'compat': [0, 0, 0], 'OURS': [0.2, 0, 0]}
+  E1 text LR                               acc= 66.00±0.00  macroF1= 51.00±0.00
+  E2 GNN on text                           acc= 66.10±0.21  macroF1= 53.48±0.56
+  E3 MLP on structural role                acc= 63.09±0.17  macroF1= 40.01±0.35
+  E4 label propagation                     acc= 63.63±0.00  macroF1= 45.94±0.00
+  E5 GNN on [text, role]                   acc= 65.85±0.25  macroF1= 52.55±2.41
+  stacking (adaptive v1 baseline)          acc= 66.29±0.04  macroF1= 53.63±0.16
+  stacking + C&S smoothing (H=I)           acc= 66.29±0.04  macroF1= 53.63±0.16
+  stacking + compat smoothing              acc= 66.29±0.04  macroF1= 53.63±0.16
+  label-context stacking                   acc= 66.55±0.11  macroF1= 54.58±0.37
+  OURS label-context + compat smoothing    acc= 66.49±0.07  macroF1= 54.00±0.57
+  CRITERION: OURS-stack=+0.20  OURS-best expert(E2 GNN on text)=+0.39  (i)=PASS  (ii)win>=0.3: no
+
+== reddit  N=33434 pos=0.50  train-edge homophily=0.588  alphas={'C&S': [0, 0, 0], 'compat': [0, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 59.70±0.00  macroF1= 59.69±0.00
+  E2 GNN on text                           acc= 60.56±0.16  macroF1= 60.42±0.06
+  E3 MLP on structural role                acc= 67.84±0.06  macroF1= 67.82±0.06
+  E4 label propagation                     acc= 52.65±0.00  macroF1= 41.16±0.00
+  E5 GNN on [text, role]                   acc= 70.51±0.01  macroF1= 70.45±0.03
+  stacking (adaptive v1 baseline)          acc= 71.16±0.07  macroF1= 71.15±0.07
+  stacking + C&S smoothing (H=I)           acc= 71.16±0.07  macroF1= 71.15±0.07
+  stacking + compat smoothing              acc= 71.16±0.07  macroF1= 71.15±0.07
+  label-context stacking                   acc= 71.30±0.04  macroF1= 71.29±0.04
+  OURS label-context + compat smoothing    acc= 71.30±0.04  macroF1= 71.29±0.04
+  CRITERION: OURS-stack=+0.14  OURS-best expert(E5 GNN on [text, role])=+0.79  (i)=PASS  (ii)win>=0.3: no
+
+[exited with code 0]
+
+##### 2026-11-25T16:03:10.028Z
+== botsim  TRF=0.05 (|train|=145, |val|=145)  N=2907 pos=0.34  train-edge homophily=0.552  alphas={'C&S': [0, 0, 0.4], 'compat': [0, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 92.78±0.70  macroF1= 91.53±0.88
+  E2 GNN on text                           acc= 98.80±0.37  macroF1= 98.67±0.41
+  E3 MLP on structural role                acc= 81.10±1.62  macroF1= 78.47±2.07
+  E4 label propagation                     acc= 65.69±0.21  macroF1= 39.96±0.52
+  E5 GNN on [text, role]                   acc= 98.51±0.77  macroF1= 98.34±0.86
+  stacking (adaptive v1 baseline)          acc= 98.68±0.57  macroF1= 98.55±0.62
+  stacking + C&S smoothing (H=I)           acc= 98.57±0.66  macroF1= 98.42±0.73
+  stacking + compat smoothing              acc= 98.68±0.57  macroF1= 98.55±0.62
+  label-context stacking                   acc= 98.68±0.57  macroF1= 98.55±0.62
+  OURS label-context + compat smoothing    acc= 98.68±0.57  macroF1= 98.55±0.62
+  CRITERION: OURS-stack=+0.00  OURS-best expert(E2 GNN on text)=-0.11  (i)=PASS  (ii)win>=0.3: no
+== fox8  TRF=0.05 (|train|=114, |val|=114)  N=2280 pos=0.50  train-edge homophily=1.000  alphas={'C&S': [0, 0, 0], 'compat': [0, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 98.98±0.27  macroF1= 98.98±0.27
+  E2 GNN on text                           acc= 99.20±0.37  macroF1= 99.20±0.37
+  E3 MLP on structural role                acc= 95.91±1.45  macroF1= 95.90±1.45
+  E4 label propagation                     acc= 98.03±0.95  macroF1= 98.03±0.95
+  E5 GNN on [text, role]                   acc= 99.12±0.36  macroF1= 99.12±0.36
+  stacking (adaptive v1 baseline)          acc= 99.12±0.31  macroF1= 99.12±0.31
+  stacking + C&S smoothing (H=I)           acc= 99.12±0.31  macroF1= 99.12±0.31
+  stacking + compat smoothing              acc= 99.12±0.31  macroF1= 99.12±0.31
+  label-context stacking                   acc= 99.12±0.31  macroF1= 99.12±0.31
+  OURS label-context + compat smoothing    acc= 99.12±0.31  macroF1= 99.12±0.31
+  CRITERION: OURS-stack=+0.00  OURS-best expert(E2 GNN on text)=-0.07  (i)=PASS  (ii)win>=0.3: no
+== twiusd_biden  TRF=0.05 (|train|=276, |val|=276)  N=5531 pos=0.75  train-edge homophily=0.837  alphas={'C&S': [0, 0.6, 0.6], 'compat': [0, 0.4, 0], 'OURS': [0.2, 0.2, 0.2]}
+  E1 text LR                               acc= 74.80±0.00  macroF1= 42.79±0.00
+  E2 GNN on text                           acc= 83.77±0.77  macroF1= 75.80±1.14
+  E3 MLP on structural role                acc= 74.50±0.43  macroF1= 43.24±0.63
+  E4 label propagation                     acc= 83.50±0.30  macroF1= 72.18±0.96
+  E5 GNN on [text, role]                   acc= 84.19±1.07  macroF1= 75.82±2.48
+  stacking (adaptive v1 baseline)          acc= 86.03±0.30  macroF1= 79.80±0.85
+  stacking + C&S smoothing (H=I)           acc= 86.51±0.09  macroF1= 80.28±0.72
+  stacking + compat smoothing              acc= 86.21±0.28  macroF1= 79.79±0.85
+  label-context stacking                   acc= 85.70±0.41  macroF1= 79.26±1.13
+  OURS label-context + compat smoothing    acc= 85.70±0.76  macroF1= 78.72±2.00
+  CRITERION: OURS-stack=-0.33  OURS-best expert(E5 GNN on [text, role])=+1.51  (i)=FAIL  (ii)win>=0.3: no
+== instagram  TRF=0.05 (|train|=566, |val|=566)  N=11339 pos=0.36  train-edge homophily=0.600  alphas={'C&S': [0.6, 0.4, 0], 'compat': [0.8, 0.6, 0], 'OURS': [0.8, 0.2, 0.4]}
+  E1 text LR                               acc= 65.21±0.25  macroF1= 47.61±0.58
+  E2 GNN on text                           acc= 64.15±0.42  macroF1= 53.70±4.24
+  E3 MLP on structural role                acc= 63.46±0.16  macroF1= 39.25±0.54
+  E4 label propagation                     acc= 63.06±0.57  macroF1= 46.77±1.02
+  E5 GNN on [text, role]                   acc= 64.15±0.83  macroF1= 55.65±0.15
+  stacking (adaptive v1 baseline)          acc= 65.17±0.61  macroF1= 52.09±1.78
+  stacking + C&S smoothing (H=I)           acc= 65.18±0.72  macroF1= 50.17±3.57
+  stacking + compat smoothing              acc= 64.80±0.85  macroF1= 47.81±5.05
+  label-context stacking                   acc= 64.92±0.80  macroF1= 52.71±2.14
+  OURS label-context + compat smoothing    acc= 64.89±0.79  macroF1= 47.74±4.56
+  CRITERION: OURS-stack=-0.28  OURS-best expert(E1 text LR)=-0.33  (i)=FAIL  (ii)win>=0.3: no
+== reddit  TRF=0.05 (|train|=1671, |val|=1671)  N=33434 pos=0.50  train-edge homophily=0.605  alphas={'C&S': [0, 0, 0.2], 'compat': [0, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 59.08±0.27  macroF1= 59.07±0.26
+  E2 GNN on text                           acc= 59.75±0.32  macroF1= 59.60±0.37
+  E3 MLP on structural role                acc= 67.60±0.07  macroF1= 67.57±0.05
+  E4 label propagation                     acc= 52.19±0.34  macroF1= 41.48±0.95
+  E5 GNN on [text, role]                   acc= 70.21±0.08  macroF1= 70.18±0.10
+  stacking (adaptive v1 baseline)          acc= 70.44±0.20  macroF1= 70.43±0.21
+  stacking + C&S smoothing (H=I)           acc= 70.31±0.05  macroF1= 70.27±0.05
+  stacking + compat smoothing              acc= 70.44±0.20  macroF1= 70.43±0.21
+  label-context stacking                   acc= 70.41±0.25  macroF1= 70.40±0.25
+  OURS label-context + compat smoothing    acc= 70.41±0.25  macroF1= 70.40±0.25
+  CRITERION: OURS-stack=-0.03  OURS-best expert(E5 GNN on [text, role])=+0.20  (i)=PASS  (ii)win>=0.3: no
+== botsim  TRF=0.1 (|train|=290, |val|=290)  N=2907 pos=0.34  train-edge homophily=0.586  alphas={'C&S': [0.2, 0, 0], 'compat': [0.2, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 97.42±0.92  macroF1= 97.09±1.05
+  E2 GNN on text                           acc= 98.68±0.21  macroF1= 98.54±0.23
+  E3 MLP on structural role                acc= 83.28±0.40  macroF1= 81.20±0.73
+  E4 label propagation                     acc= 65.58±0.08  macroF1= 39.61±0.03
+  E5 GNN on [text, role]                   acc= 98.51±0.65  macroF1= 98.34±0.72
+  stacking (adaptive v1 baseline)          acc= 98.91±0.35  macroF1= 98.79±0.39
+  stacking + C&S smoothing (H=I)           acc= 98.91±0.35  macroF1= 98.79±0.39
+  stacking + compat smoothing              acc= 98.91±0.35  macroF1= 98.79±0.39
+  label-context stacking                   acc= 99.14±0.37  macroF1= 99.05±0.41
+  OURS label-context + compat smoothing    acc= 99.14±0.37  macroF1= 99.05±0.41
+  CRITERION: OURS-stack=+0.23  OURS-best expert(E2 GNN on text)=+0.46  (i)=PASS  (ii)win>=0.3: no
+== fox8  TRF=0.1 (|train|=228, |val|=228)  N=2280 pos=0.50  train-edge homophily=0.997  alphas={'C&S': [0, 0.4, 0], 'compat': [0, 0.4, 0], 'OURS': [0, 0.2, 0]}
+  E1 text LR                               acc= 99.05±0.21  macroF1= 99.05±0.21
+  E2 GNN on text                           acc= 99.05±0.41  macroF1= 99.05±0.41
+  E3 MLP on structural role                acc= 96.56±0.45  macroF1= 96.56±0.45
+  E4 label propagation                     acc= 98.54±0.27  macroF1= 98.54±0.27
+  E5 GNN on [text, role]                   acc= 99.12±0.31  macroF1= 99.12±0.31
+  stacking (adaptive v1 baseline)          acc= 99.05±0.72  macroF1= 99.05±0.72
+  stacking + C&S smoothing (H=I)           acc= 99.05±0.72  macroF1= 99.05±0.72
+  stacking + compat smoothing              acc= 99.05±0.72  macroF1= 99.05±0.72
+  label-context stacking                   acc= 99.20±0.52  macroF1= 99.20±0.52
+  OURS label-context + compat smoothing    acc= 99.20±0.52  macroF1= 99.20±0.52
+  CRITERION: OURS-stack=+0.15  OURS-best expert(E5 GNN on [text, role])=+0.07  (i)=PASS  (ii)win>=0.3: no
+== twiusd_biden  TRF=0.1 (|train|=553, |val|=553)  N=5531 pos=0.75  train-edge homophily=0.907  alphas={'C&S': [0.2, 0.6, 0.6], 'compat': [0, 0.4, 0.4], 'OURS': [0.4, 0.2, 0.2]}
+  E1 text LR                               acc= 74.83±0.04  macroF1= 43.15±0.28
+  E2 GNN on text                           acc= 85.64±0.37  macroF1= 79.16±1.08
+  E3 MLP on structural role                acc= 74.80±0.00  macroF1= 42.79±0.00
+  E4 label propagation                     acc= 84.67±0.64  macroF1= 74.85±1.44
+  E5 GNN on [text, role]                   acc= 86.99±0.52  macroF1= 81.56±0.35
+  stacking (adaptive v1 baseline)          acc= 87.56±0.41  macroF1= 82.29±0.82
+  stacking + C&S smoothing (H=I)           acc= 87.65±0.37  macroF1= 82.27±0.61
+  stacking + compat smoothing              acc= 87.56±0.24  macroF1= 81.96±1.04
+  label-context stacking                   acc= 87.41±0.35  macroF1= 82.07±0.80
+  OURS label-context + compat smoothing    acc= 87.41±0.23  macroF1= 81.85±0.56
+  CRITERION: OURS-stack=-0.15  OURS-best expert(E5 GNN on [text, role])=+0.42  (i)=PASS  (ii)win>=0.3: no
+== instagram  TRF=0.1 (|train|=1133, |val|=1090)  N=11339 pos=0.36  train-edge homophily=0.569  alphas={'C&S': [0, 0, 0], 'compat': [0, 0, 0], 'OURS': [0, 0, 0]}
+  E1 text LR                               acc= 65.93±0.03  macroF1= 50.77±0.17
+  E2 GNN on text                           acc= 65.87±0.27  macroF1= 52.51±1.45
+  E3 MLP on structural role                acc= 63.24±0.15  macroF1= 39.73±0.58
+  E4 label propagation                     acc= 63.62±0.10  macroF1= 45.96±0.22
+  E5 GNN on [text, role]                   acc= 65.55±0.22  macroF1= 52.08±2.37
+  stacking (adaptive v1 baseline)          acc= 65.96±0.12  macroF1= 52.85±0.36
+  stacking + C&S smoothing (H=I)           acc= 65.96±0.12  macroF1= 52.85±0.36
+  stacking + compat smoothing              acc= 65.96±0.12  macroF1= 52.85±0.36
+  label-context stacking                   acc= 66.43±0.15  macroF1= 54.18±0.37
+  OURS label-context + compat smoothing    acc= 66.43±0.15  macroF1= 54.18±0.37
+  CRITERION: OURS-stack=+0.48  OURS-best expert(E1 text LR)=+0.50  (i)=PASS  (ii)win>=0.3: YES
+
+##### 2026-11-25T17:05:14.443Z
+== botsim  TRF=0.0 (|train|=1744, |val|=581)  N=2907 pos=0.34  E6 C=[0.01, 0.1, 0.1]
+  E2 GNN on text                           acc= 99.26±0.53  macroF1= 99.17±0.59
+  E5 GNN on [text, role]                   acc= 99.14±0.37  macroF1= 99.05±0.41
+  E6 decoupled multi-hop LR (new)          acc= 99.54±0.29  macroF1= 99.49±0.33
+  stacking E1..E5 (adaptive v1 baseline)   acc= 99.26±0.57  macroF1= 99.17±0.63
+  OURS stacking E1..E6                     acc= 99.43±0.58  macroF1= 99.37±0.65
+  CRITERION: OURS-stack=+0.17  OURS-best old expert(E2 GNN on text)=+0.17  E6-best old expert=+0.29  (i)=PASS  (ii)win>=0.3: no
+== fox8  TRF=0.0 (|train|=1368, |val|=456)  N=2280 pos=0.50  E6 C=[0.01, 1, 0.01]
+  E2 GNN on text                           acc= 99.27±0.27  macroF1= 99.27±0.27
+  E5 GNN on [text, role]                   acc= 99.27±0.41  macroF1= 99.27±0.41
+  E6 decoupled multi-hop LR (new)          acc= 99.42±0.45  macroF1= 99.42±0.45
+  stacking E1..E5 (adaptive v1 baseline)   acc= 99.63±0.27  macroF1= 99.63±0.27
+  OURS stacking E1..E6                     acc= 99.71±0.21  macroF1= 99.71±0.21
+  CRITERION: OURS-stack=+0.07  OURS-best old expert(E2 GNN on text)=+0.44  E6-best old expert=+0.15  (i)=PASS  (ii)win>=0.3: no
+== twiusd_biden  TRF=0.0 (|train|=3318, |val|=1106)  N=5531 pos=0.75  E6 C=[0.01, 0.01, 0.01]
+  E2 GNN on text                           acc= 89.67±0.80  macroF1= 85.80±1.45
+  E5 GNN on [text, role]                   acc= 89.67±0.34  macroF1= 85.62±0.14
+  E6 decoupled multi-hop LR (new)          acc= 89.13±0.49  macroF1= 84.73±0.62
+  stacking E1..E5 (adaptive v1 baseline)   acc= 90.94±0.55  macroF1= 87.57±0.76
+  OURS stacking E1..E6                     acc= 90.94±0.55  macroF1= 87.57±0.75
+  CRITERION: OURS-stack=+0.00  OURS-best old expert(E5 GNN on [text, role])=+1.26  E6-best old expert=-0.54  (i)=PASS  (ii)win>=0.3: no
+== instagram  TRF=0.0 (|train|=1160, |val|=1090)  N=11339 pos=0.36  E6 C=[0.01, 0.01, 0.01]
+  E2 GNN on text                           acc= 66.10±0.21  macroF1= 53.48±0.56
+  E5 GNN on [text, role]                   acc= 65.85±0.25  macroF1= 52.55±2.41
+  E6 decoupled multi-hop LR (new)          acc= 62.81±0.00  macroF1= 56.65±0.00
+  stacking E1..E5 (adaptive v1 baseline)   acc= 66.29±0.04  macroF1= 53.63±0.16
+  OURS stacking E1..E6                     acc= 66.33±0.10  macroF1= 53.69±0.29
+  CRITERION: OURS-stack=+0.04  OURS-best old expert(E2 GNN on text)=+0.23  E6-best old expert=-3.29  (i)=PASS  (ii)win>=0.3: no
+== reddit  TRF=0.0 (|train|=3344, |val|=3279)  N=33434 pos=0.50  E6 C=[0.01, 0.01, 0.01]
+  E2 GNN on text                           acc= 60.56±0.16  macroF1= 60.42±0.06
+  E5 GNN on [text, role]                   acc= 70.51±0.01  macroF1= 70.45±0.03
+  E6 decoupled multi-hop LR (new)          acc= 66.82±0.00  macroF1= 66.81±0.00
+  stacking E1..E5 (adaptive v1 baseline)   acc= 71.16±0.07  macroF1= 71.15±0.07
+  OURS stacking E1..E6                     acc= 71.11±0.05  macroF1= 71.10±0.05
+  CRITERION: OURS-stack=-0.05  OURS-best old expert(E5 GNN on [text, role])=+0.60  E6-best old expert=-3.69  (i)=PASS  (ii)win>=0.3: no
+== botsim  TRF=0.05 (|train|=145, |val|=145)  N=2907 pos=0.34  E6 C=[1, 1, 0.1]
+  E2 GNN on text                           acc= 98.80±0.37  macroF1= 98.67±0.41
+  E5 GNN on [text, role]                   acc= 98.51±0.77  macroF1= 98.34±0.86
+  E6 decoupled multi-hop LR (new)          acc= 98.80±0.42  macroF1= 98.66±0.47
+  stacking E1..E5 (adaptive v1 baseline)   acc= 98.68±0.57  macroF1= 98.55±0.62
+  OURS stacking E1..E6                     acc= 98.74±0.63  macroF1= 98.61±0.69
+  CRITERION: OURS-stack=+0.06  OURS-best old expert(E2 GNN on text)=-0.06  E6-best old expert=+0.00  (i)=PASS  (ii)win>=0.3: no
+== fox8  TRF=0.05 (|train|=114, |val|=114)  N=2280 pos=0.50  E6 C=[0.01, 0.01, 0.01]
+  E2 GNN on text                           acc= 99.20±0.37  macroF1= 99.20±0.37
+  E5 GNN on [text, role]                   acc= 99.12±0.36  macroF1= 99.12±0.36
+  E6 decoupled multi-hop LR (new)          acc= 99.20±0.37  macroF1= 99.20±0.37
+  stacking E1..E5 (adaptive v1 baseline)   acc= 99.12±0.31  macroF1= 99.12±0.31
+  OURS stacking E1..E6                     acc= 99.20±0.27  macroF1= 99.20±0.27
+  CRITERION: OURS-stack=+0.07  OURS-best old expert(E2 GNN on text)=+0.00  E6-best old expert=+0.00  (i)=PASS  (ii)win>=0.3: no
+== twiusd_biden  TRF=0.05 (|train|=276, |val|=276)  N=5531 pos=0.75  E6 C=[0.1, 0.01, 0.1]
+  E2 GNN on text                           acc= 83.77±0.77  macroF1= 75.80±1.14
+  E5 GNN on [text, role]                   acc= 84.19±1.07  macroF1= 75.82±2.48
+  E6 decoupled multi-hop LR (new)          acc= 84.34±0.47  macroF1= 76.82±0.08
+  stacking E1..E5 (adaptive v1 baseline)   acc= 86.03±0.30  macroF1= 79.80±0.85
+  OURS stacking E1..E6                     acc= 86.06±0.28  macroF1= 79.82±1.00
+  CRITERION: OURS-stack=+0.03  OURS-best old expert(E5 GNN on [text, role])=+1.87  E6-best old expert=+0.15  (i)=PASS  (ii)win>=0.3: no
+== instagram  TRF=0.05 (|train|=566, |val|=566)  N=11339 pos=0.36  E6 C=[0.01, 0.01, 0.01]
+  E2 GNN on text                           acc= 64.15±0.42  macroF1= 53.70±4.24
+  E5 GNN on [text, role]                   acc= 64.15±0.83  macroF1= 55.65±0.15
+  E6 decoupled multi-hop LR (new)          acc= 62.69±0.10  macroF1= 56.75±0.24
+  stacking E1..E5 (adaptive v1 baseline)   acc= 65.17±0.61  macroF1= 52.09±1.78
+  OURS stacking E1..E6                     acc= 65.06±0.58  macroF1= 52.39±2.23
+  CRITERION: OURS-stack=-0.11  OURS-best old expert(E1 text LR)=-0.15  E6-best old expert=-2.53  (i)=PASS  (ii)win>=0.3: no
+== reddit  TRF=0.05 (|train|=1671, |val|=1671)  N=33434 pos=0.50  E6 C=[0.01, 0.01, 0.01]
+  E2 GNN on text                           acc= 59.75±0.32  macroF1= 59.60±0.37
+  E5 GNN on [text, role]                   acc= 70.21±0.08  macroF1= 70.18±0.10
+  E6 decoupled multi-hop LR (new)          acc= 64.90±0.47  macroF1= 64.87±0.47
+  stacking E1..E5 (adaptive v1 baseline)   acc= 70.44±0.20  macroF1= 70.43±0.21
+  OURS stacking E1..E6                     acc= 70.43±0.19  macroF1= 70.41±0.20
+  CRITERION: OURS-stack=-0.02  OURS-best old expert(E5 GNN on [text, role])=+0.22  E6-best old expert=-5.31  (i)=PASS  (ii)win>=0.3: no
+
+##### 2026-11-25T17:39:12.445Z
+== instagram  TRF=0 (|train|=1160, |val|=1090)  N=11339 pos=0.36  E6 C=[0.01, 0.01, 0.01]
+  E1 text LR                               acc= 66.00±0.00  macroF1= 51.00±0.00
+  E2 GNN on text                           acc= 66.10±0.21  macroF1= 53.48±0.56
+  E3 MLP on structural role                acc= 63.09±0.17  macroF1= 40.01±0.35
+  E4 label propagation                     acc= 63.63±0.00  macroF1= 45.94±0.00
+  E5 GNN on [text, role]                   acc= 65.85±0.25  macroF1= 52.55±2.41
+  E6 decoupled multi-hop LR (new)          acc= 62.81±0.00  macroF1= 56.65±0.00
+  E7 GNN on Qwen layers                    acc= 65.61±0.37  macroF1= 55.54±1.37
+  E8 GNN on [Qwen layers, role]            acc= 64.90±0.70  macroF1= 53.73±1.74
+  stacking E1..E6                          acc= 66.33±0.10  macroF1= 53.69±0.29
+  OURS stacking E1..E8                     acc= 66.93±0.10  macroF1= 55.53±0.15
+  OURS macroF1 with val-tuned threshold = 60.09  (thresholds [0.38, 0.38, 0.37])
+  CRITERION: OURS=66.93 vs published best 67.62 -> (a) FAIL (-0.69);  OURS-stack6=+0.60 -> (b) PASS
+
+== reddit  TRF=0 (|train|=3344, |val|=3279)  N=33434 pos=0.50  E6 C=[0.01, 0.01, 0.01]
+  E1 text LR                               acc= 59.70±0.00  macroF1= 59.69±0.00
+  E2 GNN on text                           acc= 60.56±0.16  macroF1= 60.42±0.06
+  E3 MLP on structural role                acc= 67.84±0.06  macroF1= 67.82±0.06
+  E4 label propagation                     acc= 52.65±0.00  macroF1= 41.16±0.00
+  E5 GNN on [text, role]                   acc= 70.51±0.01  macroF1= 70.45±0.03
+  E6 decoupled multi-hop LR (new)          acc= 66.82±0.00  macroF1= 66.81±0.00
+  E7 GNN on Qwen layers                    acc= 60.07±0.39  macroF1= 59.99±0.33
+  E8 GNN on [Qwen layers, role]            acc= 62.92±0.31  macroF1= 62.91±0.32
+  stacking E1..E6                          acc= 71.11±0.05  macroF1= 71.10±0.05
+  OURS stacking E1..E8                     acc= 71.22±0.06  macroF1= 71.22±0.06
+  OURS macroF1 with val-tuned threshold = 71.22  (thresholds [0.52, 0.49, 0.47])
+  CRITERION: OURS=71.22 vs published best 67.19 -> (a) PASS (+4.03);  OURS-stack6=+0.11 -> (b) PASS
+
+[exited with code 0]
+
+##### 2026-11-27T19:28:56.492Z
+== cora sources=8 PROTO dims=168
+Traceback (most recent call last):
+  File "llmfe/protofeat.py", line 93, in <module>
+    a = np.array([[(p[te] == y[te]).mean() * 100, f1_score(y[te], p[te], average='macro') * 100] for p in (fn(Xf, s) for s in range(SEEDS))])
+                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "llmfe/protofeat.py", line 93, in <genexpr>
+    a = np.array([[(p[te] == y[te]).mean() * 100, f1_score(y[te], p[te], average='macro') * 100] for p in (fn(Xf, s) for s in range(SEEDS))])
+                                                                                                           ^^^^^^^^^
+  File "llmfe/protofeat.py", line 82, in <lambda>
+    V = {'GCN[text]': (lambda X_, s_: gcn_tuned(X_, s_, dT), G['T']), 'GCN[PROTO]': (lambda X_, s_: gcn_tuned(X_, s_, 0), PR),  'MLP[text,S,Lab]': (lambda X_, s_: mlp_tuned(X_, s_, dT), np.c_[G['T'], S, LB]), 'HGB[S,Lab]': (hgb, np.c_[S, LB]), 'HGB[PROTO,S,Lab]': (hgb, np.c_[PR, S, LB]),
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "llmfe/protofeat.py", line 78, in gcn_tuned
+    c = [gcn(Xf, sd, raw=r, dp=d, ret_val=True) for r in sorted({0, raw}) for d in (.5, .8)]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "llmfe/protofeat.py", line 67, in gcn
+    torch.manual_seed(sd); Xs = np.c_[Xf[:, :raw], StandardScaler().fit_transform(Xf[:, raw:])] if raw else StandardScaler().fit_transform(Xf)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/utils/_set_output.py", line 327, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/base.py", line 969, in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/preprocessing/_data.py", line 928, in fit
+    return self.partial_fit(X, y, sample_weight)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/preprocessing/_data.py", line 965, in partial_fit
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/utils/validation.py", line 3041, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/doan/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1122, in check_array
+    raise ValueError(
+ValueError: Found array with 0 feature(s) (shape=(2708, 0)) while a minimum of 1 is required by StandardScaler.
+
+##### 2026-11-27T19:32:21.586Z
+== cora sources=8 PROTO dims=168
+  GCN[text]          acc= 83.40±0.20  macroF1= 81.91
+  GCN[PROTO]         acc= 80.77±0.41  macroF1= 79.31
+  MLP[text,S,Lab]    acc= 73.63±0.70  macroF1= 71.76
+  HGB[S,Lab]         acc= 32.40±0.00  macroF1= 32.83
+  HGB[PROTO,S,Lab]   acc= 75.15±0.00  macroF1= 73.40
+  MLP[PROTO,S,Lab]   acc= 77.53±0.22  macroF1= 75.88
+  MLP[PROTO,S,Lab] tuned acc= 77.53±0.22  macroF1= 75.88
+  HGB[PROTO only]    acc= 74.81±0.00  macroF1= 73.03
+  MLP[all LLM layers,S,Lab] acc= 69.50±0.54  macroF1= 67.83
+  MLP[PCA-same-dim,S,Lab] acc= 61.65±0.44  macroF1= 62.01
+  DELTA best-ours vs MLP[text,S,Lab]: +3.90
+
+##### 2026-11-27T19:42:33.964Z
+== cora sources=8 PROTO dims=168
+  GCN[text]          acc= 83.40±0.20  macroF1= 81.91
+  GCN[PROTO]         acc= 80.77±0.41  macroF1= 79.31
+  GCN[text+PROTO]    acc= 83.41±1.03  macroF1= 82.05
+  GCN[text+PROTO+S+Lab] acc= 82.69±0.48  macroF1= 80.96
+  MLP[text,S,Lab]    acc= 73.63±0.70  macroF1= 71.76
+  MLP[PROTO,S,Lab]   acc= 77.53±0.22  macroF1= 75.88
+  MLP[PROTO,S,Lab] tuned acc= 77.53±0.22  macroF1= 75.88
+  DELTA best-ours vs MLP[text,S,Lab]: +3.90
+
+##### 2026-11-27T19:58:36.917Z
+  seed 0 done (stack C=0.01)
+  seed 1 done (stack C=0.01)
+  seed 2 done (stack C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=2068 sources=8
+  E1 GCN[bge]                acc= 81.40±0.09
+  E2 GCN[best LLM layer]     acc= 80.30±1.01
+  E3 GCN[PROTO]              acc= 80.30±0.11
+  E4 MLP[PROTO,S,Lab]        acc= 77.53±0.22
+  E5 MLP[S]                  acc= 29.84±0.49
+  E6 label propagation       acc= 69.00±0.00
+  OURS stacking              acc= 85.12±0.53
+  pick best expert by val    acc= 80.71±0.89
+  CRITERION cora: OURS 85.12 vs GLBench best 82.11 -> +3.01 | vs best expert +3.72
+
+##### 2026-11-27T20:02:31.139Z
+  seed 0 done (fair, C=0.01)
+  seed 1 done (fair, C=0.01)
+  seed 2 done (fair, C=0.01)
+== cora N=2708 K=7 |tr|=140 |va|=500 |te|=2068 sources=8
+  E1 GCN[bge]                acc= 82.56±0.65
+  E3 GCN[PROTO]              acc= 81.29±0.42
+  E4 MLP[PROTO,S,Lab]        acc= 78.05±0.20
+  E5 MLP[S]                  acc= 29.30±0.32
+  E6 label propagation       acc= 69.00±0.00
+  OURS-FAIR stacking (train-only) acc= 81.74±0.73
+  E1 GCN[bge] (full train)   acc= 81.40±0.09
+  E3 GCN[PROTO] (full train) acc= 80.30±0.11
+  CRITERION cora: OURS 81.74 vs GLBench best 82.11 -> -0.37 | vs best expert -0.82
+
+##### 2026-11-27T20:35:13.738Z
+== reddit sources=8 PROTO dims=48
+  GCN[text]          acc= 69.97±0.29  macroF1= 69.91
+  GCN[PROTO]         acc= 67.98±0.10  macroF1= 67.88
+  GCN[text+PROTO]    acc= 69.24±0.03  macroF1= 69.23
+  GCN[text+PROTO+S+Lab] acc= 66.14±0.18  macroF1= 66.12
+  MLP[text,S,Lab]    acc= 70.14±0.08  macroF1= 70.13
+  MLP[PROTO,S,Lab]   acc= 70.06±0.10  macroF1= 70.06
+  MLP[PROTO,S,Lab] tuned acc= 70.06±0.10  macroF1= 70.06
+  DELTA best-ours vs MLP[text,S,Lab]: -0.08
+
+[exited with code 0]
+started
+
+##### 2026-11-27T20:30:26.728Z (cora, bộ gộp chỉ học trên tập huấn luyện)
+  E1 GCN[bge]                acc= 82.56±0.65
+  E4 MLP[PROTO,S,Lab]        acc= 78.05±0.20
+  OURS-FAIR stacking (train-only) acc= 81.37±0.22
+  E1 GCN[bge] (full train)   acc= 81.40±0.09
+  CRITERION cora: OURS 81.37 vs GLBench best 82.11 -> -0.74 | vs best expert -1.19

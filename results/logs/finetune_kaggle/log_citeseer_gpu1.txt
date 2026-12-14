@@ -1,0 +1,125 @@
+[citeseer] N=3186 K=6 model=Qwen/Qwen2.5-1.5B dev=cuda maxlen=256 jobs=[(0, 1), (0, 3), (1, 0), (1, 2), (1, 4)]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<07:01,  1.25s/it]Loading weights:  47%|████▋     | 159/338 [00:01<00:01, 156.99it/s]Loading weights:  67%|██████▋   | 228/338 [00:01<00:00, 158.95it/s]Loading weights:  81%|████████  | 273/338 [00:02<00:00, 148.38it/s]Loading weights:  91%|█████████ | 306/338 [00:02<00:00, 145.84it/s]Loading weights:  98%|█████████▊| 332/338 [00:02<00:00, 156.38it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 133.63it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/kaggle/working/ft_worker.py:71: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(params, 1.0); scaler.step(opt); scaler.update(); opt.zero_grad(); sched.step()
+  citeseer s0 f1 epoch 1/15: val acc 14.80  (38s)
+  citeseer s0 f1 epoch 2/15: val acc 19.40  (71s)
+  citeseer s0 f1 epoch 3/15: val acc 22.20  (103s)
+  citeseer s0 f1 epoch 4/15: val acc 27.00  (136s)
+  citeseer s0 f1 epoch 5/15: val acc 27.60  (168s)
+  citeseer s0 f1 epoch 6/15: val acc 29.40  (201s)
+  citeseer s0 f1 epoch 7/15: val acc 30.00  (233s)
+  citeseer s0 f1 epoch 8/15: val acc 30.60  (265s)
+  citeseer s0 f1 epoch 9/15: val acc 32.60  (297s)
+  citeseer s0 f1 epoch 10/15: val acc 34.40  (329s)
+  citeseer s0 f1 epoch 11/15: val acc 36.20  (362s)
+  citeseer s0 f1 epoch 12/15: val acc 34.60  (394s)
+  citeseer s0 f1 epoch 13/15: val acc 34.80  (426s)
+  citeseer s0 f1 epoch 14/15: val acc 34.60  (458s)
+  citeseer s0 f1 epoch 15/15: val acc 34.80  (491s)
+  DONE citeseer s0 f1: best val 36.20 at epoch 11, 615s -> /kaggle/working/ft_jobs/citeseer_s0_f1.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:31,  1.59it/s]Loading weights:  41%|████      | 137/338 [00:00<00:00, 247.98it/s]Loading weights:  62%|██████▏   | 210/338 [00:01<00:00, 253.22it/s]Loading weights:  78%|███████▊  | 262/338 [00:01<00:00, 254.17it/s]Loading weights:  90%|████████▉ | 304/338 [00:01<00:00, 245.41it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 225.18it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  citeseer s0 f3 epoch 1/15: val acc 19.80  (35s)
+  citeseer s0 f3 epoch 2/15: val acc 18.00  (67s)
+  citeseer s0 f3 epoch 3/15: val acc 22.00  (100s)
+  citeseer s0 f3 epoch 4/15: val acc 21.00  (132s)
+  citeseer s0 f3 epoch 5/15: val acc 23.60  (165s)
+  citeseer s0 f3 epoch 6/15: val acc 29.20  (197s)
+  citeseer s0 f3 epoch 7/15: val acc 31.40  (230s)
+  citeseer s0 f3 epoch 8/15: val acc 30.60  (262s)
+  citeseer s0 f3 epoch 9/15: val acc 36.20  (294s)
+  citeseer s0 f3 epoch 10/15: val acc 39.40  (326s)
+  citeseer s0 f3 epoch 11/15: val acc 37.80  (358s)
+  citeseer s0 f3 epoch 12/15: val acc 38.80  (390s)
+  citeseer s0 f3 epoch 13/15: val acc 39.80  (422s)
+  citeseer s0 f3 epoch 14/15: val acc 40.00  (454s)
+  citeseer s0 f3 epoch 15/15: val acc 40.00  (487s)
+  DONE citeseer s0 f3: best val 40.00 at epoch 14, 611s -> /kaggle/working/ft_jobs/citeseer_s0_f3.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:57,  1.42it/s]Loading weights:  65%|██████▌   | 221/338 [00:00<00:00, 354.32it/s]Loading weights:  95%|█████████▍| 321/338 [00:01<00:00, 326.24it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 280.57it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  citeseer s1 f0 epoch 1/15: val acc 17.20  (35s)
+  citeseer s1 f0 epoch 2/15: val acc 19.80  (67s)
+  citeseer s1 f0 epoch 3/15: val acc 20.60  (100s)
+  citeseer s1 f0 epoch 4/15: val acc 22.80  (132s)
+  citeseer s1 f0 epoch 5/15: val acc 24.00  (165s)
+  citeseer s1 f0 epoch 6/15: val acc 26.60  (197s)
+  citeseer s1 f0 epoch 7/15: val acc 29.00  (229s)
+  citeseer s1 f0 epoch 8/15: val acc 31.20  (262s)
+  citeseer s1 f0 epoch 9/15: val acc 33.60  (294s)
+  citeseer s1 f0 epoch 10/15: val acc 33.60  (326s)
+  citeseer s1 f0 epoch 11/15: val acc 34.80  (358s)
+  citeseer s1 f0 epoch 12/15: val acc 37.20  (390s)
+  citeseer s1 f0 epoch 13/15: val acc 37.20  (422s)
+  citeseer s1 f0 epoch 14/15: val acc 36.80  (454s)
+  citeseer s1 f0 epoch 15/15: val acc 36.60  (486s)
+  DONE citeseer s1 f0: best val 37.20 at epoch 12, 610s -> /kaggle/working/ft_jobs/citeseer_s1_f0.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:41,  1.20it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 284.00it/s]Loading weights:  91%|█████████▏| 309/338 [00:01<00:00, 290.98it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 244.65it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  citeseer s1 f2 epoch 1/15: val acc 15.20  (35s)
+  citeseer s1 f2 epoch 2/15: val acc 18.20  (67s)
+  citeseer s1 f2 epoch 3/15: val acc 17.20  (99s)
+  citeseer s1 f2 epoch 4/15: val acc 22.20  (132s)
+  citeseer s1 f2 epoch 5/15: val acc 28.20  (164s)
+  citeseer s1 f2 epoch 6/15: val acc 27.00  (197s)
+  citeseer s1 f2 epoch 7/15: val acc 25.40  (229s)
+  citeseer s1 f2 epoch 8/15: val acc 28.40  (262s)
+  citeseer s1 f2 epoch 9/15: val acc 30.40  (294s)
+  citeseer s1 f2 epoch 10/15: val acc 31.60  (326s)
+  citeseer s1 f2 epoch 11/15: val acc 32.20  (358s)
+  citeseer s1 f2 epoch 12/15: val acc 31.60  (390s)
+  citeseer s1 f2 epoch 13/15: val acc 32.00  (422s)
+  citeseer s1 f2 epoch 14/15: val acc 32.20  (455s)
+  citeseer s1 f2 epoch 15/15: val acc 32.20  (487s)
+  DONE citeseer s1 f2: best val 32.20 at epoch 11, 611s -> /kaggle/working/ft_jobs/citeseer_s1_f2.npz
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:38,  1.54it/s]Loading weights:  54%|█████▍    | 184/338 [00:00<00:00, 317.31it/s]Loading weights:  80%|███████▉  | 270/338 [00:01<00:00, 306.63it/s]Loading weights:  98%|█████████▊| 331/338 [00:01<00:00, 306.96it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 266.85it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  citeseer s1 f4 epoch 1/15: val acc 20.00  (35s)
+  citeseer s1 f4 epoch 2/15: val acc 19.60  (67s)
+  citeseer s1 f4 epoch 3/15: val acc 18.00  (100s)
+  citeseer s1 f4 epoch 4/15: val acc 22.80  (132s)
+  citeseer s1 f4 epoch 5/15: val acc 25.00  (165s)
+  citeseer s1 f4 epoch 6/15: val acc 22.60  (197s)
+  citeseer s1 f4 epoch 7/15: val acc 29.00  (229s)
+  citeseer s1 f4 epoch 8/15: val acc 28.00  (262s)
+  citeseer s1 f4 epoch 9/15: val acc 29.20  (294s)
+  citeseer s1 f4 epoch 10/15: val acc 32.40  (326s)
+  citeseer s1 f4 epoch 11/15: val acc 33.40  (359s)
+  citeseer s1 f4 epoch 12/15: val acc 33.20  (390s)
+  citeseer s1 f4 epoch 13/15: val acc 32.60  (423s)
+  citeseer s1 f4 epoch 14/15: val acc 32.60  (455s)
+  citeseer s1 f4 epoch 15/15: val acc 33.20  (487s)
+  DONE citeseer s1 f4: best val 33.40 at epoch 11, 611s -> /kaggle/working/ft_jobs/citeseer_s1_f4.npz

@@ -1,0 +1,13 @@
+  instagram s0 f0: val 63.76 epoch 2 model Qwen/Qwen2.5-7B
+  instagram s0 f1: val 61.10 epoch 1 model Qwen/Qwen2.5-7B
+  instagram s0 f2: val 61.56 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s0 f3: val 62.66 epoch 1 model Qwen/Qwen2.5-7B
+  instagram s0 f4: val 60.55 epoch 3 model Qwen/Qwen2.5-7B
+instagram seed 0: OOF train acc 61.12  val 66.70  test 65.50
+  instagram s1 f0: val 61.28 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s1 f1: val 62.29 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s1 f2: val 64.04 epoch 3 model Qwen/Qwen2.5-7B
+  instagram s1 f3: val 62.29 epoch 1 model Qwen/Qwen2.5-7B
+  instagram s1 f4: val 60.00 epoch 2 model Qwen/Qwen2.5-7B
+instagram seed 1: OOF train acc 60.95  val 67.52  test 63.90
+saved /workspace/vast/results/instagram_ft_7b.npz

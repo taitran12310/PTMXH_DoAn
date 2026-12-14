@@ -1,0 +1,137 @@
+### fox8f_s0 02:17
+  fallback: stack val 100.00 vs E4 MLP[PROTO,S,Lab] val 100.00 -> stack
+  seed 0 done (fair, C=0.1)
+  fallback: stack val 100.00 vs E4 MLP[PROTO,S,Lab] val 100.00 -> stack
+  seed 1 done (fair, C=0.01)
+== fox8f_s0 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  E1 GCN[bge]                acc= 99.78±0.00
+  E3 GCN[PROTO]              acc= 99.56±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 99.34±0.00
+  E5 MLP[S]                  acc= 99.12±0.00
+  E6 label propagation       acc= 98.90±0.00
+  E7 MLP[text,S,Lab]         acc= 99.78±0.00
+  OURS-FAIR stacking (train-only) acc= 99.78±0.00
+  OURS-FAIR+FB               acc= 99.78±0.00
+  E1 GCN[bge] (full train)   acc= 99.78±0.00
+  E3 GCN[PROTO] (full train) acc= 99.56±0.00
+  CRITERION fox8f_s0: OURS 99.78 vs GLBench best nan -> +nan | vs best expert +0.00
+### fox8f_s1 02:19
+  fallback: stack val 100.00 vs E7 MLP[text,S,Lab] val 99.78 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 100.00 vs E7 MLP[text,S,Lab] val 99.78 -> stack
+  seed 1 done (fair, C=0.01)
+== fox8f_s1 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  E1 GCN[bge]                acc= 99.78±0.00
+  E3 GCN[PROTO]              acc= 99.78±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 99.78±0.00
+  E5 MLP[S]                  acc= 99.12±0.00
+  E6 label propagation       acc= 99.12±0.00
+  E7 MLP[text,S,Lab]         acc=100.00±0.00
+  OURS-FAIR stacking (train-only) acc= 99.78±0.00
+  OURS-FAIR+FB               acc= 99.78±0.00
+  E1 GCN[bge] (full train)   acc= 99.89±0.11
+  E3 GCN[PROTO] (full train) acc= 99.67±0.11
+  CRITERION fox8f_s1: OURS 99.78 vs GLBench best nan -> +nan | vs best expert -0.22
+### fox8f_s2 02:20
+  fallback: stack val 100.00 vs E7 MLP[text,S,Lab] val 100.00 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 100.00 vs E1 GCN[bge] val 100.00 -> stack
+  seed 1 done (fair, C=0.01)
+== fox8f_s2 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  E1 GCN[bge]                acc= 99.78±0.00
+  E3 GCN[PROTO]              acc= 99.23±0.11
+  E4 MLP[PROTO,S,Lab]        acc= 99.12±0.00
+  E5 MLP[S]                  acc= 99.12±0.00
+  E6 label propagation       acc= 98.68±0.00
+  E7 MLP[text,S,Lab]         acc=100.00±0.00
+  OURS-FAIR stacking (train-only) acc=100.00±0.00
+  OURS-FAIR+FB               acc=100.00±0.00
+  E1 GCN[bge] (full train)   acc= 99.78±0.00
+  E3 GCN[PROTO] (full train) acc= 98.90±0.00
+  CRITERION fox8f_s2: OURS 100.00 vs GLBench best nan -> +nan | vs best expert +0.00
+### fox8f_s3 02:21
+  fallback: stack val 99.78 vs E1 GCN[bge] val 99.78 -> stack
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 99.78 vs E1 GCN[bge] val 99.78 -> stack
+  seed 1 done (fair, C=0.01)
+== fox8f_s3 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  E1 GCN[bge]                acc=100.00±0.00
+  E3 GCN[PROTO]              acc= 99.78±0.00
+  E4 MLP[PROTO,S,Lab]        acc= 99.78±0.00
+  E5 MLP[S]                  acc= 99.56±0.00
+  E6 label propagation       acc= 98.68±0.00
+  E7 MLP[text,S,Lab]         acc=100.00±0.00
+  OURS-FAIR stacking (train-only) acc=100.00±0.00
+  OURS-FAIR+FB               acc=100.00±0.00
+  E1 GCN[bge] (full train)   acc=100.00±0.00
+  E3 GCN[PROTO] (full train) acc= 99.78±0.00
+  CRITERION fox8f_s3: OURS 100.00 vs GLBench best nan -> +nan | vs best expert +0.00
+### fox8f_s4 02:22
+  fallback: stack val 99.78 vs E7 MLP[text,S,Lab] val 100.00 -> E7 MLP[text,S,Lab]
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 100.00 vs E7 MLP[text,S,Lab] val 100.00 -> stack
+  seed 1 done (fair, C=0.01)
+== fox8f_s4 N=2280 K=2 |tr|=1368 |va|=456 |te|=456 sources=1
+  E1 GCN[bge]                acc= 99.45±0.11
+  E3 GCN[PROTO]              acc= 99.23±0.11
+  E4 MLP[PROTO,S,Lab]        acc= 98.90±0.22
+  E5 MLP[S]                  acc= 98.14±0.11
+  E6 label propagation       acc= 98.68±0.00
+  E7 MLP[text,S,Lab]         acc= 99.56±0.00
+  OURS-FAIR stacking (train-only) acc= 99.67±0.11
+  OURS-FAIR+FB               acc= 99.67±0.11
+  E1 GCN[bge] (full train)   acc= 99.56±0.00
+  E3 GCN[PROTO] (full train) acc= 99.12±0.00
+  CRITERION fox8f_s4: OURS 99.67 vs GLBench best nan -> +nan | vs best expert +0.11
+### baselines fox8f 02:24
+  fox8f_s0 MLP   seed 0: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8f_s0 MLP   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8f_s0 GCN   seed 0: val 99.56 test acc 99.78 F1 99.78  [bge, dp 0.5, lr 0.01]
+  fox8f_s0 GCN   seed 1: val 99.56 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8f_s0 SAGE  seed 0: val 99.78 test acc 99.78 F1 99.78  [bge, dp 0.5, lr 0.01]
+  fox8f_s0 SAGE  seed 1: val 99.78 test acc 99.78 F1 99.78  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s0 GAT   seed 0: val 100.00 test acc 99.78 F1 99.78  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s0 GAT   seed 1: val 100.00 test acc 99.56 F1 99.56  [bge+S, dp 0.3, lr 0.01]
+  split 0 done (75s)
+  fox8f_s1 MLP   seed 0: val 100.00 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8f_s1 MLP   seed 1: val 100.00 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8f_s1 GCN   seed 0: val 99.78 test acc 99.78 F1 99.78  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s1 GCN   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s1 SAGE  seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.5, lr 0.01]
+  fox8f_s1 SAGE  seed 1: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8f_s1 GAT   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.003]
+  fox8f_s1 GAT   seed 1: val 100.00 test acc 100.00 F1 100.00  [bge+S, dp 0.5, lr 0.003]
+  split 1 done (74s)
+  fox8f_s2 MLP   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 MLP   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 GCN   seed 0: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 GCN   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 SAGE  seed 0: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 SAGE  seed 1: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 GAT   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8f_s2 GAT   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge+S, dp 0.3, lr 0.01]
+  split 2 done (61s)
+  fox8f_s3 MLP   seed 0: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s3 MLP   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s3 GCN   seed 0: val 100.00 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8f_s3 GCN   seed 1: val 100.00 test acc 100.00 F1 100.00  [bge+S, dp 0.3, lr 0.01]
+  fox8f_s3 SAGE  seed 0: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8f_s3 SAGE  seed 1: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8f_s3 GAT   seed 0: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  fox8f_s3 GAT   seed 1: val 99.78 test acc 100.00 F1 100.00  [bge, dp 0.3, lr 0.01]
+  split 3 done (74s)
+  fox8f_s4 MLP   seed 0: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.01]
+  fox8f_s4 MLP   seed 1: val 99.78 test acc 99.12 F1 99.12  [bge, dp 0.3, lr 0.01]
+  fox8f_s4 GCN   seed 0: val 99.56 test acc 99.34 F1 99.34  [bge, dp 0.3, lr 0.01]
+  fox8f_s4 GCN   seed 1: val 99.56 test acc 99.12 F1 99.12  [bge, dp 0.3, lr 0.01]
+  fox8f_s4 SAGE  seed 0: val 99.78 test acc 99.34 F1 99.34  [bge, dp 0.3, lr 0.01]
+  fox8f_s4 SAGE  seed 1: val 99.78 test acc 99.56 F1 99.56  [bge, dp 0.3, lr 0.003]
+  fox8f_s4 GAT   seed 0: val 100.00 test acc 99.56 F1 99.56  [bge, dp 0.5, lr 0.01]
+  fox8f_s4 GAT   seed 1: val 100.00 test acc 99.78 F1 99.78  [bge, dp 0.3, lr 0.01]
+  split 4 done (65s)
+== SUMMARY fox8f (mean over splits of seed-mean)
+  MLP   acc 99.71±0.24  F1 99.71   per split 99.78 99.56 99.89 100.00 99.34
+  GCN   acc 99.74±0.26  F1 99.74   per split 99.78 99.89 99.78 100.00 99.23
+  SAGE  acc 99.71±0.19  F1 99.71   per split 99.78 99.78 99.56 100.00 99.45
+  GAT   acc 99.85±0.15  F1 99.85   per split 99.67 100.00 99.89 100.00 99.67
+G33DDONE

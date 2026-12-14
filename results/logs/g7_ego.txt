@@ -1,0 +1,56 @@
+### instagram caches 17:20
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  EGO features (11339, 3456)
+  fallback: stack val 67.34 vs E3 GCN[PROTO] val 68.81 -> E3 GCN[PROTO]
+  EGO fallback: stack val 68.35 vs E3 GCN[PROTO] val 68.81
+  seed 0 done (fair, C=0.01)
+  fallback: stack val 67.16 vs E3 GCN[PROTO] val 68.72 -> E3 GCN[PROTO]
+  EGO fallback: stack val 67.98 vs E3 GCN[PROTO] val 68.72
+  seed 1 done (fair, C=0.01)
+  fallback: stack val 67.43 vs E3 GCN[PROTO] val 68.17 -> E3 GCN[PROTO]
+  EGO fallback: stack val 68.53 vs E3 GCN[PROTO] val 68.17
+  seed 2 done (fair, C=0.01)
+== instagram N=11339 K=2 |tr|=1160 |va|=1090 |te|=9089 sources=9
+  E1 GCN[bge]                acc= 66.78±0.10
+  E3 GCN[PROTO]              acc= 67.14±0.42
+  E4 MLP[PROTO,S,Lab]        acc= 67.41±0.04
+  E5 MLP[S]                  acc= 63.58±0.03
+  E6 label propagation       acc= 63.62±0.00
+  E7 MLP[text,S,Lab]         acc= 65.74±0.29
+  OURS-FAIR stacking (train-only) acc= 66.78±0.46
+  OURS-FAIR+FB               acc= 67.14±0.42
+  E10 MLP[EGO,S,Lab]         acc= 64.55±0.44
+  E11 MLP[EGO,PROTO,S,Lab]   acc= 64.90±0.29
+  OURS-EGO stacking          acc= 66.61±0.18
+  OURS-EGO+FB                acc= 66.83±0.53
+  E1 GCN[bge] (full train)   acc= 65.78±1.04
+  E3 GCN[PROTO] (full train) acc= 67.06±0.50
+  CRITERION instagram: OURS 66.78 vs GLBench best 67.62 -> -0.84 | vs best expert -0.63
+### reddit 17:36
+~/.venvs/doan/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  EGO features (33434, 384)
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.08 -> stack
+  EGO fallback: stack val 71.30 vs E4 MLP[PROTO,S,Lab] val 70.08
+  seed 0 done (fair, C=10)
+  fallback: stack val 71.15 vs E4 MLP[PROTO,S,Lab] val 70.30 -> stack
+  EGO fallback: stack val 70.91 vs E4 MLP[PROTO,S,Lab] val 70.30
+  seed 1 done (fair, C=0.01)
+== reddit N=33434 K=2 |tr|=3344 |va|=3279 |te|=26811 sources=1
+  E1 GCN[bge]                acc= 67.09±0.00
+  E3 GCN[PROTO]              acc= 67.31±0.03
+  E4 MLP[PROTO,S,Lab]        acc= 70.83±0.08
+  E5 MLP[S]                  acc= 68.63±0.04
+  E6 label propagation       acc= 52.65±0.00
+  E7 MLP[text,S,Lab]         acc= 67.04±0.00
+  OURS-FAIR stacking (train-only) acc= 71.25±0.17
+  OURS-FAIR+FB               acc= 71.25±0.17
+  E10 MLP[EGO,S,Lab]         acc= 68.73±0.02
+  E11 MLP[EGO,PROTO,S,Lab]   acc= 68.72±0.01
+  OURS-EGO stacking          acc= 71.50±0.13
+  OURS-EGO+FB                acc= 71.50±0.13
+  E1 GCN[bge] (full train)   acc= 66.39±0.04
+  E3 GCN[PROTO] (full train) acc= 67.33±0.02
+  CRITERION reddit: OURS 71.25 vs GLBench best 67.19 -> +4.06 | vs best expert +0.41
+G7DONE

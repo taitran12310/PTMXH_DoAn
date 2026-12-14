@@ -1,0 +1,3 @@
+Cresci-15: acc 98.53 macro-F1 98.41
+Reddit: acc 71.25 macro-F1 71.24
+Instagram: acc 66.78 macro-F1 58.42
